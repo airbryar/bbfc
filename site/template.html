@@ -192,6 +192,37 @@ a.tlink:hover { text-decoration: underline; }
 .od-wk.in { color: var(--up); }
 .od-wk.out { color: var(--down); }
 .od-tag-line { display: table; margin: 6px 0 0 27px; }
+/* Playoff bracket (Standings › Bracket, during the playoffs) */
+.br-round { margin-bottom: 20px; }
+.br-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 8px; }
+.br-name { font-family: var(--f-display); font-weight: 800; font-size: 19px; line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; margin: 0; }
+.br-tag { font-family: var(--f-label); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.br-game { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 2px 14px; margin-bottom: 8px; }
+.br-game.tbd { border-style: dashed; }
+.br-game.tap { cursor: pointer; padding-right: 30px; }
+.br-game.tap:hover .game-more { color: var(--accent); }
+.br-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding-block: 9px; }
+.br-row + .br-row { border-top: 1px solid var(--line); }
+.br-seed { font-family: var(--f-num); font-weight: 700; font-size: 13px; line-height: 20px; text-align: center; color: var(--muted); background: var(--chip); border-radius: 5px; }
+.br-seed:empty { background: none; }
+.br-info { min-width: 0; }
+.br-team { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; font-size: 16px; line-height: 1.25; }
+.br-tbd { color: var(--muted); font-weight: 500; }
+.br-proj { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.br-adv { font-family: var(--f-label); font-weight: 700; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--up); }
+.br-score { font-family: var(--f-num); font-weight: 700; font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
+.br-row.lost .br-score, .br-row.trail .br-score, .br-row.lost .br-team a { color: var(--muted); }
+.br-row.mine { background: var(--mine); margin-inline: -14px; padding-inline: 14px; box-shadow: inset 3px 0 0 var(--gilt); }
+.br-game.tap .br-row.mine { margin-right: -30px; padding-right: 30px; }
+.br-byetag { font-family: var(--f-label); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.br-sub { margin: 12px 0 8px; font-family: var(--f-label); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.br-note, .br-proj-note { font-size: 13px; line-height: 1.4; color: var(--muted); margin: 0 0 12px; }
+.br-champ { background: var(--feature); color: var(--band-ink); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
+.br-champ-l { font-family: var(--f-label); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; }
+.br-champ-n { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1.1; text-transform: uppercase; }
+.br-champ-n a { color: inherit; text-decoration: none; }
+.br-champ-n .tb { width: 34px; height: 34px; }
+.br-champ-s { margin-top: 6px; font-size: 14px; opacity: 0.85; font-variant-numeric: tabular-nums; }
 .od-tag-line.st { margin: 4px 0 0 34px; }
 #st-odds .how { margin: 0 0 10px; }
 .num { text-align: right; white-space: nowrap; }
@@ -857,6 +888,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-block: 18p
       </details>
       <div class="odds" id="odds-list"></div>
     </div>
+    <div id="st-bracket" hidden></div>
   </section>
 
   <section id="rankings" aria-labelledby="h-rankings">
@@ -1034,6 +1066,9 @@ __TRADES__
 <!-- Playoff odds from scripts/odds.mjs (null outside the regular season). -->
 <script type="application/json" id="alerts-data">
 __ALERTS__
+</script>
+<script type="application/json" id="bracket-data">
+__BRACKET__
 </script>
 <script type="application/json" id="odds-data">
 __ODDS__
@@ -1393,8 +1428,111 @@ __ESPN__
     document.getElementById("st-table-btn").setAttribute("aria-pressed", String(v === "table"));
     document.getElementById("st-odds-btn").setAttribute("aria-pressed", String(v === "odds"));
     document.getElementById("st-table").hidden = v !== "table";
-    document.getElementById("st-odds").hidden = v !== "odds";
+    document.getElementById("st-odds").hidden = v !== "odds" || !!BR;
+    document.getElementById("st-bracket").hidden = v !== "odds" || !BR;
   }
+  // Playoff bracket (Dec 2026): during the playoffs the second view is the Bracket
+  // (scripts/bracket.mjs); it opens on it, and the Table is one tap away
+  var BR = null;
+  try { BR = JSON.parse(document.getElementById("bracket-data").textContent); } catch (e) {}
+  if (BR && !BR.rounds) BR = null;
+  if (BR) (function () {
+    document.getElementById("st-seg").hidden = false;
+    var btn = document.getElementById("st-odds-btn");
+    btn.textContent = "Bracket";
+    if (!ODDS || !ODDS.teams) {
+      document.getElementById("st-table-btn").addEventListener("click", function () { showStandings("table"); });
+      btn.addEventListener("click", function () { showStandings("odds"); });
+    }
+    var box = document.getElementById("st-bracket");
+    var seedOf = {};
+    BR.seeds.forEach(function (id, i) { seedOf[id] = i + 1; });
+    var lastRound = BR.rounds[BR.rounds.length - 1];
+    function slotText(x, r) {
+      if (x && x.winnerOf) return "Winner of " + seedOf[x.winnerOf[0]] + " vs " + seedOf[x.winnerOf[1]];
+      if (x === "lowest") return "Lowest seed left";
+      if (x === "highest") return "Highest seed left";
+      if (x === "advancer" && r === lastRound) return "Semifinal winner";
+      return "To be decided";
+    }
+    function row(x, p, j, g, r, other, op) {
+      var known = typeof x === "number";
+      var cls = "br-row";
+      if (known && g.st === "final" && g.win) cls += g.win === x ? " won" : " lost";
+      else if (known && g.st === "live" && p !== op) cls += p > op ? " lead" : " trail";
+      if (known && mine(x)) cls += " mine";
+      var rw = el("div", cls);
+      rw.append(el("span", "br-seed", known ? String(seedOf[x]) : ""));
+      var info = el("div", "br-info");
+      var nm = el("div", "br-team");
+      if (known) nm.append(badge(x, nameOf(x)), teamLink(x, nameOf(x)));
+      else nm.append(el("span", "br-tbd", slotText(x, r)));
+      info.append(nm);
+      if (known && g.st === "final" && g.win === x) info.append(el("div", "br-adv", r === lastRound && g !== r.third ? "Champion" : g === r.third ? "Third place" : "Advances"));
+      else if (known && (g.st === "live" || g.st === "pre") && j != null) info.append(el("div", "br-proj", "Proj " + pts(j)));
+      rw.append(info);
+      rw.append(el("div", "br-score", known && (g.st === "live" || g.st === "final") && p != null ? pts(p) : ""));
+      return rw;
+    }
+    function gameCard(g, r) {
+      var both = typeof g.a === "number" && typeof g.b === "number";
+      var card = el("article", "br-game" + (!both ? " tbd" : ""));
+      card.append(row(g.a, g.pa, g.ja, g, r, g.b, g.pb), row(g.b, g.pb, g.jb, g, r, g.a, g.pa));
+      // This week's games open the lineups sheet, like the Scoreboard
+      if (both && r.week === E.currentWeek) {
+        card.classList.add("tap");
+        var more = el("button", "game-more");
+        more.type = "button";
+        more.setAttribute("aria-label", "Lineups: " + nameOf(g.a) + " vs " + nameOf(g.b));
+        more.innerHTML = '<svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5"/></svg>';
+        card.append(more);
+        card.addEventListener("click", function (e) { if (!e.target.closest("a")) openMatchup(g.a, g.b); });
+      }
+      return card;
+    }
+    if (BR.projected) box.append(el("p", "br-proj-note", "Projected from the playoff odds. The real bracket is set after Week " + regWeeks + "."));
+    if (BR.champion) {
+      var fin = lastRound.games[0];
+      var other = fin.a === BR.champion ? fin.b : fin.a;
+      var ch = el("div", "br-champ");
+      ch.append(el("div", "br-champ-l", E.season + " Champion"));
+      var cn = el("div", "br-champ-n");
+      cn.append(badge(BR.champion, nameOf(BR.champion)), teamLink(BR.champion, nameOf(BR.champion)));
+      ch.append(cn);
+      var cw = fin.a === BR.champion ? fin.pa : fin.pb, cl = fin.a === BR.champion ? fin.pb : fin.pa;
+      ch.append(el("div", "br-champ-s", "Beat " + nameOf(other) + ", " + pts(cw) + "–" + pts(cl)));
+      box.append(ch);
+    }
+    BR.rounds.forEach(function (r) {
+      var sec = el("div", "br-round");
+      var head = el("div", "br-head");
+      var st = r.games.length && r.games.every(function (g) { return g.st === "final"; }) ? "Final"
+        : r.games.some(function (g) { return g.st === "live"; }) ? "Live"
+        : r.week === E.currentWeek ? "This week" : "";
+      head.append(el("h3", "br-name", r.name), el("span", "br-tag", "Week " + r.week + (st ? " · " + st : "")));
+      sec.append(head);
+      var bc = (r.byes || []).length ? el("article", "br-game br-bye") : null;
+      (r.byes || []).forEach(function (id) {
+        var rw = el("div", "br-row" + (mine(id) ? " mine" : ""));
+        rw.append(el("span", "br-seed", String(seedOf[id])));
+        var info = el("div", "br-info");
+        var nm = el("div", "br-team");
+        nm.append(badge(id, nameOf(id)), teamLink(id, nameOf(id)));
+        info.append(nm, el("div", "br-proj", "Straight to the " + (BR.rounds[1] ? BR.rounds[1].name.toLowerCase() : "next round")));
+        rw.append(info, el("div", "br-byetag", "Bye"));
+        bc.append(rw);
+      });
+      if (bc) sec.append(bc);
+      r.games.forEach(function (g) { sec.append(gameCard(g, r)); });
+      if (r.third) {
+        sec.append(el("div", "br-sub", "Third place"));
+        sec.append(gameCard(r.third, r));
+      }
+      box.append(sec);
+    });
+    var tie = E.seedingRule === "TOTAL_POINTS_SCORED" ? "points scored" : E.seedingRule === "H2H_RECORD" ? "head-to-head record" : "ESPN's tiebreaker";
+    box.append(el("p", "br-note", "Seeds 1–" + BR.teams + " by record, then " + tie + "." + (BR.byes ? " The top " + BR.byes + " get a first-round bye." : "") + (BR.reseed ? " After each round the bracket is reseeded: the top seed left plays the lowest seed left." : "")));
+  })();
   if (ODDS && ODDS.teams) (function () {
     document.getElementById("st-seg").hidden = false;
     document.getElementById("st-table-btn").addEventListener("click", function () { showStandings("table"); });
@@ -2353,7 +2491,8 @@ __ESPN__
   var kept = null;
   try { kept = JSON.parse(sessionStorage.getItem(KEEP) || "null"); sessionStorage.removeItem(KEEP); } catch (e) { kept = null; }
   if (kept && (kept.mw === "now" || kept.mw === "proj") && kept.mw !== mwMode) { mwMode = kept.mw; renderMW(); }
-  if (kept && kept.sv === "odds" && document.getElementById("st-odds-btn")) showStandings("odds");
+  // During the playoffs Standings opens on the Bracket unless the reader picked the Table
+  if (document.getElementById("st-odds-btn") && ((kept && kept.sv === "odds") || (BR && !(kept && kept.sv === "table")))) showStandings("odds");
   if (kept && Array.isArray(kept.open)) {
     Array.prototype.slice.call(document.querySelectorAll("main details")).forEach(function (d) { if (kept.open.indexOf(foldKey(d)) >= 0) d.open = true; });
   }

@@ -66,6 +66,7 @@ async function fromEspn() {
     playoffTeams: ss.playoffTeamCount,
     seedingRule: ss.playoffSeedingRule || null, // how ties in the standings are broken
     playoffLength: ss.playoffMatchupPeriodLength || 1, // weeks per playoff round
+    playoffReseed: ss.playoffReseed !== false, // ESPN reseeds after each round (top seed plays lowest left)
     // Every playoff game ESPN has set so far, finished or not: [week, home, away, bracket]
     playoffGames: a.schedule.filter((m) => m.matchupPeriodId > reg && m.away).map((m) => [m.matchupPeriodId, m.home.teamId, m.away.teamId, tier(m)]),
     teams,
