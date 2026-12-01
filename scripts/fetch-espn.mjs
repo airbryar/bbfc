@@ -27,6 +27,10 @@ async function fromEspn() {
   const cur = a.status.currentMatchupPeriod;
   const ss = (a.settings && a.settings.scheduleSettings) || {};
   const reg = ss.matchupPeriodCount || 99;
+  // Playoff games carry their bracket: W = winners bracket, W3 = third-place game,
+  // L = consolation ladder, N = other (for the Bracket view, scripts/bracket.mjs)
+  const tier = (m) => ({ WINNERS_BRACKET: "W", WINNERS_CONSOLATION_LADDER: "W3", LOSERS_CONSOLATION_LADDER: "L" })[m.playoffTierType] || "N";
+  const tierOf = (m) => (m.matchupPeriodId > reg ? { t: tier(m) } : {});
   const games = a.schedule
     .filter((m) => m.winner !== "UNDECIDED" && m.away)
     .map((m) => ({
@@ -34,11 +38,12 @@ async function fromEspn() {
       w: m.winner === "HOME" ? "H" : m.winner === "AWAY" ? "A" : "T",
       h: [m.home.teamId, r2(m.home.totalPoints)],
       a: [m.away.teamId, r2(m.away.totalPoints)],
+      ...tierOf(m),
     }));
   const side = (s) => [s.teamId, r2(s.totalPointsLive ?? s.totalPoints), r2(s.totalProjectedPointsLive ?? s.totalProjectedPoints)];
   const current = b.schedule
     .filter((m) => m.matchupPeriodId === cur && m.away)
-    .map((m) => ({ h: side(m.home), a: side(m.away) }));
+    .map((m) => ({ h: side(m.home), a: side(m.away), ...tierOf(m) }));
   const upcoming = a.schedule
     .filter((m) => m.winner === "UNDECIDED" && m.away && m.matchupPeriodId >= cur && m.matchupPeriodId <= reg)
     .map((m) => [m.matchupPeriodId, m.home.teamId, m.away.teamId]);
@@ -60,6 +65,9 @@ async function fromEspn() {
     regSeasonWeeks: ss.matchupPeriodCount,
     playoffTeams: ss.playoffTeamCount,
     seedingRule: ss.playoffSeedingRule || null, // how ties in the standings are broken
+    playoffLength: ss.playoffMatchupPeriodLength || 1, // weeks per playoff round
+    // Every playoff game ESPN has set so far, finished or not: [week, home, away, bracket]
+    playoffGames: a.schedule.filter((m) => m.matchupPeriodId > reg && m.away).map((m) => [m.matchupPeriodId, m.home.teamId, m.away.teamId, tier(m)]),
     teams,
     games,
     current,
