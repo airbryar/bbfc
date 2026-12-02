@@ -359,6 +359,10 @@ Scoreboard on Nov 22, 2026 (Bryar asked) so tapping Scores brings it straight up
     latest one before it (the league manager often upholds early). Checked against every
     trade this season. `notify.mjs` recognizes a deal already sent by who got whom, so a
     trade's date changing (or the Nov 10-11 "pending" alerts) never sends a second alert.
+    It also matches teams by ESPN team id, so a team renaming itself doesn't either (Dec 2,
+    2026: The Mouse Rats became The Gay Rats overnight and both of their old trades went out
+    again at 7:43 AM). `data/alerts-sent.json` keeps every name each team id has had
+    (`teamNames`) and an id-based key for each deal (`dealIds`).
   - A side that got no players got FAAB in this league (Bryar confirmed), so the card says
     "FAAB" there. ESPN doesn't record the dollars, so when Bryar gives an amount ("$3 for
     Tre Tucker"), add it to `tradeFaab` in `data/league.json`

@@ -126,24 +126,59 @@ const known = new Set(sent.trades || []);
 // Deals alerted while they were still "pending" (Nov 10-11, 2026) count too.
 const dealOfKey = (k) => k.slice(k.indexOf("|") + 1).split("|").map((seg) => { const i = seg.indexOf(":"); return seg.slice(0, i) + ":" + seg.slice(i + 1).split(",").sort().join(","); }).sort().join("|");
 const knownDeals = new Set([...[...known].map(dealOfKey), ...(sent.pending || [])]);
-const isKnown = (t) => known.has(tradeKey(t)) || knownDeals.has(dealKey(t));
+
+// Teams can be renamed on ESPN. On Dec 2, 2026 The Mouse Rats became The Gay Rats, and since
+// deals were only matched by team name, both of their old trades went out again. So deals are
+// also matched by ESPN team id: the ledger keeps every name each team id has had
+// (`teamNames`) and an id-based key for every deal it knows (`dealIds`).
+const EARLIER_NAMES = { 2: ["The Mouse Rats"] }; // names from before the ledger kept them
+const teamNames = sent.teamNames || {};
+const addName = (id, name) => {
+  const list = (teamNames[id] = teamNames[id] || []);
+  if (!name || list.includes(name)) return false;
+  list.push(name);
+  return true;
+};
+if (!sent.teamNames) for (const [id, list] of Object.entries(EARLIER_NAMES)) list.forEach((n) => addName(id, n));
+for (const t of espn.teams || []) if (addName(String(t.id), t.name)) changed = true;
+sent.teamNames = teamNames;
+// Names in the data now come straight from ESPN. A name in the ledger counts as a team's
+// only when no other team has ever had it.
+const currentId = Object.fromEntries((espn.teams || []).map((t) => [t.name, String(t.id)]));
+const holders = {};
+for (const [id, list] of Object.entries(teamNames)) for (const n of list) (holders[n] = holders[n] || new Set()).add(id);
+const pastId = (name) => (holders[name] && holders[name].size === 1 ? [...holders[name]][0] : null);
+const idSides = (sides) => (sides.includes(null) ? null : sides.sort().join("|"));
+const side = (id, players) => (id ? "#" + id + ":" + players.slice().sort().join(",") : null);
+// "#2:Kyren Williams (RB),Stefon Diggs (WR)|#12:...", or null if a team can't be placed
+const idKey = (t) => idSides((t.received || []).map((r) => side(currentId[r.team], r.players.map((p) => p.player))));
+const idOfDeal = (d) => idSides(d.split("|").map((seg) => { const i = seg.indexOf(":"); return side(pastId(seg.slice(0, i)), seg.slice(i + 1).split(",")); }));
+const dealIds = new Set(sent.dealIds || []);
+const idCount = dealIds.size;
+for (const d of knownDeals) { const k = idOfDeal(d); if (k) dealIds.add(k); }
+if (dealIds.size !== idCount) changed = true;
+const record = (t) => { known.add(tradeKey(t)); const k = idKey(t); if (k) dealIds.add(k); };
+
+const isKnown = (t) => known.has(tradeKey(t)) || knownDeals.has(dealKey(t)) || dealIds.has(idKey(t));
 let fresh = (tradesFile.trades || []).filter((t) => !known.has(tradeKey(t)));
-// Already sent under another date: just record the new key, no second alert
+// Already sent under another date or team name: just record the new key, no second alert
 const quiet = fresh.filter(isKnown);
-if (quiet.length) { quiet.forEach((t) => known.add(tradeKey(t))); sent.trades = [...known]; changed = true; }
+if (quiet.length) { quiet.forEach(record); changed = true; }
 fresh = fresh.filter((t) => !isKnown(t));
 if (fresh.length > 3) {
   // A big batch (say, the list was rebuilt) gets one summary instead of a flood
   if (await attempt("trades", () => send({ heading: "Trade alert", text: `${fresh.length} new trades. See them in the Trade Center.`, path: "#trades", tag: "trades" }))) {
-    fresh.forEach((t) => known.add(tradeKey(t)));
+    fresh.forEach(record);
   }
 } else {
   for (const t of fresh) {
     const text = tradeText(t);
-    if (await attempt("a trade", () => send({ heading: "Trade alert", text, path: "#trades", tag: "trades" }))) known.add(tradeKey(t));
+    if (await attempt("a trade", () => send({ heading: "Trade alert", text, path: "#trades", tag: "trades" }))) record(t);
   }
 }
-if (fresh.length) { sent.trades = [...known]; changed = true; }
+if (fresh.length) changed = true;
+sent.trades = [...known];
+sent.dealIds = [...dealIds];
 
 // Newspaper
 if (now.news && now.news !== sent.news && latestEdition) {
