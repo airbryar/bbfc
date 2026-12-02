@@ -30,9 +30,69 @@
  "poddy": "https://soundcloud.com/thepoddy/shabbat-shalom-the-poddy",
  "final": 12,
  "startedAt": "2026-11-07T05:25:28.603Z",
- "updatedAt": "2026-12-02T12:43:58.732Z",
+ "updatedAt": "2026-12-02T12:49:54.665Z",
  "pending": [
   "Lisan al Gibbs:C.J. Stroud (QB)|The Silly Geese:Zach Charbonnet (RB)",
   "I want my Nickleback:Tre Tucker (WR)"
+ ],
+ "teamNames": {
+  "1": [
+   "The Silly Geese"
+  ],
+  "2": [
+   "The Mouse Rats",
+   "The Gay Rats"
+  ],
+  "3": [
+   "The House Cats"
+  ],
+  "4": [
+   "Illegal use of hands"
+  ],
+  "5": [
+   "Breece's Pieces"
+  ],
+  "6": [
+   "Pteem Shteevenshun"
+  ],
+  "7": [
+   "After Bowers"
+  ],
+  "8": [
+   "Lisan al Gibbs"
+  ],
+  "9": [
+   "Real Man of Genius"
+  ],
+  "10": [
+   "GAYleb williams"
+  ],
+  "11": [
+   "Every Inch Matters"
+  ],
+  "12": [
+   "I want my Nickleback"
+  ]
+ },
+ "dealIds": [
+  "#3:Rico Dowdle (RB)",
+  "#12:DK Metcalf (WR),Ollie Gordon II (RB)|#8:Tee Higgins (WR)",
+  "#11:Kyler Murray (QB)|#12:Kendre Miller (RB)",
+  "#11:Kendre Miller (RB)|#12:Kyler Murray (QB)",
+  "#1:RJ Harvey (RB)|#3:Kaelon Black (RB),Tre Tucker (WR)",
+  "#1:Cam Skattebo (RB)|#2:Omarion Hampton (RB),Patrick Mahomes (QB)",
+  "#9:Tyler Allgeier (RB)",
+  "#12:David Montgomery (RB),J.K. Dobbins (RB)|#1:KC Concepcion (WR),Omarion Hampton (RB)",
+  "#11:Emmett Johnson (RB),Jordyn Tyson (WR),Michael Wilson (WR)|#1:A.J. Brown (WR),Adonai Mitchell (WR),Kaelon Black (RB)",
+  "#5:Joe Burrow (QB),Ladd McConkey (WR)|#9:Aaron Jones Sr. (RB),Travis Kelce (TE)",
+  "#12:Jalen Coker (WR),Juwan Johnson (TE),Rico Dowdle (RB),Romeo Doubs (WR)|#7:Alvin Kamara (RB),DJ Moore (WR),Kyle Pitts Sr. (TE)",
+  "#11:Kenneth Walker III (RB)|#12:Jayden Daniels (QB),Omarion Hampton (RB),Tee Higgins (WR)",
+  "#1:Zach Charbonnet (RB)|#8:C.J. Stroud (QB)",
+  "#12:Tre Tucker (WR)",
+  "#12:George Kittle (TE),Kyren Williams (RB)|#4:Josh Jacobs (RB)",
+  "#12:Jordan Mason (RB),Stefon Diggs (WR)|#7:Saquon Barkley (RB)",
+  "#12:Jaylen Waddle (WR),Josh Downs (WR)|#6:George Kittle (TE)",
+  "#12:Ashton Jeanty (RB),Jordan Addison (WR)|#2:Kyren Williams (RB),Stefon Diggs (WR)",
+  "#12:Commanders D/ST (D/ST)|#9:Patriots D/ST (D/ST)"
  ]
 }
