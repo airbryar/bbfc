@@ -301,8 +301,11 @@ Scoreboard on Nov 22, 2026 (Bryar asked) so tapping Scores brings it straight up
     switch on by itself after Week 14): `scripts/bracket.mjs` builds it from ESPN on every
     build and returns null until the regular season is over (all Week 14 games final, or
     ESPN's week past 14), so nothing shows before then. After that the "Playoff odds"
-    button reads "Bracket" and Standings opens on it; the Table is one tap away, and a
-    reader's pick carries over refreshes. It shows ESPN's seeds, the first round with the
+    button reads "Bracket" and Standings opens on it. **The regular-season Table is hidden
+    during the playoffs** (Bryar, Dec 3, 2026: not needed then; team pages still show each
+    record): Standings is just Bracket / Losers, the heading tag reads "Weeks 15–17" and
+    the lede "The top 6 play for the title. The other 6 race to stay out of last." A
+    reader's pick (Bracket or Losers) carries over refreshes. It shows ESPN's seeds, the first round with the
     top-2 byes ("Straight to the semifinals"), each round's games with projections, live
     scores and an "Advances" tag, dashed cards with "Winner of 3 vs 6" / "Lowest seed
     left" / "Semifinal winner" until an opponent is set, a third-place game if ESPN has
@@ -320,7 +323,7 @@ Scoreboard on Nov 22, 2026 (Bryar asked) so tapping Scores brings it straight up
     `losersBracket.punishment` in `data/league.json` (remove `losersBracket` to turn the view
     off). `scripts/losers.mjs` builds it from each team's consolation game every week (ESPN
     gave every non-playoff team a game each playoff week in 2023-2025); null until the
-    bracket exists. A third Standings button, "Losers" (Table / Bracket / Losers), kept across
+    bracket exists. The second Standings button, "Losers" (Bracket / Losers), kept across
     refreshes. Highest total first; each row has the weekly points (live week in ink with a
     red dot), the total, and green cushion over last place or red gap to the next team. A red
     dashed "Trick-or-treat line" ("Punishment line" if the punishment isn't trick-or-treating)

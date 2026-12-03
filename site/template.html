@@ -890,7 +890,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-block: 18p
       <h2 id="h-standings">Standings</h2>
       <span class="tag" id="median-tag"></span>
     </div>
-    <p class="lede">Record counts two games a week: head-to-head plus the median game.</p>
+    <p class="lede" id="st-lede">Record counts two games a week: head-to-head plus the median game.</p>
     <div class="seg" role="group" aria-label="Standings view" id="st-seg" hidden>
       <button type="button" id="st-table-btn" aria-pressed="true">Table</button>
       <button type="button" id="st-odds-btn" aria-pressed="false">Playoff odds</button>
@@ -1475,6 +1475,12 @@ __ESPN__
   if (BR && !BR.rounds) BR = null;
   if (BR) (function () {
     document.getElementById("st-seg").hidden = false;
+    // The regular-season Table isn't needed once the playoffs start (Bryar, Dec 3, 2026):
+    // Standings becomes Bracket / Losers, and the heading lines describe the playoffs
+    document.getElementById("st-table-btn").hidden = true;
+    var mt0 = document.getElementById("median-tag");
+    mt0.textContent = "Weeks " + BR.rounds[0].week + "–" + BR.rounds[BR.rounds.length - 1].week;
+    document.getElementById("st-lede").textContent = BR.projected ? "Projected playoff field." : "The top " + BR.teams + " play for the title.";
     var btn = document.getElementById("st-odds-btn");
     btn.textContent = "Bracket";
     if (!ODDS || !ODDS.teams) {
@@ -1580,6 +1586,7 @@ __ESPN__
     var lb = document.getElementById("st-losers-btn");
     lb.hidden = false;
     lb.addEventListener("click", function () { showStandings("losers"); });
+    if (!LOS.projected) document.getElementById("st-lede").textContent += " The other " + LOS.rows.length + " race to stay out of last.";
     var box = document.getElementById("st-losers");
     var w1 = LOS.weeks[0], wN = LOS.weeks[LOS.weeks.length - 1];
     var range = "Weeks " + w1 + "–" + wN;
@@ -2601,9 +2608,12 @@ __ESPN__
   var kept = null;
   try { kept = JSON.parse(sessionStorage.getItem(KEEP) || "null"); sessionStorage.removeItem(KEEP); } catch (e) { kept = null; }
   if (kept && (kept.mw === "now" || kept.mw === "proj") && kept.mw !== mwMode) { mwMode = kept.mw; renderMW(); }
-  // During the playoffs Standings opens on the Bracket unless the reader picked the Table
-  if (document.getElementById("st-odds-btn") && ((kept && kept.sv === "odds") || (BR && !(kept && (kept.sv === "table" || kept.sv === "losers"))))) showStandings("odds");
-  if (LOS && kept && kept.sv === "losers") showStandings("losers");
+  // During the playoffs Standings shows the Bracket, or the Losers view if that's what the
+  // reader had open; the regular-season Table is gone then
+  if (BR) {
+    showStandings(LOS && kept && kept.sv === "losers" ? "losers" : "odds");
+    if (!LOS) document.getElementById("st-seg").hidden = true;
+  } else if (kept && kept.sv === "odds" && document.getElementById("st-odds-btn")) showStandings("odds");
   if (kept && Array.isArray(kept.open)) {
     Array.prototype.slice.call(document.querySelectorAll("main details")).forEach(function (d) { if (kept.open.indexOf(foldKey(d)) >= 0) d.open = true; });
   }
