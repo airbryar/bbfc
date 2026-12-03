@@ -223,6 +223,36 @@ a.tlink:hover { text-decoration: underline; }
 .br-champ-n a { color: inherit; text-decoration: none; }
 .br-champ-n .tb { width: 34px; height: 34px; }
 .br-champ-s { margin-top: 6px; font-size: 14px; opacity: 0.85; font-variant-numeric: tabular-nums; }
+/* Losers Bracket (Standings › Losers, during the playoffs): lowest total over the playoff weeks loses */
+.lb { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; margin-bottom: 10px; }
+.lb-row { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; padding-block: 10px; border-top: 1px solid var(--line); }
+.lb-row:first-child, .lb-cut + .lb-row { border-top: 0; }
+.lb-rk { align-self: start; font-family: var(--f-num); font-weight: 700; font-size: 18px; line-height: 1.25; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lb-info { min-width: 0; }
+.lb-team { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; font-size: 16px; line-height: 1.25; }
+.lb-wk { margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lb-wk .lb-now { color: var(--ink); font-weight: 600; }
+.lb-wk > span { white-space: nowrap; }
+.lb-dot { display: inline-block; width: 6px; height: 6px; margin: 0 0 1px 4px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+.lb-tag { margin-top: 3px; font-family: var(--f-label); font-weight: 700; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--down); }
+.lb-right { text-align: right; white-space: nowrap; }
+.lb-total { font-family: var(--f-num); font-weight: 700; font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
+.lb-diff { margin-top: 4px; font-family: var(--f-label); font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+.lb-diff.up { color: var(--up); }
+.lb-diff.down { color: var(--down); }
+.lb-row.hook { margin-inline: -14px; padding-inline: 14px; box-shadow: inset 3px 0 0 var(--down); }
+.lb-row.mine { margin-inline: -14px; padding-inline: 14px; background: var(--mine); }
+.lb-row.mine:not(.hook) { box-shadow: inset 3px 0 0 var(--gilt); }
+.lb-cut { height: 0; border-top: 2px dashed var(--down); margin-block: 9px; text-align: center; }
+.lb-cut span { position: relative; top: -0.8em; padding: 0 8px; background: var(--surface); font-family: var(--f-label); font-weight: 700; font-size: 11px; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: var(--down); }
+.lb-proj { margin: 0 0 8px; font-size: 14px; line-height: 1.4; }
+.lb-proj b { font-weight: 600; }
+.lb-loser { background: var(--surface); border: 2px solid var(--down); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
+.lb-loser-l { font-family: var(--f-label); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--down); }
+.lb-loser-n { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1.1; text-transform: uppercase; }
+.lb-loser-n a { color: inherit; text-decoration: none; }
+.lb-loser-n .tb { width: 34px; height: 34px; }
+.lb-loser-s { margin-top: 6px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .od-tag-line.st { margin: 4px 0 0 34px; }
 #st-odds .how { margin: 0 0 10px; }
 .num { text-align: right; white-space: nowrap; }
@@ -864,6 +894,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-block: 18p
     <div class="seg" role="group" aria-label="Standings view" id="st-seg" hidden>
       <button type="button" id="st-table-btn" aria-pressed="true">Table</button>
       <button type="button" id="st-odds-btn" aria-pressed="false">Playoff odds</button>
+      <button type="button" id="st-losers-btn" aria-pressed="false" hidden>Losers</button>
     </div>
     <div class="table-wrap" id="st-table">
       <table>
@@ -889,6 +920,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-block: 18p
       <div class="odds" id="odds-list"></div>
     </div>
     <div id="st-bracket" hidden></div>
+    <div id="st-losers" hidden></div>
   </section>
 
   <section id="rankings" aria-labelledby="h-rankings">
@@ -1069,6 +1101,9 @@ __ALERTS__
 </script>
 <script type="application/json" id="bracket-data">
 __BRACKET__
+</script>
+<script type="application/json" id="losers-data">
+__LOSERS__
 </script>
 <script type="application/json" id="odds-data">
 __ODDS__
@@ -1430,6 +1465,8 @@ __ESPN__
     document.getElementById("st-table").hidden = v !== "table";
     document.getElementById("st-odds").hidden = v !== "odds" || !!BR;
     document.getElementById("st-bracket").hidden = v !== "odds" || !BR;
+    document.getElementById("st-losers-btn").setAttribute("aria-pressed", String(v === "losers"));
+    document.getElementById("st-losers").hidden = v !== "losers";
   }
   // Playoff bracket (Dec 2026): during the playoffs the second view is the Bracket
   // (scripts/bracket.mjs); it opens on it, and the Table is one tap away
@@ -1532,6 +1569,79 @@ __ESPN__
     });
     var tie = E.seedingRule === "TOTAL_POINTS_SCORED" ? "points scored" : E.seedingRule === "H2H_RECORD" ? "head-to-head record" : "ESPN's tiebreaker";
     box.append(el("p", "br-note", "Seeds 1–" + BR.teams + " by record, then " + tie + "." + (BR.byes ? " The top " + BR.byes + " get a first-round bye." : "") + (BR.reseed ? " After each round the bracket is reseeded: the top seed left plays the lowest seed left." : "")));
+  })();
+  // Losers Bracket (Dec 2026): the teams that missed the playoffs race over the playoff
+  // weeks; lowest total points loses (scripts/losers.mjs). A third Standings view.
+  var LOS = null;
+  try { LOS = JSON.parse(document.getElementById("losers-data").textContent); } catch (e) {}
+  if (LOS && !LOS.rows) LOS = null;
+  if (LOS) (function () {
+    document.getElementById("st-seg").hidden = false;
+    var lb = document.getElementById("st-losers-btn");
+    lb.hidden = false;
+    lb.addEventListener("click", function () { showStandings("losers"); });
+    var box = document.getElementById("st-losers");
+    var w1 = LOS.weeks[0], wN = LOS.weeks[LOS.weeks.length - 1];
+    var range = "Weeks " + w1 + "–" + wN;
+    var n = LOS.rows.length;
+    if (LOS.projected) box.append(el("p", "br-proj-note", "Projected from the playoff odds. The real field is set after Week " + regWeeks + "."));
+    if (LOS.loser) {
+      var L = LOS.teams[LOS.loser];
+      var card = el("div", "lb-loser");
+      card.append(el("div", "lb-loser-l", E.season + " Losers Bracket"));
+      var ln = el("div", "lb-loser-n");
+      ln.append(badge(LOS.loser, nameOf(LOS.loser)), teamLink(LOS.loser, nameOf(LOS.loser)));
+      card.append(ln);
+      card.append(el("div", "lb-loser-s", (LOS.punishment ? "Has to " + LOS.punishment + " · " : "") + pts(L.total) + " points over " + range));
+      box.append(card);
+    }
+    var head = el("div", "br-head");
+    var st = LOS.done ? "Final" : LOS.live ? "Week " + LOS.nowWeek + " · Live" : LOS.through ? "Through Week " + LOS.through : range;
+    head.append(el("h3", "br-name", "Losers Bracket"), el("span", "br-tag", st));
+    box.append(head);
+    box.append(el("p", "br-note", "The " + n + " teams that missed the playoffs. Lowest total over " + range + (LOS.punishment ? " has to " + LOS.punishment + "." : " finishes last.")));
+    if (LOS.live && LOS.projLast) {
+      var pj = el("p", "lb-proj");
+      pj.append("Projected to finish last: ", el("b", null, nameOf(LOS.projLast)), ", " + pts(LOS.projGap) + " behind the next team.");
+      box.append(pj);
+    }
+    var list = el("div", "lb");
+    var lastT = LOS.last ? LOS.teams[LOS.last].total : 0;
+    LOS.rows.forEach(function (id, i) {
+      var T = LOS.teams[id];
+      var isLast = LOS.started && i === n - 1;
+      if (isLast) {
+        var cut = el("div", "lb-cut");
+        cut.append(el("span", null, !LOS.punishment ? "Last place" : /trick/i.test(LOS.punishment) ? "Trick-or-treat line" : "Punishment line"));
+        list.append(cut);
+      }
+      var rw = el("div", "lb-row" + (isLast ? " hook" : "") + (mine(id) ? " mine" : ""));
+      rw.append(el("span", "lb-rk", LOS.started ? String(i + 1) : ""));
+      var info = el("div", "lb-info");
+      var nm = el("div", "lb-team");
+      nm.append(badge(id, nameOf(id)), teamLink(id, nameOf(id)));
+      info.append(nm);
+      var wk = el("div", "lb-wk");
+      T.weeks.forEach(function (x, k) {
+        if (k) wk.append(" · ");
+        var s = el("span", x.st === "live" ? "lb-now" : null, "W" + LOS.weeks[k] + " " + (x.p == null || (x.st === "pre" && !x.p) ? "–" : pts(x.p)));
+        if (x.st === "live") s.append(el("span", "lb-dot"));
+        wk.append(s);
+      });
+      info.append(wk);
+      if (isLast) info.append(el("div", "lb-tag", LOS.done ? "Loser" : "On the hook"));
+      rw.append(info);
+      var right = el("div", "lb-right");
+      right.append(el("div", "lb-total", LOS.started ? pts(T.total) : "–"));
+      if (LOS.started) {
+        if (isLast) right.append(el("div", "lb-diff down", "−" + pts(LOS.gap)));
+        else right.append(el("div", "lb-diff up", "+" + pts(T.total - lastT)));
+      }
+      rw.append(right);
+      list.append(rw);
+    });
+    box.append(list);
+    box.append(el("p", "br-note", "Every point in each week's game counts; wins and losses don't. Green is the cushion over last place; red is how far last place trails the next team."));
   })();
   if (ODDS && ODDS.teams) (function () {
     document.getElementById("st-seg").hidden = false;
@@ -2492,7 +2602,8 @@ __ESPN__
   try { kept = JSON.parse(sessionStorage.getItem(KEEP) || "null"); sessionStorage.removeItem(KEEP); } catch (e) { kept = null; }
   if (kept && (kept.mw === "now" || kept.mw === "proj") && kept.mw !== mwMode) { mwMode = kept.mw; renderMW(); }
   // During the playoffs Standings opens on the Bracket unless the reader picked the Table
-  if (document.getElementById("st-odds-btn") && ((kept && kept.sv === "odds") || (BR && !(kept && kept.sv === "table")))) showStandings("odds");
+  if (document.getElementById("st-odds-btn") && ((kept && kept.sv === "odds") || (BR && !(kept && (kept.sv === "table" || kept.sv === "losers"))))) showStandings("odds");
+  if (LOS && kept && kept.sv === "losers") showStandings("losers");
   if (kept && Array.isArray(kept.open)) {
     Array.prototype.slice.call(document.querySelectorAll("main details")).forEach(function (d) { if (kept.open.indexOf(foldKey(d)) >= 0) d.open = true; });
   }
