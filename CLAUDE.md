@@ -102,7 +102,7 @@ worked, and report once:
    `data/league.json`) into `data/pod.json`.
 4. `scripts/build.mjs` fills the placeholders in `site/template.html` (`__ESPN__`,
    `__PR__`, `__LEAGUE__`, `__POD__`, `__NEWS__`, `__LOGOS__`, `__TRADES__`, `__ODDS__`,
-   `__BRACKET__`, `__ICONV__`) and writes `_site/`, including `data/stamp.json` and `data/trades.json`.
+   `__BRACKET__`, `__LOSERS__`, `__ICONV__`) and writes `_site/`, including `data/stamp.json` and `data/trades.json`.
    It computes the playoff odds with `scripts/odds.mjs` on every build, and builds
    `_site/team.html` from `site/team.html` (`__ESPN__`, `__ODDS__`, `__TEAMX__` for power
    ranks and top players, `__TRADES__`, `__HISTORY__`, `__LOGOS__`, `__ICONV__`).
@@ -212,11 +212,12 @@ Tooling notes from past sessions:
 | `scripts/power.mjs` | Power-rankings formula, the same one the page uses (also gives team pages their rank) |
 | `scripts/odds.mjs` | Playoff odds: 10,000 simulations of the rest of the regular season |
 | `scripts/bracket.mjs` | The playoff bracket for Standings (null until the regular season is over) |
+| `scripts/losers.mjs` | The Losers Bracket race for Standings (null until the bracket exists) |
 | `site/team.html` | Team pages (one page; `team.html?t=<team id>`) |
 | `scripts/fetch-newsroom.mjs` | Gathers everything the Newspaper writer needs into `data/newsroom.json` |
 | `scripts/add-edition.mjs` | Validates a Newspaper draft and adds it to `data/news.json` |
 | `scripts/make-logos.mjs`, `scripts/make-brand.mjs` | Turn uploaded team pictures and the league logo into site images |
-| `data/league.json` | Power-ranking weights, optional team "takes", league ID and season, podcast feed, `liveEveryMinute` |
+| `data/league.json` | Power-ranking weights, optional team "takes", league ID and season, podcast feed, `liveEveryMinute`, `losersBracket` (this year's punishment) |
 | `data/espn.json`, `data/pod.json` | Latest league data and podcast episodes |
 | `data/trades.json` | Trades with points since; a fallback copy (the live site's is usually newer) |
 | `data/lineups.json` | Written fresh each update and published; not saved in the repo |
@@ -312,6 +313,20 @@ Scoreboard on Nov 22, 2026 (Bryar asked) so tapping Scores brings it straight up
     `playoffReseed` and each playoff game's bracket (`t`: W, W3, L, N). To preview it in
     the regular season, build with `BRACKET_PREVIEW=1` (seeds come from the playoff odds,
     with a "Projected" note); the live workflow never sets it.
+  - **Losers Bracket** (Dec 2026; Bryar's idea, approved from screenshots on Dec 3, switching
+    on with the bracket after Week 14): the 6 teams that miss the playoffs race over the
+    playoff weeks (15-17), and the lowest **total points** loses (wins and losses don't
+    count) and takes that year's punishment (2026: trick-or-treat at 10 houses), set as
+    `losersBracket.punishment` in `data/league.json` (remove `losersBracket` to turn the view
+    off). `scripts/losers.mjs` builds it from each team's consolation game every week (ESPN
+    gave every non-playoff team a game each playoff week in 2023-2025); null until the
+    bracket exists. A third Standings button, "Losers" (Table / Bracket / Losers), kept across
+    refreshes. Highest total first; each row has the weekly points (live week in ink with a
+    red dot), the total, and green cushion over last place or red gap to the next team. A red
+    dashed "Trick-or-treat line" ("Punishment line" if the punishment isn't trick-or-treating)
+    sits above last place, tagged "On the hook", then "Loser". During a live week a line
+    names who's projected to finish last (ESPN's live projections). Once Week 17 is final a
+    red-bordered card at the top names the loser and the punishment.
 - **Team names** in Standings, the Scoreboard and the odds view link to that team's page.
 - **Median scoring:** each week the top 6 scores win a median game. A team's record
   includes median games.
