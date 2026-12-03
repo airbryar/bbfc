@@ -1,0 +1,47 @@
+name: Losers Bracket screenshots (temporary)
+
+# Preview only, on the losers-shots branch: builds the Losers Bracket view with made-up
+# playoff-week scores (mid-race and finished), screenshots it at iPhone size, and saves
+# the pictures to this branch. Never merged.
+on:
+  push:
+    branches: [losers-shots]
+    paths: [".github/workflows/losers-shots.yml", ".preview/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/fetch-espn.mjs
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+      - name: Build the examples
+        run: |
+          cp data/espn.json /tmp/espn.json
+          node .preview/sample-losers.mjs mid && node scripts/build.mjs && cp -r _site /tmp/mid
+          cp /tmp/espn.json data/espn.json
+          node .preview/sample-losers.mjs final && node scripts/build.mjs && cp -r _site /tmp/final
+      - name: Screenshots
+        run: |
+          mkdir -p /tmp/tool && cp .preview/shot.mjs /tmp/tool/ && cd /tmp/tool
+          npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i playwright@1 >/dev/null
+          (cd /tmp/mid && python3 -m http.server 8101 >/dev/null 2>&1 &) ; (cd /tmp/final && python3 -m http.server 8102 >/dev/null 2>&1 &)
+          sleep 2
+          node shot.mjs http://localhost:8101/index.html /tmp/losers-mid losers example
+          node shot.mjs http://localhost:8102/index.html /tmp/losers-final losers example
+      - name: Save them to this branch
+        run: |
+          git checkout -- data || true
+          mkdir -p shots && cp /tmp/losers-*.png shots/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shots && git commit -m "Losers Bracket screenshots" && git push origin HEAD:losers-shots
