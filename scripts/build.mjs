@@ -5,6 +5,7 @@ import { computeOdds } from "./odds.mjs";
 import { computePower } from "./power.mjs";
 import { shownWeek } from "./show-week.mjs";
 import { addFaab } from "./trade-faab.mjs";
+import { computeBracket } from "./bracket.mjs";
 
 const read = (p) => fs.readFileSync(p, "utf8");
 const espn = JSON.parse(read("data/espn.json"));
@@ -21,6 +22,8 @@ addFaab(trades, league); // FAAB amounts Bryar gave (tradeFaab in data/league.js
 
 // Playoff odds for the rest of the regular season (null once the playoffs start)
 const odds = computeOdds(espn);
+// The playoff bracket (null in the regular season; BRACKET_PREVIEW=1 shows a projected one)
+const bracket = computeBracket(espn, odds, { preview: !!process.env.BRACKET_PREVIEW });
 // On Tuesdays the pages keep showing the week that just finished (scripts/show-week.mjs)
 const shown = shownWeek(espn);
 if (shown !== espn) console.log(`Showing week ${shown.currentWeek} final scores until Wednesday (ESPN is on week ${espn.currentWeek})`);
@@ -51,6 +54,7 @@ const blocks = {
   __LOGOS__: safe(logos, true),
   __TRADES__: safe({ through: trades.through || null, deadline: trades.deadline || null, week: trades.week || null, trades: trades.trades || [], faab: trades.faab || null, pickups: trades.pickups || [] }),
   __ODDS__: safe(odds),
+  __BRACKET__: safe(bracket),
   __ALERTS__: safe({ appId: league.onesignalAppId || null }),
   __ICONV__: brand.iconVersion || "1",
 };

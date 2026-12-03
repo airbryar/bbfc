@@ -102,7 +102,7 @@ worked, and report once:
    `data/league.json`) into `data/pod.json`.
 4. `scripts/build.mjs` fills the placeholders in `site/template.html` (`__ESPN__`,
    `__PR__`, `__LEAGUE__`, `__POD__`, `__NEWS__`, `__LOGOS__`, `__TRADES__`, `__ODDS__`,
-   `__ICONV__`) and writes `_site/`, including `data/stamp.json` and `data/trades.json`.
+   `__BRACKET__`, `__ICONV__`) and writes `_site/`, including `data/stamp.json` and `data/trades.json`.
    It computes the playoff odds with `scripts/odds.mjs` on every build, and builds
    `_site/team.html` from `site/team.html` (`__ESPN__`, `__ODDS__`, `__TEAMX__` for power
    ranks and top players, `__TRADES__`, `__HISTORY__`, `__LOGOS__`, `__ICONV__`).
@@ -211,6 +211,7 @@ Tooling notes from past sessions:
 | `site/record-book.html` | The Record Book page |
 | `scripts/power.mjs` | Power-rankings formula, the same one the page uses (also gives team pages their rank) |
 | `scripts/odds.mjs` | Playoff odds: 10,000 simulations of the rest of the regular season |
+| `scripts/bracket.mjs` | The playoff bracket for Standings (null until the regular season is over) |
 | `site/team.html` | Team pages (one page; `team.html?t=<team id>`) |
 | `scripts/fetch-newsroom.mjs` | Gathers everything the Newspaper writer needs into `data/newsroom.json` |
 | `scripts/add-edition.mjs` | Validates a Newspaper draft and adds it to `data/news.json` |
@@ -295,6 +296,22 @@ Scoreboard on Nov 22, 2026 (Bryar asked) so tapping Scores brings it straight up
     in progress uses ESPN's live projections, narrowing as games finish, so the odds move
     during games. Median games count. Ties follow ESPN's `seedingRule`. Seeded, so the
     same data gives the same odds. Hidden once the regular season ends.
+  - **Bracket** (Dec 2026; Bryar approved it from screenshots on Dec 3 and asked that it
+    switch on by itself after Week 14): `scripts/bracket.mjs` builds it from ESPN on every
+    build and returns null until the regular season is over (all Week 14 games final, or
+    ESPN's week past 14), so nothing shows before then. After that the "Playoff odds"
+    button reads "Bracket" and Standings opens on it; the Table is one tap away, and a
+    reader's pick carries over refreshes. It shows ESPN's seeds, the first round with the
+    top-2 byes ("Straight to the semifinals"), each round's games with projections, live
+    scores and an "Advances" tag, dashed cards with "Winner of 3 vs 6" / "Lowest seed
+    left" / "Semifinal winner" until an opponent is set, a third-place game if ESPN has
+    one, and a navy champion card once the final is done. This week's games open the
+    lineups sheet like the Scoreboard. League settings (checked Dec 1, 2026): 6 teams,
+    one-week rounds in Weeks 15-17, top 2 seeds get byes, reseeded after each round,
+    ties broken by points scored. `fetch-espn.mjs` saves `playoffGames`, `playoffLength`,
+    `playoffReseed` and each playoff game's bracket (`t`: W, W3, L, N). To preview it in
+    the regular season, build with `BRACKET_PREVIEW=1` (seeds come from the playoff odds,
+    with a "Projected" note); the live workflow never sets it.
 - **Team names** in Standings, the Scoreboard and the odds view link to that team's page.
 - **Median scoring:** each week the top 6 scores win a median game. A team's record
   includes median games.
