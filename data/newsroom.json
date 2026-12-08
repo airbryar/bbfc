@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-07T09:46:55.194Z",
+ "fetchedAt": "2026-12-08T12:38:07.155Z",
  "notes": [
   "Each week a team plays two games: its head-to-head matchup, plus a game against the league median (the top 6 scores of the week win it). 'record' combines both; 'h2h' and 'vsMedian' split them.",
   "The top 6 seeds make the playoffs. The regular season is 14 weeks.",
@@ -10,8 +10,8 @@
   "thisWeek.liveStatus (when present) is the week in progress as of 'asOf': each team's points so far and projection, how far it sits from the current and projected median (the midpoint of the 6th and 7th scores), and its starters still to play with their NFL games (times Eastern). Nothing in it is final."
  ],
  "season": 2026,
- "currentWeek": 13,
- "lastFinishedWeek": 12,
+ "currentWeek": 14,
+ "lastFinishedWeek": 13,
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "tradeDeadline": "2026-12-02",
@@ -21,36 +21,36 @@
    "name": "Lisan al Gibbs",
    "manager": "Josh",
    "seed": 1,
-   "record": "22-2",
-   "w": 22,
+   "record": "24-2",
+   "w": 24,
    "l": 2,
    "t": 0,
-   "pf": 1540.9,
-   "pa": 1133.56,
-   "streak": "W8",
+   "pf": 1643.12,
+   "pa": 1208.88,
+   "streak": "W9",
    "trades": 2,
    "pickups": 11,
    "faabSpent": 78,
-   "h2h": "11-1",
-   "vsMedian": "11-1",
+   "h2h": "12-1",
+   "vsMedian": "12-1",
    "topPlayers": [
     {
      "player": "Jahmyr Gibbs",
      "pos": "RB",
-     "ptsWhileStarted": 304.4,
-     "starts": 11
+     "ptsWhileStarted": 325.4,
+     "starts": 12
     },
     {
      "player": "D'Andre Swift",
      "pos": "RB",
-     "ptsWhileStarted": 178.4,
-     "starts": 11
+     "ptsWhileStarted": 181.9,
+     "starts": 12
     },
     {
      "player": "Trey McBride",
      "pos": "TE",
-     "ptsWhileStarted": 158.5,
-     "starts": 12
+     "ptsWhileStarted": 170.4,
+     "starts": 13
     }
    ]
   },
@@ -59,36 +59,36 @@
    "name": "GAYleb williams",
    "manager": "Landon",
    "seed": 2,
-   "record": "16-8",
-   "w": 16,
-   "l": 8,
+   "record": "17-9",
+   "w": 17,
+   "l": 9,
    "t": 0,
-   "pf": 1415.98,
-   "pa": 1169.24,
-   "streak": "W6",
+   "pf": 1510.54,
+   "pa": 1218.14,
+   "streak": "L1",
    "trades": 0,
    "pickups": 13,
    "faabSpent": 32,
-   "h2h": "7-5",
-   "vsMedian": "9-3",
+   "h2h": "8-5",
+   "vsMedian": "9-4",
    "topPlayers": [
     {
      "player": "Chuba Hubbard",
      "pos": "RB",
-     "ptsWhileStarted": 211.1,
-     "starts": 10
+     "ptsWhileStarted": 222.3,
+     "starts": 11
     },
     {
      "player": "Javonte Williams",
      "pos": "RB",
-     "ptsWhileStarted": 191.9,
-     "starts": 11
+     "ptsWhileStarted": 198,
+     "starts": 12
     },
     {
      "player": "Amon-Ra St. Brown",
      "pos": "WR",
-     "ptsWhileStarted": 181.2,
-     "starts": 11
+     "ptsWhileStarted": 190.3,
+     "starts": 12
     }
    ]
   },
@@ -97,24 +97,24 @@
    "name": "Illegal use of hands",
    "manager": "Jeremy",
    "seed": 3,
-   "record": "16-8",
+   "record": "16-10",
    "w": 16,
-   "l": 8,
+   "l": 10,
    "t": 0,
-   "pf": 1409.5,
-   "pa": 1281.96,
-   "streak": "W1",
+   "pf": 1484.82,
+   "pa": 1384.18,
+   "streak": "L1",
    "trades": 1,
    "pickups": 21,
    "faabSpent": 57,
-   "h2h": "8-4",
-   "vsMedian": "8-4",
+   "h2h": "8-5",
+   "vsMedian": "8-5",
    "topPlayers": [
     {
      "player": "Jaxon Smith-Njigba",
      "pos": "WR",
-     "ptsWhileStarted": 247,
-     "starts": 11
+     "ptsWhileStarted": 251.2,
+     "starts": 12
     },
     {
      "player": "Trevor Lawrence",
@@ -135,36 +135,36 @@
    "name": "The Silly Geese",
    "manager": "Michael",
    "seed": 4,
-   "record": "14-10",
-   "w": 14,
+   "record": "16-10",
+   "w": 16,
    "l": 10,
    "t": 0,
-   "pf": 1282.74,
-   "pa": 1376.48,
-   "streak": "L2",
+   "pf": 1430.02,
+   "pa": 1479,
+   "streak": "W1",
    "trades": 6,
    "pickups": 46,
    "faabSpent": 83,
-   "h2h": "7-5",
-   "vsMedian": "7-5",
+   "h2h": "8-5",
+   "vsMedian": "8-5",
    "topPlayers": [
     {
      "player": "Josh Allen",
      "pos": "QB",
-     "ptsWhileStarted": 238.2,
-     "starts": 11
+     "ptsWhileStarted": 259.9,
+     "starts": 12
     },
     {
      "player": "CeeDee Lamb",
      "pos": "WR",
-     "ptsWhileStarted": 225.1,
-     "starts": 12
+     "ptsWhileStarted": 243.5,
+     "starts": 13
     },
     {
      "player": "Jaylen Warren",
      "pos": "RB",
-     "ptsWhileStarted": 143.9,
-     "starts": 11
+     "ptsWhileStarted": 154.1,
+     "starts": 12
     }
    ]
   },
@@ -173,36 +173,74 @@
    "name": "Breece's Pieces",
    "manager": "Tyler",
    "seed": 5,
-   "record": "14-10",
-   "w": 14,
-   "l": 10,
+   "record": "15-11",
+   "w": 15,
+   "l": 11,
    "t": 0,
-   "pf": 1275.82,
-   "pa": 1248.96,
-   "streak": "W2",
+   "pf": 1381.56,
+   "pa": 1366.72,
+   "streak": "W3",
    "trades": 1,
    "pickups": 16,
    "faabSpent": 63,
-   "h2h": "7-5",
-   "vsMedian": "7-5",
+   "h2h": "7-6",
+   "vsMedian": "8-5",
    "topPlayers": [
     {
      "player": "Bucky Irving",
      "pos": "RB",
-     "ptsWhileStarted": 194.3,
-     "starts": 11
+     "ptsWhileStarted": 213.6,
+     "starts": 12
     },
     {
      "player": "Ja'Marr Chase",
      "pos": "WR",
-     "ptsWhileStarted": 169.4,
-     "starts": 11
+     "ptsWhileStarted": 192.6,
+     "starts": 12
     },
     {
-     "player": "Nico Collins",
-     "pos": "WR",
-     "ptsWhileStarted": 124,
+     "player": "Joe Burrow",
+     "pos": "QB",
+     "ptsWhileStarted": 127.1,
+     "starts": 6
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Every Inch Matters",
+   "manager": "Garrett",
+   "seed": 6,
+   "record": "12-14",
+   "w": 12,
+   "l": 14,
+   "t": 0,
+   "pf": 1290.46,
+   "pa": 1403.2,
+   "streak": "W1",
+   "trades": 4,
+   "pickups": 103,
+   "faabSpent": 100,
+   "h2h": "6-7",
+   "vsMedian": "6-7",
+   "topPlayers": [
+    {
+     "player": "James Cook III",
+     "pos": "RB",
+     "ptsWhileStarted": 212.6,
+     "starts": 12
+    },
+    {
+     "player": "Brock Purdy",
+     "pos": "QB",
+     "ptsWhileStarted": 204.9,
      "starts": 9
+    },
+    {
+     "player": "Kenneth Walker III",
+     "pos": "RB",
+     "ptsWhileStarted": 127.2,
+     "starts": 6
     }
    ]
   },
@@ -210,19 +248,19 @@
    "id": 2,
    "name": "The Gay Rats",
    "manager": "Bryar",
-   "seed": 6,
-   "record": "12-12",
+   "seed": 7,
+   "record": "12-14",
    "w": 12,
-   "l": 12,
+   "l": 14,
    "t": 0,
-   "pf": 1173.24,
-   "pa": 1296.12,
-   "streak": "L1",
+   "pf": 1244.34,
+   "pa": 1374.72,
+   "streak": "L2",
    "trades": 2,
    "pickups": 62,
    "faabSpent": 81,
-   "h2h": "6-6",
-   "vsMedian": "6-6",
+   "h2h": "6-7",
+   "vsMedian": "6-7",
    "topPlayers": [
     {
      "player": "Derrick Henry",
@@ -237,86 +275,10 @@
      "starts": 12
     },
     {
-     "player": "Parker Washington",
+     "player": "Tetairoa McMillan",
      "pos": "WR",
-     "ptsWhileStarted": 134.1,
-     "starts": 10
-    }
-   ]
-  },
-  {
-   "id": 7,
-   "name": "After Bowers",
-   "manager": "Ezra",
-   "seed": 7,
-   "record": "11-13",
-   "w": 11,
-   "l": 13,
-   "t": 0,
-   "pf": 1265.2,
-   "pa": 1301.04,
-   "streak": "L1",
-   "trades": 2,
-   "pickups": 55,
-   "faabSpent": 93,
-   "h2h": "4-8",
-   "vsMedian": "7-5",
-   "topPlayers": [
-    {
-     "player": "Dak Prescott",
-     "pos": "QB",
-     "ptsWhileStarted": 263.3,
+     "ptsWhileStarted": 153.2,
      "starts": 12
-    },
-    {
-     "player": "George Pickens",
-     "pos": "WR",
-     "ptsWhileStarted": 152.3,
-     "starts": 11
-    },
-    {
-     "player": "Brock Bowers",
-     "pos": "TE",
-     "ptsWhileStarted": 124.8,
-     "starts": 8
-    }
-   ]
-  },
-  {
-   "id": 11,
-   "name": "Every Inch Matters",
-   "manager": "Garrett",
-   "seed": 8,
-   "record": "11-13",
-   "w": 11,
-   "l": 13,
-   "t": 0,
-   "pf": 1187.94,
-   "pa": 1255.92,
-   "streak": "L1",
-   "trades": 4,
-   "pickups": 103,
-   "faabSpent": 100,
-   "h2h": "6-6",
-   "vsMedian": "5-7",
-   "topPlayers": [
-    {
-     "player": "James Cook III",
-     "pos": "RB",
-     "ptsWhileStarted": 199.3,
-     "starts": 11
-    },
-    {
-     "player": "Brock Purdy",
-     "pos": "QB",
-     "ptsWhileStarted": 175.6,
-     "starts": 8
-    },
-    {
-     "player": "Kenneth Walker III",
-     "pos": "RB",
-     "ptsWhileStarted": 109.7,
-     "starts": 5
     }
    ]
   },
@@ -324,25 +286,25 @@
    "id": 6,
    "name": "Pteem Shteevenshun",
    "manager": "Caleb",
-   "seed": 9,
-   "record": "9-15",
-   "w": 9,
+   "seed": 8,
+   "record": "11-15",
+   "w": 11,
    "l": 15,
    "t": 0,
-   "pf": 1263.7,
-   "pa": 1186.96,
-   "streak": "W1",
+   "pf": 1381.46,
+   "pa": 1292.7,
+   "streak": "W2",
    "trades": 1,
    "pickups": 41,
    "faabSpent": 79,
-   "h2h": "5-7",
-   "vsMedian": "4-8",
+   "h2h": "6-7",
+   "vsMedian": "5-8",
    "topPlayers": [
     {
      "player": "Bijan Robinson",
      "pos": "RB",
-     "ptsWhileStarted": 205.5,
-     "starts": 11
+     "ptsWhileStarted": 217.7,
+     "starts": 12
     },
     {
      "player": "Jonathan Taylor",
@@ -353,8 +315,46 @@
     {
      "player": "Drake London",
      "pos": "WR",
-     "ptsWhileStarted": 127.3,
-     "starts": 11
+     "ptsWhileStarted": 146.1,
+     "starts": 12
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "After Bowers",
+   "manager": "Ezra",
+   "seed": 9,
+   "record": "11-15",
+   "w": 11,
+   "l": 15,
+   "t": 0,
+   "pf": 1341.72,
+   "pa": 1433.52,
+   "streak": "L2",
+   "trades": 2,
+   "pickups": 55,
+   "faabSpent": 93,
+   "h2h": "4-9",
+   "vsMedian": "7-6",
+   "topPlayers": [
+    {
+     "player": "Dak Prescott",
+     "pos": "QB",
+     "ptsWhileStarted": 271.1,
+     "starts": 13
+    },
+    {
+     "player": "George Pickens",
+     "pos": "WR",
+     "ptsWhileStarted": 156.1,
+     "starts": 12
+    },
+    {
+     "player": "Ka'imi Fairbairn",
+     "pos": "K",
+     "ptsWhileStarted": 125,
+     "starts": 12
     }
    ]
   },
@@ -363,36 +363,36 @@
    "name": "The House Cats",
    "manager": "Luke",
    "seed": 10,
-   "record": "8-16",
-   "w": 8,
-   "l": 16,
+   "record": "9-17",
+   "w": 9,
+   "l": 17,
    "t": 0,
-   "pf": 1175.94,
-   "pa": 1336.56,
-   "streak": "W1",
+   "pf": 1254.54,
+   "pa": 1407.66,
+   "streak": "L1",
    "trades": 3,
    "pickups": 25,
    "faabSpent": 75,
-   "h2h": "4-8",
-   "vsMedian": "4-8",
+   "h2h": "5-8",
+   "vsMedian": "4-9",
    "topPlayers": [
     {
      "player": "Christian McCaffrey",
      "pos": "RB",
-     "ptsWhileStarted": 222.8,
-     "starts": 11
+     "ptsWhileStarted": 245.1,
+     "starts": 12
     },
     {
      "player": "Rhamondre Stevenson",
      "pos": "RB",
-     "ptsWhileStarted": 136.4,
-     "starts": 10
+     "ptsWhileStarted": 150,
+     "starts": 11
     },
     {
      "player": "Malik Nabers",
      "pos": "WR",
-     "ptsWhileStarted": 123,
-     "starts": 10
+     "ptsWhileStarted": 126.7,
+     "starts": 11
     }
    ]
   },
@@ -401,36 +401,36 @@
    "name": "Real Man of Genius",
    "manager": "Micah",
    "seed": 11,
-   "record": "7-17",
-   "w": 7,
+   "record": "9-17",
+   "w": 9,
    "l": 17,
    "t": 0,
-   "pf": 1064.96,
-   "pa": 1306.14,
-   "streak": "L3",
+   "pf": 1197.44,
+   "pa": 1382.66,
+   "streak": "W1",
    "trades": 3,
    "pickups": 18,
    "faabSpent": 69,
-   "h2h": "4-8",
-   "vsMedian": "3-9",
+   "h2h": "5-8",
+   "vsMedian": "4-9",
    "topPlayers": [
     {
      "player": "Chris Olave",
      "pos": "WR",
-     "ptsWhileStarted": 149,
-     "starts": 11
+     "ptsWhileStarted": 150.4,
+     "starts": 12
     },
     {
      "player": "Matthew Golden",
      "pos": "WR",
-     "ptsWhileStarted": 112.5,
-     "starts": 8
+     "ptsWhileStarted": 135.1,
+     "starts": 9
     },
     {
-     "player": "Tyler Shough",
+     "player": "Kirk Cousins",
      "pos": "QB",
-     "ptsWhileStarted": 83.1,
-     "starts": 6
+     "ptsWhileStarted": 85,
+     "starts": 5
     }
    ]
   },
@@ -439,24 +439,24 @@
    "name": "I want my Nickleback",
    "manager": "Jared",
    "seed": 12,
-   "record": "4-20",
+   "record": "4-22",
    "w": 4,
-   "l": 20,
+   "l": 22,
    "t": 0,
-   "pf": 1056.92,
-   "pa": 1219.9,
-   "streak": "L11",
+   "pf": 1105.82,
+   "pa": 1314.46,
+   "streak": "L12",
    "trades": 13,
    "pickups": 48,
    "faabSpent": 100,
-   "h2h": "3-9",
-   "vsMedian": "1-11",
+   "h2h": "3-10",
+   "vsMedian": "1-12",
    "topPlayers": [
     {
      "player": "Jayden Daniels",
      "pos": "QB",
-     "ptsWhileStarted": 127.7,
-     "starts": 7
+     "ptsWhileStarted": 128.1,
+     "starts": 8
     },
     {
      "player": "Kenneth Walker III",
@@ -467,8 +467,8 @@
     {
      "player": "Tyler Bass",
      "pos": "K",
-     "ptsWhileStarted": 64,
-     "starts": 5
+     "ptsWhileStarted": 71,
+     "starts": 6
     }
    ]
   }
@@ -478,157 +478,157 @@
    "rank": 1,
    "lastWeek": 1,
    "team": "Lisan al Gibbs",
-   "score": 89.8,
+   "score": 94.8,
    "record": 100,
    "scoring": 100,
-   "form": 100,
-   "schedule": 32.2,
-   "ppg": 128.4,
-   "last3ppg": 145.3,
-   "oppPpgLeft": 108.2
+   "form": 99.5,
+   "schedule": 65.6,
+   "ppg": 126.4,
+   "last3ppg": 134.7,
+   "oppPpgLeft": 99.3
   },
   {
    "rank": 2,
    "lastWeek": 2,
    "team": "GAYleb williams",
-   "score": 80,
-   "record": 66.7,
-   "scoring": 74.2,
-   "form": 95.3,
-   "schedule": 100,
-   "ppg": 118,
-   "last3ppg": 142.5,
-   "oppPpgLeft": 88.4
+   "score": 78.3,
+   "record": 65,
+   "scoring": 75.3,
+   "form": 100,
+   "schedule": 82.9,
+   "ppg": 116.2,
+   "last3ppg": 135,
+   "oppPpgLeft": 92.1
   },
   {
    "rank": 3,
    "lastWeek": 4,
-   "team": "Illegal use of hands",
-   "score": 49.4,
-   "record": 66.7,
-   "scoring": 72.9,
-   "form": 17.3,
-   "schedule": 2.7,
-   "ppg": 117.5,
-   "last3ppg": 95.9,
-   "oppPpgLeft": 116.9
+   "team": "Breece's Pieces",
+   "score": 54.2,
+   "record": 55,
+   "scoring": 51.3,
+   "form": 68.8,
+   "schedule": 39.7,
+   "ppg": 106.3,
+   "last3ppg": 117,
+   "oppPpgLeft": 110
   },
   {
    "rank": 4,
-   "lastWeek": 7,
-   "team": "Breece's Pieces",
-   "score": 48.9,
-   "record": 55.6,
-   "scoring": 45.2,
-   "form": 52.6,
-   "schedule": 39.5,
-   "ppg": 106.3,
-   "last3ppg": 117,
-   "oppPpgLeft": 106.1
+   "lastWeek": 6,
+   "team": "The Silly Geese",
+   "score": 54.1,
+   "record": 60,
+   "scoring": 60.3,
+   "form": 38.3,
+   "schedule": 48.7,
+   "ppg": 110,
+   "last3ppg": 99.4,
+   "oppPpgLeft": 106.3
   },
   {
    "rank": 5,
    "lastWeek": 3,
-   "team": "After Bowers",
-   "score": 48.7,
-   "record": 38.9,
-   "scoring": 43,
-   "form": 47.5,
-   "schedule": 83,
-   "ppg": 105.4,
-   "last3ppg": 114,
-   "oppPpgLeft": 93.4
+   "team": "Illegal use of hands",
+   "score": 52.2,
+   "record": 60,
+   "scoring": 70.5,
+   "form": 11.2,
+   "schedule": 48.7,
+   "ppg": 114.2,
+   "last3ppg": 83.8,
+   "oppPpgLeft": 106.3
   },
   {
    "rank": 6,
-   "lastWeek": 5,
-   "team": "The Silly Geese",
-   "score": 41.7,
-   "record": 55.6,
-   "scoring": 46.7,
-   "form": 5.1,
-   "schedule": 51.3,
-   "ppg": 106.9,
-   "last3ppg": 88.6,
-   "oppPpgLeft": 102.7
+   "lastWeek": 8,
+   "team": "Pteem Shteevenshun",
+   "score": 42.7,
+   "record": 35,
+   "scoring": 51.3,
+   "form": 49.1,
+   "schedule": 29.5,
+   "ppg": 106.3,
+   "last3ppg": 105.6,
+   "oppPpgLeft": 114.2
   },
   {
    "rank": 7,
-   "lastWeek": 6,
-   "team": "The Gay Rats",
-   "score": 41.1,
-   "record": 44.4,
-   "scoring": 24,
-   "form": 33.8,
-   "schedule": 84.2,
-   "ppg": 97.8,
-   "last3ppg": 105.8,
-   "oppPpgLeft": 93
+   "lastWeek": 5,
+   "team": "After Bowers",
+   "score": 41.4,
+   "record": 35,
+   "scoring": 43.9,
+   "form": 23.5,
+   "schedule": 72.3,
+   "ppg": 103.2,
+   "last3ppg": 90.9,
+   "oppPpgLeft": 96.5
   },
   {
    "rank": 8,
-   "lastWeek": 9,
-   "team": "Pteem Shteevenshun",
-   "score": 31.4,
-   "record": 27.8,
-   "scoring": 42.7,
-   "form": 25.9,
-   "schedule": 19.7,
-   "ppg": 105.3,
-   "last3ppg": 101.1,
-   "oppPpgLeft": 111.9
+   "lastWeek": 7,
+   "team": "The Gay Rats",
+   "score": 40.6,
+   "record": 40,
+   "scoring": 25.8,
+   "form": 22.7,
+   "schedule": 100,
+   "ppg": 95.7,
+   "last3ppg": 90.4,
+   "oppPpgLeft": 85.1
   },
   {
    "rank": 9,
-   "lastWeek": 8,
+   "lastWeek": 9,
    "team": "Every Inch Matters",
-   "score": 29.5,
-   "record": 38.9,
-   "scoring": 27.1,
-   "form": 41.7,
+   "score": 33.1,
+   "record": 40,
+   "scoring": 34.4,
+   "form": 45.6,
    "schedule": 0,
-   "ppg": 99,
-   "last3ppg": 110.5,
-   "oppPpgLeft": 117.7
+   "ppg": 99.3,
+   "last3ppg": 103.6,
+   "oppPpgLeft": 126.4
   },
   {
    "rank": 10,
    "lastWeek": 10,
    "team": "The House Cats",
-   "score": 29.1,
-   "record": 22.2,
-   "scoring": 24.6,
-   "form": 27.8,
-   "schedule": 54.9,
-   "ppg": 98,
-   "last3ppg": 102.2,
-   "oppPpgLeft": 101.6
+   "score": 31.6,
+   "record": 25,
+   "scoring": 27.7,
+   "form": 30,
+   "schedule": 56.1,
+   "ppg": 96.5,
+   "last3ppg": 94.6,
+   "oppPpgLeft": 103.2
   },
   {
    "rank": 11,
    "lastWeek": 11,
    "team": "Real Man of Genius",
-   "score": 9.7,
-   "record": 16.7,
-   "scoring": 1.7,
-   "form": 5.4,
-   "schedule": 20.3,
-   "ppg": 88.7,
-   "last3ppg": 88.8,
-   "oppPpgLeft": 111.7
+   "score": 27.8,
+   "record": 25,
+   "scoring": 17.1,
+   "form": 53.1,
+   "schedule": 24.7,
+   "ppg": 92.1,
+   "last3ppg": 108,
+   "oppPpgLeft": 116.2
   },
   {
    "rank": 12,
    "lastWeek": 12,
    "team": "I want my Nickleback",
-   "score": 5,
+   "score": 11.1,
    "record": 0,
    "scoring": 0,
    "form": 0,
-   "schedule": 33.4,
-   "ppg": 88.1,
-   "last3ppg": 85.6,
-   "oppPpgLeft": 107.9
+   "schedule": 74.2,
+   "ppg": 85.1,
+   "last3ppg": 77.3,
+   "oppPpgLeft": 95.7
   }
  ],
  "weeks": [
@@ -1447,9 +1447,296 @@
      "awayAboveMedian": true
     }
    ]
+  },
+  {
+   "week": 13,
+   "median": 98.39,
+   "high": {
+    "team": "The Silly Geese",
+    "pts": 147.28
+   },
+   "low": {
+    "team": "I want my Nickleback",
+    "pts": 48.9
+   },
+   "games": [
+    {
+     "home": "Lisan al Gibbs",
+     "away": "Illegal use of hands",
+     "score": "102.22-75.32",
+     "winner": "Lisan al Gibbs",
+     "margin": 26.9,
+     "homeAboveMedian": true,
+     "awayAboveMedian": false
+    },
+    {
+     "home": "I want my Nickleback",
+     "away": "GAYleb williams",
+     "score": "48.9-94.56",
+     "winner": "GAYleb williams",
+     "margin": 45.66,
+     "homeAboveMedian": false,
+     "awayAboveMedian": false
+    },
+    {
+     "home": "Pteem Shteevenshun",
+     "away": "Breece's Pieces",
+     "score": "117.76-105.74",
+     "winner": "Pteem Shteevenshun",
+     "margin": 12.02,
+     "homeAboveMedian": true,
+     "awayAboveMedian": true
+    },
+    {
+     "home": "The Silly Geese",
+     "away": "Every Inch Matters",
+     "score": "147.28-102.52",
+     "winner": "The Silly Geese",
+     "margin": 44.76,
+     "homeAboveMedian": true,
+     "awayAboveMedian": true
+    },
+    {
+     "home": "Real Man of Genius",
+     "away": "After Bowers",
+     "score": "132.48-76.52",
+     "winner": "Real Man of Genius",
+     "margin": 55.96,
+     "homeAboveMedian": true,
+     "awayAboveMedian": false
+    },
+    {
+     "home": "The Gay Rats",
+     "away": "The House Cats",
+     "score": "71.1-78.6",
+     "winner": "The House Cats",
+     "margin": 7.5,
+     "homeAboveMedian": false,
+     "awayAboveMedian": false
+    }
+   ]
   }
  ],
  "recentWeeks": [
+  {
+   "week": 13,
+   "topPerformances": [
+    {
+     "team": "The Silly Geese",
+     "player": "Justin Jefferson",
+     "pos": "WR",
+     "pts": 34.4
+    },
+    {
+     "team": "Every Inch Matters",
+     "player": "Brock Purdy",
+     "pos": "QB",
+     "pts": 29.32
+    },
+    {
+     "team": "Real Man of Genius",
+     "player": "Carnell Tate",
+     "pos": "WR",
+     "pts": 27.7
+    },
+    {
+     "team": "The Silly Geese",
+     "player": "Zach Charbonnet",
+     "pos": "RB",
+     "pts": 25.5
+    },
+    {
+     "team": "Pteem Shteevenshun",
+     "player": "Jordan Love",
+     "pos": "QB",
+     "pts": 23.76
+    },
+    {
+     "team": "After Bowers",
+     "player": "Saquon Barkley",
+     "pos": "RB",
+     "pts": 23.3
+    },
+    {
+     "team": "Breece's Pieces",
+     "player": "Ja'Marr Chase",
+     "pos": "WR",
+     "pts": 23.2
+    },
+    {
+     "team": "Real Man of Genius",
+     "player": "Matthew Golden",
+     "pos": "WR",
+     "pts": 22.6
+    }
+   ],
+   "duds": [
+    {
+     "team": "I want my Nickleback",
+     "player": "Jayden Daniels",
+     "pos": "QB",
+     "pts": 0.4
+    },
+    {
+     "team": "Real Man of Genius",
+     "player": "Chris Olave",
+     "pos": "WR",
+     "pts": 1.4
+    },
+    {
+     "team": "The Gay Rats",
+     "player": "Kyren Williams",
+     "pos": "RB",
+     "pts": 2
+    },
+    {
+     "team": "I want my Nickleback",
+     "player": "Nate Boerkircher",
+     "pos": "TE",
+     "pts": 2
+    },
+    {
+     "team": "The Silly Geese",
+     "player": "Chig Okonkwo",
+     "pos": "TE",
+     "pts": 2.2
+    }
+   ],
+   "teams": [
+    {
+     "team": "The Silly Geese",
+     "starterPts": 147.28,
+     "benchPts": 33.7,
+     "topStarter": [
+      "Justin Jefferson (WR) 34.4",
+      "Zach Charbonnet (RB) 25.5"
+     ],
+     "bestBench": "RJ Harvey (RB) 15.1",
+     "lowestFlexStarter": "Chig Okonkwo (TE) 2.2"
+    },
+    {
+     "team": "The Gay Rats",
+     "starterPts": 71.1,
+     "benchPts": 30.3,
+     "topStarter": [
+      "Tetairoa McMillan (WR) 19.9",
+      "Patrick Mahomes (QB) 13.2"
+     ],
+     "bestBench": "Browns D/ST (D/ST) 11",
+     "lowestFlexStarter": "Kyren Williams (RB) 2"
+    },
+    {
+     "team": "The House Cats",
+     "starterPts": 78.6,
+     "benchPts": 45.82,
+     "topStarter": [
+      "Christian McCaffrey (RB) 22.3",
+      "Rhamondre Stevenson (RB) 13.6"
+     ],
+     "bestBench": "J.J. McCarthy (QB) 14.02",
+     "lowestFlexStarter": "Malik Nabers (WR) 3.7"
+    },
+    {
+     "team": "Illegal use of hands",
+     "starterPts": 75.32,
+     "benchPts": 31.46,
+     "topStarter": [
+      "Jared Goff (QB) 15.32",
+      "Isaiah Likely (TE) 15.2"
+     ],
+     "bestBench": "Trevor Lawrence (QB) 10.56",
+     "lowestFlexStarter": "Jameson Williams (WR) 2.9"
+    },
+    {
+     "team": "Breece's Pieces",
+     "starterPts": 105.74,
+     "benchPts": 43.6,
+     "topStarter": [
+      "Ja'Marr Chase (WR) 23.2",
+      "Bucky Irving (RB) 19.3"
+     ],
+     "bestBench": "Rome Odunze (WR) 27.4",
+     "lowestFlexStarter": "Nico Collins (WR) 3"
+    },
+    {
+     "team": "Pteem Shteevenshun",
+     "starterPts": 117.76,
+     "benchPts": 42.36,
+     "topStarter": [
+      "Jordan Love (QB) 23.76",
+      "Drake London (WR) 18.8"
+     ],
+     "bestBench": "Baker Mayfield (QB) 19.36",
+     "lowestFlexStarter": "Luther Burden III (WR) 6"
+    },
+    {
+     "team": "After Bowers",
+     "starterPts": 76.52,
+     "benchPts": 54.1,
+     "topStarter": [
+      "Saquon Barkley (RB) 23.3",
+      "AJ Barner (TE) 16.1"
+     ],
+     "bestBench": "Cam Ward (QB) 26.1",
+     "lowestFlexStarter": "Chris Rodriguez Jr. (RB) 2.7"
+    },
+    {
+     "team": "Lisan al Gibbs",
+     "starterPts": 102.22,
+     "benchPts": 31.54,
+     "topStarter": [
+      "Jahmyr Gibbs (RB) 21",
+      "Christian Watson (WR) 18.3"
+     ],
+     "bestBench": "Devaughn Vele (WR) 10.5",
+     "lowestFlexStarter": "D'Andre Swift (RB) 3.5"
+    },
+    {
+     "team": "Real Man of Genius",
+     "starterPts": 132.48,
+     "benchPts": 29.4,
+     "topStarter": [
+      "Carnell Tate (WR) 27.7",
+      "Matthew Golden (WR) 22.6"
+     ],
+     "bestBench": "Aaron Jones Sr. (RB) 15.8",
+     "lowestFlexStarter": "Chris Olave (WR) 1.4"
+    },
+    {
+     "team": "GAYleb williams",
+     "starterPts": 94.56,
+     "benchPts": 43.4,
+     "topStarter": [
+      "Caleb Williams (QB) 21.16",
+      "DeVonta Smith (WR) 14"
+     ],
+     "bestBench": "Bryce Young (QB) 20.2",
+     "lowestFlexStarter": "Javonte Williams (RB) 6.1"
+    },
+    {
+     "team": "Every Inch Matters",
+     "starterPts": 102.52,
+     "benchPts": 31.4,
+     "topStarter": [
+      "Brock Purdy (QB) 29.32",
+      "Kenneth Walker III (RB) 17.5"
+     ],
+     "bestBench": "Bears D/ST (D/ST) 15",
+     "lowestFlexStarter": "Tucker Kraft (TE) 2.7"
+    },
+    {
+     "team": "I want my Nickleback",
+     "starterPts": 48.9,
+     "benchPts": 28.1,
+     "topStarter": [
+      "Jordan Mason (RB) 11.5",
+      "Jacory Croskey-Merritt (RB) 11.4"
+     ],
+     "bestBench": "Josh Downs (WR) 12.6",
+     "lowestFlexStarter": "Nate Boerkircher (TE) 2"
+    }
+   ]
+  },
   {
    "week": 12,
    "topPerformances": [
@@ -1887,572 +2174,72 @@
      "lowestFlexStarter": "Courtland Sutton (WR) 0"
     }
    ]
-  },
-  {
-   "week": 10,
-   "topPerformances": [
-    {
-     "team": "The House Cats",
-     "player": "Christian McCaffrey",
-     "pos": "RB",
-     "pts": 44.3
-    },
-    {
-     "team": "Lisan al Gibbs",
-     "player": "Jahmyr Gibbs",
-     "pos": "RB",
-     "pts": 40.7
-    },
-    {
-     "team": "After Bowers",
-     "player": "George Pickens",
-     "pos": "WR",
-     "pts": 38
-    },
-    {
-     "team": "The Gay Rats",
-     "player": "Patrick Mahomes",
-     "pos": "QB",
-     "pts": 35.42
-    },
-    {
-     "team": "After Bowers",
-     "player": "Dak Prescott",
-     "pos": "QB",
-     "pts": 34.42
-    },
-    {
-     "team": "Every Inch Matters",
-     "player": "Emmett Johnson",
-     "pos": "RB",
-     "pts": 32.1
-    },
-    {
-     "team": "GAYleb williams",
-     "player": "Chuba Hubbard",
-     "pos": "RB",
-     "pts": 31.7
-    },
-    {
-     "team": "Every Inch Matters",
-     "player": "Brock Purdy",
-     "pos": "QB",
-     "pts": 31.66
-    }
-   ],
-   "duds": [
-    {
-     "team": "I want my Nickleback",
-     "player": "Jalen Coker",
-     "pos": "WR",
-     "pts": 0.3
-    },
-    {
-     "team": "I want my Nickleback",
-     "player": "DeMario Douglas",
-     "pos": "WR",
-     "pts": 0.9
-    },
-    {
-     "team": "The Gay Rats",
-     "player": "Germie Bernard",
-     "pos": "WR",
-     "pts": 1
-    },
-    {
-     "team": "The House Cats",
-     "player": "Rhamondre Stevenson",
-     "pos": "RB",
-     "pts": 1
-    },
-    {
-     "team": "The Silly Geese",
-     "player": "Tyler Warren",
-     "pos": "TE",
-     "pts": 1.4
-    }
-   ],
-   "teams": [
-    {
-     "team": "The Silly Geese",
-     "starterPts": 115.04,
-     "benchPts": 40.8,
-     "topStarter": [
-      "Cam Skattebo (RB) 25.7",
-      "Josh Allen (QB) 22.34"
-     ],
-     "bestBench": "KC Concepcion (WR) 10.2",
-     "lowestFlexStarter": "Tyler Warren (TE) 1.4"
-    },
-    {
-     "team": "The Gay Rats",
-     "starterPts": 117.22,
-     "benchPts": 39.1,
-     "topStarter": [
-      "Patrick Mahomes (QB) 35.42",
-      "Parker Washington (WR) 24.7"
-     ],
-     "bestBench": "Omarion Hampton (RB) 17",
-     "lowestFlexStarter": "Germie Bernard (WR) 1"
-    },
-    {
-     "team": "The House Cats",
-     "starterPts": 101.42,
-     "benchPts": 54.68,
-     "topStarter": [
-      "Christian McCaffrey (RB) 44.3",
-      "J.J. McCarthy (QB) 17.12"
-     ],
-     "bestBench": "Fernando Mendoza (QB) 13.92",
-     "lowestFlexStarter": "Rhamondre Stevenson (RB) 1"
-    },
-    {
-     "team": "Illegal use of hands",
-     "starterPts": 111.88,
-     "benchPts": 44.22,
-     "topStarter": [
-      "Jaxon Smith-Njigba (WR) 27.1",
-      "Trevor Lawrence (QB) 26.78"
-     ],
-     "bestBench": "Isaiah Likely (TE) 23.2",
-     "lowestFlexStarter": "Tank Dell (WR) 3.6"
-    },
-    {
-     "team": "Breece's Pieces",
-     "starterPts": 105.72,
-     "benchPts": 40.96,
-     "topStarter": [
-      "Ja'Marr Chase (WR) 28.6",
-      "Nico Collins (WR) 19.9"
-     ],
-     "bestBench": "Joe Burrow (QB) 33.16",
-     "lowestFlexStarter": "Sam LaPorta (TE) 2.1"
-    },
-    {
-     "team": "Pteem Shteevenshun",
-     "starterPts": 104.2,
-     "benchPts": 17.6,
-     "topStarter": [
-      "Rams D/ST (D/ST) 16",
-      "Bijan Robinson (RB) 15.7"
-     ],
-     "bestBench": "Jordan Love (QB) 10.8",
-     "lowestFlexStarter": "Hunter Henry (TE) 3.2"
-    },
-    {
-     "team": "After Bowers",
-     "starterPts": 145.92,
-     "benchPts": 76.8,
-     "topStarter": [
-      "George Pickens (WR) 38",
-      "Dak Prescott (QB) 34.42"
-     ],
-     "bestBench": "Vikings D/ST (D/ST) 21",
-     "lowestFlexStarter": "Brock Bowers (TE) 2.8"
-    },
-    {
-     "team": "Lisan al Gibbs",
-     "starterPts": 133.94,
-     "benchPts": 36.46,
-     "topStarter": [
-      "Jahmyr Gibbs (RB) 40.7",
-      "C.J. Stroud (QB) 20.44"
-     ],
-     "bestBench": "Matthew Stafford (QB) 19.76",
-     "lowestFlexStarter": "Christian Watson (WR) 5.2"
-    },
-    {
-     "team": "Real Man of Genius",
-     "starterPts": 74.98,
-     "benchPts": 51.18,
-     "topStarter": [
-      "Deebo Samuel Sr. (WR) 24.4",
-      "Tyler Shough (QB) 9.98"
-     ],
-     "bestBench": "Ryan Flournoy (WR) 16.1",
-     "lowestFlexStarter": "Travis Kelce (TE) 4"
-    },
-    {
-     "team": "GAYleb williams",
-     "starterPts": 117.1,
-     "benchPts": 1.8,
-     "topStarter": [
-      "Chuba Hubbard (RB) 31.7",
-      "Amon-Ra St. Brown (WR) 23.8"
-     ],
-     "bestBench": "Jahan Dotson (WR) 7.8",
-     "lowestFlexStarter": "Denzel Boston (WR) 2.1"
-    },
-    {
-     "team": "Every Inch Matters",
-     "starterPts": 123.16,
-     "benchPts": 18.2,
-     "topStarter": [
-      "Emmett Johnson (RB) 32.1",
-      "Brock Purdy (QB) 31.66"
-     ],
-     "bestBench": "Antonio Williams (WR) 11.2",
-     "lowestFlexStarter": "Tucker Kraft (TE) 2.4"
-    },
-    {
-     "team": "I want my Nickleback",
-     "starterPts": 73.76,
-     "benchPts": 1.4,
-     "topStarter": [
-      "Jayden Daniels (QB) 20.76",
-      "DK Metcalf (WR) 14.4"
-     ],
-     "bestBench": "Tre Tucker (WR) 1.4",
-     "lowestFlexStarter": "Jalen Coker (WR) 0.3"
-    }
-   ]
   }
  ],
  "thisWeek": {
-  "week": 13,
-  "matchups": [
-   {
-    "home": "Lisan al Gibbs",
-    "away": "Illegal use of hands",
-    "livePoints": "102.22-71.12",
-    "projected": "102.22-92.09",
-    "allTimeHeadToHead": "Josh 4-4 vs Jeremy",
-    "homeRecord": "22-2",
-    "awayRecord": "16-8"
-   },
-   {
-    "home": "I want my Nickleback",
-    "away": "GAYleb williams",
-    "livePoints": "48.9-88.46",
-    "projected": "48.9-102.19",
-    "allTimeHeadToHead": "Jared 1-3 vs Landon",
-    "homeRecord": "4-20",
-    "awayRecord": "16-8"
-   },
-   {
-    "home": "Pteem Shteevenshun",
-    "away": "Breece's Pieces",
-    "livePoints": "117.76-92.74",
-    "projected": "117.76-101.22",
-    "allTimeHeadToHead": "Caleb 6-1 vs Tyler",
-    "homeRecord": "9-15",
-    "awayRecord": "14-10"
-   },
-   {
-    "home": "The Silly Geese",
-    "away": "Every Inch Matters",
-    "livePoints": "103.38-102.52",
-    "projected": "135.3-102.52",
-    "allTimeHeadToHead": "Michael 3-1 vs Garrett",
-    "homeRecord": "14-10",
-    "awayRecord": "11-13"
-   },
-   {
-    "home": "Real Man of Genius",
-    "away": "After Bowers",
-    "livePoints": "132.48-48.8",
-    "projected": "132.48-86.27",
-    "allTimeHeadToHead": "Micah 0-4 vs Ezra",
-    "homeRecord": "7-17",
-    "awayRecord": "11-13"
-   },
-   {
-    "home": "The Gay Rats",
-    "away": "The House Cats",
-    "livePoints": "71.1-74.6",
-    "projected": "71.1-84.56",
-    "allTimeHeadToHead": "Bryar 6-1 vs Luke",
-    "homeRecord": "12-12",
-    "awayRecord": "8-16"
-   }
-  ],
-  "alreadyPlayedStandouts": [
-   {
-    "team": "The Silly Geese",
-    "player": "Justin Jefferson",
-    "pos": "WR",
-    "pts": 34.4
-   },
-   {
-    "team": "Every Inch Matters",
-    "player": "Brock Purdy",
-    "pos": "QB",
-    "pts": 29.32
-   },
-   {
-    "team": "Real Man of Genius",
-    "player": "Carnell Tate",
-    "pos": "WR",
-    "pts": 27.7
-   },
-   {
-    "team": "Pteem Shteevenshun",
-    "player": "Jordan Love",
-    "pos": "QB",
-    "pts": 23.76
-   },
-   {
-    "team": "After Bowers",
-    "player": "Saquon Barkley",
-    "pos": "RB",
-    "pts": 23.3
-   },
-   {
-    "team": "Breece's Pieces",
-    "player": "Ja'Marr Chase",
-    "pos": "WR",
-    "pts": 23.2
-   }
-  ],
-  "liveStatus": {
-   "asOf": "2026-12-07T09:46:51.879Z",
-   "currentMedian": 90.6,
-   "projectedMedian": 101.7,
-   "teams": [
-    {
-     "team": "The Silly Geese",
-     "opponent": "Every Inch Matters",
-     "pts": 103.4,
-     "proj": 135.3,
-     "vsCurrentMedian": 12.8,
-     "vsProjectedMedian": 33.6,
-     "startersFinished": 7,
-     "startersLeft": [
-      {
-       "player": "Zach Charbonnet",
-       "pos": "RB",
-       "nfl": "SEA",
-       "game": "vs DAL, Mon 8:15 PM",
-       "status": "not started",
-       "ptsSoFar": 0,
-       "proj": 15.2
-      },
-      {
-       "player": "CeeDee Lamb",
-       "pos": "WR",
-       "nfl": "DAL",
-       "game": "@ SEA, Mon 8:15 PM",
-       "status": "not started",
-       "ptsSoFar": 0,
-       "proj": 16.8
-      }
-     ]
-    },
-    {
-     "team": "Real Man of Genius",
-     "opponent": "After Bowers",
-     "pts": 132.5,
-     "proj": 132.5,
-     "vsCurrentMedian": 41.9,
-     "vsProjectedMedian": 30.8,
-     "startersFinished": 9,
-     "startersLeft": []
-    },
-    {
-     "team": "Pteem Shteevenshun",
-     "opponent": "Breece's Pieces",
-     "pts": 117.8,
-     "proj": 117.8,
-     "vsCurrentMedian": 27.2,
-     "vsProjectedMedian": 16.1,
-     "startersFinished": 9,
-     "startersLeft": []
-    },
-    {
-     "team": "Every Inch Matters",
-     "opponent": "The Silly Geese",
-     "pts": 102.5,
-     "proj": 102.5,
-     "vsCurrentMedian": 11.9,
-     "vsProjectedMedian": 0.8,
-     "startersFinished": 9,
-     "startersLeft": []
-    },
-    {
-     "team": "Lisan al Gibbs",
-     "opponent": "Illegal use of hands",
-     "pts": 102.2,
-     "proj": 102.2,
-     "vsCurrentMedian": 11.6,
-     "vsProjectedMedian": 0.5,
-     "startersFinished": 9,
-     "startersLeft": []
-    },
-    {
-     "team": "GAYleb williams",
-     "opponent": "I want my Nickleback",
-     "pts": 88.5,
-     "proj": 102.2,
-     "vsCurrentMedian": -2.1,
-     "vsProjectedMedian": 0.5,
-     "startersFinished": 8,
-     "startersLeft": [
-      {
-       "player": "Javonte Williams",
-       "pos": "RB",
-       "nfl": "DAL",
-       "game": "@ SEA, Mon 8:15 PM",
-       "status": "not started",
-       "ptsSoFar": 0,
-       "proj": 13.7
-      }
-     ]
-    },
-    {
-     "team": "Breece's Pieces",
-     "opponent": "Pteem Shteevenshun",
-     "pts": 92.7,
-     "proj": 101.2,
-     "vsCurrentMedian": 2.1,
-     "vsProjectedMedian": -0.5,
-     "startersFinished": 8,
-     "startersLeft": [
-      {
-       "player": "Jason Myers",
-       "pos": "K",
-       "nfl": "SEA",
-       "game": "vs DAL, Mon 8:15 PM",
-       "status": "not started",
-       "ptsSoFar": 0,
-       "proj": 8.5
-      }
-     ]
-    },
-    {
-     "team": "Illegal use of hands",
-     "opponent": "Lisan al Gibbs",
-     "pts": 71.1,
-     "proj": 92.1,
-     "vsCurrentMedian": -19.5,
-     "vsProjectedMedian": -9.6,
-     "startersFinished": 8,
-     "startersLeft": [
-      {
-       "player": "Jaxon Smith-Njigba",
-       "pos": "WR",
-       "nfl": "SEA",
-       "game": "vs DAL, Mon 8:15 PM",
-       "status": "not started",
-       "ptsSoFar": 0,
-       "proj": 21
-      }
-     ]
-    },
-    {
-     "team": "After Bowers",
-     "opponent": "Real Man of Genius",
-     "pts": 48.8,
-     "proj": 86.3,
-     "vsCurrentMedian": -41.8,
-     "vsProjectedMedian": -15.4,
-     "startersFinished": 6,
-     "startersLeft": [
-      {
-       "player": "Dak Prescott",
-       "pos": "QB",
-       "nfl": "DAL",
-       "game": "@ SEA, Mon 8:15 PM",
-       "status": "not started",
-       "ptsSoFar": 0,
-       "proj": 17.3
-      },
-      {
-       "player": "George Pickens",
-       "pos": "WR",
-       "nfl": "DAL",
-       "game": "@ SEA, Mon 8:15 PM",
-       "status": "not started",
-       "ptsSoFar": 0,
-       "proj": 12.2
-      },
-      {
-       "player": "AJ Barner",
-       "pos": "TE",
-       "nfl": "SEA",
-       "game": "vs DAL, Mon 8:15 PM",
-       "status": "not started",
-       "ptsSoFar": 0,
-       "proj": 8
-      }
-     ]
-    },
-    {
-     "team": "The House Cats",
-     "opponent": "The Gay Rats",
-     "pts": 74.6,
-     "proj": 84.6,
-     "vsCurrentMedian": -16,
-     "vsProjectedMedian": -17.1,
-     "startersFinished": 8,
-     "startersLeft": [
-      {
-       "player": "Brandon Aubrey",
-       "pos": "K",
-       "nfl": "DAL",
-       "game": "@ SEA, Mon 8:15 PM",
-       "status": "not started",
-       "ptsSoFar": 0,
-       "proj": 10
-      }
-     ]
-    },
-    {
-     "team": "The Gay Rats",
-     "opponent": "The House Cats",
-     "pts": 71.1,
-     "proj": 71.1,
-     "vsCurrentMedian": -19.5,
-     "vsProjectedMedian": -30.6,
-     "startersFinished": 9,
-     "startersLeft": []
-    },
-    {
-     "team": "I want my Nickleback",
-     "opponent": "GAYleb williams",
-     "pts": 48.9,
-     "proj": 48.9,
-     "vsCurrentMedian": -41.7,
-     "vsProjectedMedian": -52.8,
-     "startersFinished": 9,
-     "startersLeft": []
-    }
-   ]
-  }
- },
- "nextWeek": {
   "week": 14,
   "matchups": [
    {
     "home": "Real Man of Genius",
     "away": "GAYleb williams",
-    "allTimeHeadToHead": "Micah 1-2 vs Landon"
+    "livePoints": "0-0",
+    "projected": "97.43-110.86",
+    "allTimeHeadToHead": "Micah 1-2 vs Landon",
+    "homeRecord": "9-17",
+    "awayRecord": "17-9"
    },
    {
     "home": "Every Inch Matters",
     "away": "Lisan al Gibbs",
-    "allTimeHeadToHead": "Garrett 1-4 vs Josh"
+    "livePoints": "0-0",
+    "projected": "108-111.79",
+    "allTimeHeadToHead": "Garrett 1-4 vs Josh",
+    "homeRecord": "12-14",
+    "awayRecord": "24-2"
    },
    {
     "home": "The House Cats",
     "away": "After Bowers",
-    "allTimeHeadToHead": "Luke 3-2 vs Ezra"
+    "livePoints": "0-0",
+    "projected": "93.87-97.62",
+    "allTimeHeadToHead": "Luke 3-2 vs Ezra",
+    "homeRecord": "9-17",
+    "awayRecord": "11-15"
    },
    {
     "home": "Pteem Shteevenshun",
     "away": "Illegal use of hands",
-    "allTimeHeadToHead": "Caleb 1-3 vs Jeremy"
+    "livePoints": "0-0",
+    "projected": "111.98-97.1",
+    "allTimeHeadToHead": "Caleb 1-3 vs Jeremy",
+    "homeRecord": "11-15",
+    "awayRecord": "16-10"
    },
    {
     "home": "I want my Nickleback",
     "away": "The Gay Rats",
-    "allTimeHeadToHead": "Jared 2-4 vs Bryar"
+    "livePoints": "0-0",
+    "projected": "90.86-103.58",
+    "allTimeHeadToHead": "Jared 2-4 vs Bryar",
+    "homeRecord": "4-22",
+    "awayRecord": "12-14"
    },
    {
     "home": "The Silly Geese",
     "away": "Breece's Pieces",
-    "allTimeHeadToHead": "Michael 5-4 vs Tyler"
+    "livePoints": "0-0",
+    "projected": "102.18-115.33",
+    "allTimeHeadToHead": "Michael 5-4 vs Tyler",
+    "homeRecord": "16-10",
+    "awayRecord": "15-11"
    }
-  ]
+  ],
+  "alreadyPlayedStandouts": [],
+  "liveStatus": null
+ },
+ "nextWeek": {
+  "week": 15,
+  "matchups": []
  },
  "trades": [
   {
@@ -2470,15 +2257,15 @@
       {
        "player": "Stefon Diggs (WR)",
        "from": "I want my Nickleback",
-       "ptsForNewTeamSince": 0,
-       "startsSince": 0,
+       "ptsForNewTeamSince": 4.5,
+       "startsSince": 1,
        "ptsForOldTeamBefore": 16.6
       },
       {
        "player": "Kyren Williams (RB)",
        "from": "I want my Nickleback",
-       "ptsForNewTeamSince": 0,
-       "startsSince": 0,
+       "ptsForNewTeamSince": 2,
+       "startsSince": 1,
        "ptsForOldTeamBefore": 14.5
       }
      ]
@@ -2497,8 +2284,8 @@
       {
        "player": "Jordan Addison (WR)",
        "from": "The Gay Rats",
-       "ptsForNewTeamSince": 0,
-       "startsSince": 0,
+       "ptsForNewTeamSince": 4.1,
+       "startsSince": 1,
        "ptsForOldTeamBefore": 3.8
       }
      ]
@@ -2534,7 +2321,7 @@
        "player": "Commanders D/ST (D/ST)",
        "from": "Real Man of Genius",
        "ptsForNewTeamSince": 0,
-       "startsSince": 0,
+       "startsSince": 1,
        "ptsForOldTeamBefore": 14
       }
      ]
@@ -2556,8 +2343,8 @@
       {
        "player": "George Kittle (TE)",
        "from": "I want my Nickleback",
-       "ptsForNewTeamSince": 12.5,
-       "startsSince": 1,
+       "ptsForNewTeamSince": 25.8,
+       "startsSince": 2,
        "ptsForOldTeamBefore": 16.9
       }
      ]
@@ -2599,8 +2386,8 @@
       {
        "player": "Saquon Barkley (RB)",
        "from": "I want my Nickleback",
-       "ptsForNewTeamSince": 0.7,
-       "startsSince": 1,
+       "ptsForNewTeamSince": 24,
+       "startsSince": 2,
        "ptsForOldTeamBefore": 55.2
       }
      ]
@@ -2619,8 +2406,8 @@
       {
        "player": "Jordan Mason (RB)",
        "from": "After Bowers",
-       "ptsForNewTeamSince": 0,
-       "startsSince": 0,
+       "ptsForNewTeamSince": 11.5,
+       "startsSince": 1,
        "ptsForOldTeamBefore": 14.7
       }
      ]
@@ -2642,8 +2429,8 @@
       {
        "player": "Josh Jacobs (RB)",
        "from": "I want my Nickleback",
-       "ptsForNewTeamSince": 0,
-       "startsSince": 0,
+       "ptsForNewTeamSince": 9.2,
+       "startsSince": 1,
        "ptsForOldTeamBefore": 38.3
       }
      ]
@@ -2709,8 +2496,8 @@
       {
        "player": "Zach Charbonnet (RB)",
        "from": "Lisan al Gibbs",
-       "ptsForNewTeamSince": 17.9,
-       "startsSince": 2,
+       "ptsForNewTeamSince": 43.4,
+       "startsSince": 3,
        "ptsForOldTeamBefore": 0
       }
      ]
@@ -2722,8 +2509,8 @@
       {
        "player": "C.J. Stroud (QB)",
        "from": "The Silly Geese",
-       "ptsForNewTeamSince": 65.4,
-       "startsSince": 3,
+       "ptsForNewTeamSince": 77.3,
+       "startsSince": 4,
        "ptsForOldTeamBefore": 16.5
       }
      ]
@@ -2782,15 +2569,15 @@
       {
        "player": "Ollie Gordon II (RB)",
        "from": "Lisan al Gibbs",
-       "ptsForNewTeamSince": 49.8,
-       "startsSince": 5,
+       "ptsForNewTeamSince": 54.4,
+       "startsSince": 6,
        "ptsForOldTeamBefore": 0
       },
       {
        "player": "DK Metcalf (WR)",
        "from": "Lisan al Gibbs",
-       "ptsForNewTeamSince": 16,
-       "startsSince": 3,
+       "ptsForNewTeamSince": 23.9,
+       "startsSince": 4,
        "ptsForOldTeamBefore": 60.5
       }
      ]
@@ -2940,15 +2727,15 @@
       {
        "player": "Patrick Mahomes (QB)",
        "from": "The Silly Geese",
-       "ptsForNewTeamSince": 100.5,
-       "startsSince": 6,
+       "ptsForNewTeamSince": 113.7,
+       "startsSince": 7,
        "ptsForOldTeamBefore": 0
       },
       {
        "player": "Omarion Hampton (RB)",
        "from": "The Silly Geese",
-       "ptsForNewTeamSince": 28.7,
-       "startsSince": 2,
+       "ptsForNewTeamSince": 33.6,
+       "startsSince": 3,
        "ptsForOldTeamBefore": 4.4
       }
      ]
@@ -2970,8 +2757,8 @@
       {
        "player": "Tyler Allgeier (RB)",
        "from": "The Silly Geese",
-       "ptsForNewTeamSince": 17.3,
-       "startsSince": 3,
+       "ptsForNewTeamSince": 38.6,
+       "startsSince": 4,
        "ptsForOldTeamBefore": 0
       }
      ]
@@ -2994,8 +2781,8 @@
       {
        "player": "KC Concepcion (WR)",
        "from": "I want my Nickleback",
-       "ptsForNewTeamSince": 5.2,
-       "startsSince": 1,
+       "ptsForNewTeamSince": 21.1,
+       "startsSince": 2,
        "ptsForOldTeamBefore": 0
       },
       {
@@ -3071,8 +2858,8 @@
       {
        "player": "Jordyn Tyson (WR)",
        "from": "The Silly Geese",
-       "ptsForNewTeamSince": 20.3,
-       "startsSince": 3,
+       "ptsForNewTeamSince": 25.1,
+       "startsSince": 4,
        "ptsForOldTeamBefore": 0
       },
       {
@@ -3085,8 +2872,8 @@
       {
        "player": "Emmett Johnson (RB)",
        "from": "The Silly Geese",
-       "ptsForNewTeamSince": 72,
-       "startsSince": 3,
+       "ptsForNewTeamSince": 76.5,
+       "startsSince": 4,
        "ptsForOldTeamBefore": 0
       }
      ]
@@ -3108,15 +2895,15 @@
       {
        "player": "Joe Burrow (QB)",
        "from": "Real Man of Genius",
-       "ptsForNewTeamSince": 116.9,
-       "startsSince": 5,
+       "ptsForNewTeamSince": 127.1,
+       "startsSince": 6,
        "ptsForOldTeamBefore": 30.3
       },
       {
        "player": "Ladd McConkey (WR)",
        "from": "Real Man of Genius",
-       "ptsForNewTeamSince": 12.8,
-       "startsSince": 3,
+       "ptsForNewTeamSince": 27,
+       "startsSince": 4,
        "ptsForOldTeamBefore": 21.7
       }
      ]
@@ -3128,8 +2915,8 @@
       {
        "player": "Travis Kelce (TE)",
        "from": "Breece's Pieces",
-       "ptsForNewTeamSince": 76.2,
-       "startsSince": 8,
+       "ptsForNewTeamSince": 81.1,
+       "startsSince": 9,
        "ptsForOldTeamBefore": 0
       },
       {
@@ -3172,8 +2959,8 @@
       {
        "player": "DJ Moore (WR)",
        "from": "I want my Nickleback",
-       "ptsForNewTeamSince": 60.9,
-       "startsSince": 6,
+       "ptsForNewTeamSince": 66.4,
+       "startsSince": 7,
        "ptsForOldTeamBefore": 18.4
       }
      ]
@@ -3229,8 +3016,8 @@
       {
        "player": "Kenneth Walker III (RB)",
        "from": "I want my Nickleback",
-       "ptsForNewTeamSince": 109.7,
-       "startsSince": 5,
+       "ptsForNewTeamSince": 127.2,
+       "startsSince": 6,
        "ptsForOldTeamBefore": 53.4
       }
      ]
@@ -3242,8 +3029,8 @@
       {
        "player": "Jayden Daniels (QB)",
        "from": "Every Inch Matters",
-       "ptsForNewTeamSince": 127.7,
-       "startsSince": 7,
+       "ptsForNewTeamSince": 128.1,
+       "startsSince": 8,
        "ptsForOldTeamBefore": 32.4
       },
       {
@@ -3737,6 +3524,22 @@
  ],
  "pickupsThatPaidOff": [
   {
+   "player": "Jordan Love (QB)",
+   "team": "Pteem Shteevenshun",
+   "date": "2026-09-23",
+   "bid": 0,
+   "ptsSinceAsStarter": 118.7,
+   "starts": 5
+  },
+  {
+   "player": "Jordan Love (QB)",
+   "team": "Pteem Shteevenshun",
+   "date": "2026-10-14",
+   "bid": 23,
+   "ptsSinceAsStarter": 118.7,
+   "starts": 5
+  },
+  {
    "player": "Spencer Shrader (K)",
    "team": "Pteem Shteevenshun",
    "date": "2026-09-23",
@@ -3749,56 +3552,40 @@
    "team": "Illegal use of hands",
    "date": "2026-09-17",
    "bid": 0,
-   "ptsSinceAsStarter": 97,
-   "starts": 10
-  },
-  {
-   "player": "Jordan Love (QB)",
-   "team": "Pteem Shteevenshun",
-   "date": "2026-09-23",
-   "bid": 0,
-   "ptsSinceAsStarter": 94.9,
-   "starts": 4
-  },
-  {
-   "player": "Jordan Love (QB)",
-   "team": "Pteem Shteevenshun",
-   "date": "2026-10-14",
-   "bid": 23,
-   "ptsSinceAsStarter": 94.9,
-   "starts": 4
-  },
-  {
-   "player": "Steelers D/ST (D/ST)",
-   "team": "GAYleb williams",
-   "date": "2026-09-20",
-   "bid": 0,
-   "ptsSinceAsStarter": 78,
-   "starts": 7
+   "ptsSinceAsStarter": 104,
+   "starts": 11
   },
   {
    "player": "Will Reichard (K)",
    "team": "The Gay Rats",
    "date": "2026-09-30",
    "bid": 0,
-   "ptsSinceAsStarter": 75,
-   "starts": 8
-  },
-  {
-   "player": "T.J. Hockenson (TE)",
-   "team": "The House Cats",
-   "date": "2026-10-03",
-   "bid": 0,
-   "ptsSinceAsStarter": 74.5,
-   "starts": 7
+   "ptsSinceAsStarter": 88,
+   "starts": 9
   },
   {
    "player": "Jared Goff (QB)",
    "team": "Illegal use of hands",
    "date": "2026-09-23",
    "bid": 5,
-   "ptsSinceAsStarter": 71.6,
-   "starts": 4
+   "ptsSinceAsStarter": 86.9,
+   "starts": 5
+  },
+  {
+   "player": "Steelers D/ST (D/ST)",
+   "team": "GAYleb williams",
+   "date": "2026-09-20",
+   "bid": 0,
+   "ptsSinceAsStarter": 86,
+   "starts": 8
+  },
+  {
+   "player": "Kirk Cousins (QB)",
+   "team": "Real Man of Genius",
+   "date": "2026-09-30",
+   "bid": 0,
+   "ptsSinceAsStarter": 85,
+   "starts": 5
   }
  ],
  "history": {
