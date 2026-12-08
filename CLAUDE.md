@@ -125,6 +125,13 @@ When it runs:
   `liveEveryMinute` in `data/league.json` turns this off. Saturdays count only when this
   week's lineups have a game kicking off that Saturday (Nov 21, 2026; before that, every
   Saturday afternoon ran once a minute with no games on).
+- **GitHub's schedule is unreliable here** (Dec 2026): it skipped most of its runs, firing
+  only a few times a day, so during games the chain is what keeps scores moving. On Dec 7,
+  2026 the one request that queues the next run failed at the Monday night kickoff and
+  nothing ran for 4+ hours (scores and Median Watch froze at 8:22 PM). `next-run.mjs` now
+  tries 5 times over about a minute and fails the step (one email) only if all fail, and the
+  chain step also runs when Pages missed the deploy. To see runs from a session without
+  write access, WebFetch `https://api.github.com/repos/airbryar/bbfc/actions/runs?per_page=12`.
 - Every push to `main` triggers a run, which is how code changes go live.
 - Tuesday mornings it also commits a copy of `data/espn.json`.
 

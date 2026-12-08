@@ -155,9 +155,11 @@ jobs:
           git commit -q -m "Update league data"
           git push -q || (git pull -q --rebase --autostash origin main && git push -q) || echo "::warning::Couldn't save which alerts went out"
 
-      # During games, start the next update right away (about once a minute).
+      # During games, start the next update right away (about once a minute). This also runs
+      # when Pages missed the deploy, so the next run tries again a minute later instead of
+      # waiting on GitHub's schedule, which has skipped most of its runs (Dec 2026).
       - name: Queue the next update during games
-        if: success() && github.event_name != 'push' && (steps.deploy.outcome == 'success' || steps.deploy2.outcome == 'success')
+        if: success() && github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/next-run.mjs
