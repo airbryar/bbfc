@@ -1,6 +1,52 @@
 {
   "editions": [
     {
+      "id": "2026-12-10",
+      "date": "2026-12-10",
+      "label": "Thursday Edition",
+      "week": 14,
+      "publishedAt": "2026-12-10T09:49:44.577Z",
+      "stories": [
+        {
+          "kicker": "Season Trends",
+          "headline": "Pteem Shteevenshun Trail Breece's Pieces by 0.1 Points and Four Wins",
+          "dek": "With one regular-season week left, the standings and the scoring table tell two different stories around the league.",
+          "body": [
+            "Breece's Pieces and Pteem Shteevenshun have scored almost exactly the same number of points this season. Tyler's team have 1,381.6 and Caleb's have 1,381.5, a gap of 0.1 after 13 weeks. Breece's Pieces are 15-11 and have clinched a playoff spot. Pteem Shteevenshun are 11-15, eighth in the standings, and need help in Week 14 to reach the last spot.",
+            "The difference is in how the points arrived. Breece's Pieces have topped 100 points in 10 of their 13 games, Pteem Shteevenshun in seven. Caleb's team are 6-7 head-to-head and 5-8 against the median, and two of those median losses were razor thin: their 109.1 in Week 4 finished 0.7 below the week's median of 109.8, and their 93.8 in Week 6 sat 0.5 below the 94.3 median. Their schedule has not been the problem. They have allowed 1,292.7 points, the third-fewest in the league.",
+            "The Silly Geese have gone the other way. They have allowed 1,479.0 points, the most in the league and 49.0 more than their own 1,430.0, which ranks fourth. Michael's team are still 16-10, 8-5 in both columns, and have clinched a playoff spot.",
+            "After Bowers show how much the median game matters. They are 4-9 head-to-head, the second-worst mark in the league, while allowing 1,433.5 points, the second-most. Against the median they are 7-6, better than either of the 12-14 teams above them, and that is why Ezra's team are still in the race for sixth.",
+            "Every Inch Matters hold the sixth seed with the eighth-most points, 1,290.5, or 99.3 a game. At the top, the numbers and the standings agree. Lisan al Gibbs have scored the most points, 1,643.1, and allowed the fewest, 1,208.9. That gap of 434.2 points is the widest in the league by a distance; GAYleb williams are next at 292.4, and both teams sit first and second at 24-2 and 17-9."
+          ]
+        },
+        {
+          "kicker": "Waiver Wire",
+          "headline": "Illegal use of hands Spend $33 on the Final Regular-Season Waiver Run",
+          "dek": "Six teams put money on Week 14 claims, while GAYleb williams have spent only $32 in FAAB all season, the least in the league.",
+          "body": [
+            "Illegal use of hands made the biggest moves on the last waiver run of the regular season. Jeremy's team bid $21 for wide receiver Pat Bryant, dropping Roman Wilson, and $12 for running back Audric Estime, dropping Devin Singletary. The $21 claim was the largest of Week 14, and the pair brought their season FAAB spending to $90.",
+            "Five other teams paid for help. The House Cats spent $14 on kicker Drew Stevens and let quarterback J.J. McCarthy go. Real Man of Genius bid $12 for quarterback Shedeur Sanders, dropping Rachaad White, and $8 for Harrison Wallace III. Lisan al Gibbs paid $8 for tight end Cade Otton, who is in their starting lineup this week. After Bowers spent $7 on Jordyn Tyson, and Pteem Shteevenshun added Keaton Mitchell for $1 and Bo Nix for nothing.",
+            "The free-agent desk was busy too. Marvin Harrison Jr. changed hands twice in Week 14: Every Inch Matters claimed him, then dropped him to add J.K. Dobbins, and I want my Nickleback picked him up, letting David Montgomery go. Jared's team also added Isiah Pacheco and the Ravens D/ST. Every Inch Matters have now made 106 pickups this season, far more than any other team.",
+            "The budgets tell their own story. Every Inch Matters, After Bowers and I want my Nickleback have each spent $100. GAYleb williams have spent $32 all season, $31 less than any other team, while still sitting second in the standings at 17-9.",
+            "The best bargain of the season belongs to Pteem Shteevenshun. Jordan Love, claimed for $23 in Week 6, has scored 118.7 points in five starts, including 23.8 in Week 13. The largest bid of the year, $55 from Lisan al Gibbs for Ollie Gordon II in Week 4, has paid off elsewhere: Gordon went to I want my Nickleback in an Oct. 29 trade and has 54.4 points in six starts there."
+          ]
+        },
+        {
+          "kicker": "Thursday Night",
+          "headline": "Eight BBFC Starters Open the Final Regular-Season Week in New England",
+          "dek": "Minnesota visits New England at 8:15 p.m., and four Week 14 matchups get a head start before Sunday.",
+          "body": [
+            "The last week of the BBFC regular season starts tonight. When Minnesota visits New England at 8:15 p.m., eight BBFC starters from six teams will be on the field, projected for 93.1 points combined. Four Week 14 matchups get an early start, and two of them involve teams still chasing the final playoff spot.",
+            "The most direct duel is in The House Cats against After Bowers. Rhamondre Stevenson, the only New England player among tonight's starters, is projected for 14.6 points and will be running against the Vikings D/ST that After Bowers start, projected for 7.6. Stevenson has 150.0 points in 11 starts for The House Cats. The House Cats also have T.J. Hockenson, projected for 9.1. After Bowers are 11-15 and projected to lose 103.8 to 97.4 in a series Luke leads 3-2.",
+            "I want my Nickleback and The Mouse Rats each have one starter tonight: running back Jordan Mason, projected for 9.7, and kicker Will Reichard, projected for 10.1. The Mouse Rats are 12-14, level with Every Inch Matters, who have no one playing tonight. The projections favor The Mouse Rats 105.8 to 92.4, and Bryar leads the series 4-2.",
+            "The Silly Geese and Breece's Pieces have both clinched, but seeding is on the line. Justin Jefferson, whose 34.4 points led all players in Week 13, is the only starter in that matchup playing tonight, projected for 16.4. Breece's Pieces are projected to win 118.5 to 105.6, and Michael leads the series 5-4.",
+            "Real Man of Genius start Kirk Cousins, projected for 15.9, and Aaron Jones Sr., projected for 9.7. Jones has 63.4 points in six starts since arriving in a Sept. 29 trade with Breece's Pieces. GAYleb williams have all their starters on Sunday and Monday and are projected to win 120.3 to 97.4.",
+            "The median race starts here too. The projected median is 106.4, with The Mouse Rats 0.6 below it, The Silly Geese 0.8 below and The House Cats 2.6 below."
+          ]
+        }
+      ]
+    },
+    {
       "id": "2026-12-08",
       "date": "2026-12-08",
       "label": "Tuesday Edition",
