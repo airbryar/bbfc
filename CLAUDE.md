@@ -132,6 +132,19 @@ When it runs:
   tries 5 times over about a minute and fails the step (one email) only if all fail, and the
   chain step also runs when Pages missed the deploy. To see runs from a session without
   write access, WebFetch `https://api.github.com/repos/airbryar/bbfc/actions/runs?per_page=12`.
+- **The score keeper** (Dec 13, 2026; Bryar: "fix it so that this never happens again"). That
+  Sunday the schedule fired nothing from 8:48 AM until after the 1 PM kickoffs, so the chain
+  never started and scores sat frozen. `keeper.yml` / `scripts/keeper.mjs` is one long job,
+  running around the clock, that checks the update runs every 30 seconds and starts one when
+  nothing is running or queued and the last finished too long ago: 100 seconds in a game
+  window (that run restarts the chain), 60 minutes otherwise, 15 minutes if the last 3 runs
+  all failed. Game windows come from `scripts/game-window.mjs`, shared with `next-run.mjs`
+  (the keeper reads Saturday lineups from the live site). It never fails a run. After 5.5
+  hours it starts a fresh copy of itself (GitHub's job limit is 6 hours); if two are
+  running, the older steps aside, so pushing a change to the keeper's files takes over
+  right away. Every update run ends with `scripts/ensure-keeper.mjs`, which starts a keeper
+  if none is running or queued, and `keeper.yml` has its own every-2-hours schedule as one
+  more backup. Public repo, so the minutes are free.
 - Every push to `main` triggers a run, which is how code changes go live.
 - Tuesday mornings it also commits a copy of `data/espn.json`.
 
@@ -167,6 +180,14 @@ until Nov 21, 2026 these hiccups did, sometimes several a day. The run fails (on
 when the live site has gone 3+ hours without updating and the last finished run didn't
 already fail. If a change doesn't show up, check the latest Pages deployment. Pushing another
 empty commit has always fixed it.
+
+**A Pages deployment can get stuck partway** (Dec 13, 2026: one sat at "purging_cdn", the
+live site stayed on the 8:48 AM version, and the next deploy was refused with "in progress
+deployment. Please cancel 0698464… first"). `scripts/clear-stuck-deploy.mjs` cancels any
+Pages deployment still unfinished after 90 seconds (updates run one at a time, so it belongs
+to a finished run). It runs when the first deploy try fails, before the retry, and when the
+live site didn't change after a deploy. This session's proxy blocks `/pages` API paths, so
+check Pages deployment status from a temporary workflow on a branch.
 
 It can also stall silently: on Nov 8, 2026, every deploy from 9:15 AM on reported
 `success` while the live site stayed on the 8:28 AM version (same commit all morning), so
@@ -206,7 +227,11 @@ Tooling notes from past sessions:
 | `site/template.html` | The whole page |
 | `scripts/build.mjs` | Builds `_site/` from the template and data |
 | `scripts/fetch-espn.mjs` | ESPN reader for the site |
-| `scripts/next-run.mjs` | Game-window pacing |
+| `scripts/next-run.mjs` | Game-window pacing (chains one update to the next) |
+| `scripts/game-window.mjs` | When game windows are (Eastern time), shared by `next-run.mjs` and `keeper.mjs` |
+| `scripts/keeper.mjs`, `.github/workflows/keeper.yml` | The score keeper: restarts updates whenever they stop |
+| `scripts/ensure-keeper.mjs` | End of every update run: starts the score keeper if it isn't running |
+| `scripts/clear-stuck-deploy.mjs` | Cancels a Pages deployment stuck partway so new deploys can go out |
 | `scripts/show-week.mjs` | Keeps last week's finals up on Tuesdays (new week on Wednesday) |
 | `scripts/check-live.mjs` | After each deploy, republishes if the live site stopped changing |
 | `scripts/missed-deploy.mjs` | When both deploy tries fail: republishes if needed; fails the run (an email) only after 3+ hours |
@@ -234,6 +259,7 @@ Tooling notes from past sessions:
 | `data/logos.json`, `data/brand.json` | Team picture paths, league logo info |
 | `team-pictures/`, `league-logo/` | Where Bryar uploads images on github.com, with READMEs |
 | `.github/workflows/update.yml` | Updates and deploys the site |
+| `.github/workflows/keeper.yml` | Runs the score keeper around the clock |
 | `.github/workflows/pictures.yml` | Runs on uploads to `team-pictures/` or `league-logo/` |
 | `.github/workflows/newsroom.yml` | Refreshes `data/newsroom.json`; manual or dispatched only. Runs `fetch-lineups.mjs` first so the newsroom data has who's still to play (`thisWeek.liveStatus`) |
 | `.github/workflows/history.yml` | Refreshes `data/history.json`; monthly (3rd) or dispatched |

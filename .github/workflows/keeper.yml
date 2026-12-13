@@ -1,0 +1,41 @@
+name: Score keeper
+
+# Keeps the site updating without relying on GitHub's schedule, which skipped every run from
+# 8:48 AM until after the 1 PM kickoffs on Dec 13, 2026. One long job checks the "Update the
+# BBFC site" runs every 30 seconds and starts one whenever they've stopped: within about
+# 2 minutes during games, hourly otherwise. See scripts/keeper.mjs.
+#
+# It runs around the clock, handing off to a fresh copy every 5.5 hours (GitHub's job limit
+# is 6). Every update run starts it if it isn't running, and the schedule below is one more
+# backup. Public repo, so the minutes are free.
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "11 */2 * * *"
+  push:
+    branches: [main]
+    paths:
+      - scripts/keeper.mjs
+      - scripts/game-window.mjs
+      - .github/workflows/keeper.yml
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Keep the scores moving
+        run: node scripts/keeper.mjs
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}

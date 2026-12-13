@@ -2,7 +2,11 @@
 // so scores refresh about once a minute instead of every 5 minutes.
 // Outside game windows (or if ESPN couldn't be read) it does nothing, and the
 // regular schedule takes over again.
+//
+// If this chain ever stops (a failed hand-off, or no run to start it at kickoff, as on
+// Dec 13, 2026), the score keeper (keeper.mjs) starts a fresh run within about 2 minutes.
 import fs from "node:fs";
+import { gameWindow } from "./game-window.mjs";
 
 const league = JSON.parse(fs.readFileSync("data/league.json", "utf8"));
 if (league.liveEveryMinute === false) {
@@ -14,42 +18,16 @@ if (!fs.existsSync(".espn-ok")) {
   process.exit(0);
 }
 
-// Eastern time, whatever the runner's clock says
-const parts = Object.fromEntries(
-  new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" })
-    .formatToParts(new Date())
-    .map((p) => [p.type, p.value])
-);
-const day = parts.weekday; // Sun, Mon, ...
-const mins = Number(parts.hour) * 60 + Number(parts.minute);
-const at = (h, m = 0) => h * 60 + m;
-
-// Saturday NFL games only happen late in the season, so a Saturday counts as a game window
-// only when this week's lineups (data/lineups.json, written earlier in the run) have a player
-// whose game kicks off that Saturday, Eastern time. Before Nov 21, 2026 every Saturday
-// afternoon ran once a minute with no games on.
-const etDate = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(ms));
-function gameOn(date) {
-  try {
-    const text = fs.readFileSync("data/lineups.json", "utf8");
-    return [...text.matchAll(/"k":(\d{12,})/g)].some((m) => etDate(Number(m[1])) === date);
-  } catch {
-    return false;
-  }
-}
-
-// Game windows in Eastern time, with a little room for late finishes.
-const live =
-  (day === "Thu" && mins >= at(19, 45)) ||
-  (day === "Fri" && mins < at(1, 15)) ||
-  (day === "Sun" && mins >= at(9, 15)) || // includes the London morning games
-  (day === "Mon" && (mins < at(1, 15) || mins >= at(19, 45))) ||
-  (day === "Tue" && mins < at(1, 15)) ||
-  (day === "Sat" && mins >= at(12, 45) && gameOn(etDate(Date.now()))) ||
-  (day === "Sun" && mins < at(1, 15) && gameOn(etDate(Date.now() - 3 * 3600e3)));
+// Game windows (Eastern time) live in game-window.mjs, shared with keeper.mjs. Saturdays use
+// this week's lineups (data/lineups.json, written earlier in the run).
+let lineupsText = "";
+try {
+  lineupsText = fs.readFileSync("data/lineups.json", "utf8");
+} catch {}
+const { live, label } = gameWindow(new Date(), lineupsText);
 
 if (!live) {
-  console.log(`Not a game window (${day} ${parts.hour}:${parts.minute} ET); back to the regular schedule`);
+  console.log(`Not a game window (${label}); back to the regular schedule`);
   process.exit(0);
 }
 
@@ -76,7 +54,7 @@ for (const s of WAITS) {
       signal: AbortSignal.timeout(15000),
     });
     if (r.ok) {
-      console.log(`Game window (${day} ${parts.hour}:${parts.minute} ET): next update queued`);
+      console.log(`Game window (${label}): next update queued`);
       process.exit(0);
     }
     why = `GitHub answered ${r.status}`;
