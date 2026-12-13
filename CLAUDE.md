@@ -183,10 +183,14 @@ empty commit has always fixed it.
 
 **A Pages deployment can get stuck partway** (Dec 13, 2026: one sat at "purging_cdn", the
 live site stayed on the 8:48 AM version, and the next deploy was refused with "in progress
-deployment. Please cancel 0698464… first"). `scripts/clear-stuck-deploy.mjs` cancels any
-Pages deployment still unfinished after 90 seconds (updates run one at a time, so it belongs
-to a finished run). It runs when the first deploy try fails, before the retry, and when the
-live site didn't change after a deploy. This session's proxy blocks `/pages` API paths, so
+deployment. Please cancel 0698464… first"). `scripts/clear-stuck-deploy.mjs` cancels the
+commit Pages names in that refusal (read from the run's error annotations, or the last
+finished run's if this run's aren't posted yet; needs `checks: read`), plus any Pages
+deployment whose status still reads unfinished after 90 seconds (updates run one at a time,
+so it belongs to a finished run). Looking up by commit alone wasn't enough: a commit
+deployed several times can read "succeed" while Pages calls it in progress. It runs when the
+first deploy try fails, before the retry, and when the live site didn't change after a
+deploy. This session's proxy blocks `/pages` API paths, so
 check Pages deployment status from a temporary workflow on a branch.
 
 It can also stall silently: on Nov 8, 2026, every deploy from 9:15 AM on reported
