@@ -32,8 +32,10 @@ try {
       console.log(`Couldn't read ${d.sha.slice(0, 7)} (${err.message})`);
       continue;
     }
-    const done = status === "succeed" || /fail|error|cancel|lost/i.test(status || "");
-    if (done || ageS < STUCK_S) continue;
+    // Only a status Pages names as unfinished (e.g. "purging_cdn", "deployment_queued").
+    // A blank or unknown answer is left alone.
+    const unfinished = typeof status === "string" && status !== "" && status !== "succeed" && !/fail|error|cancel|lost/i.test(status);
+    if (!unfinished || ageS < STUCK_S) continue;
     try {
       await api(`/pages/deployments/${d.sha}/cancel`, "POST");
       cancelled++;
