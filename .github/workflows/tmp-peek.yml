@@ -1,0 +1,16 @@
+name: Temporary data peek
+on:
+  push:
+    branches: [tmp-peek-1797223436]
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          for f in espn.json lineups.json; do
+            echo "=== $f"
+            curl -sfL "https://airbryar.github.io/bbfc/data/$f?x=$RANDOM" | gzip -9 | base64 -w0
+            echo
+            echo "=== end"
+          done
