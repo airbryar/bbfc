@@ -25,6 +25,9 @@ export function computeLosers(E, bracket, league) {
   const seedOf = {};
   field.forEach((t) => { seedOf[t.id] = t.seed || null; }); // ESPN's seeds (7-12 once the season is over)
 
+  // The week in progress counts as live only once someone has scored (Dec 2026: before
+  // kickoff it read "Live" with red dots and named a projected last place from zeros)
+  const curStarted = (E.current || []).some((m) => m.h[1] > 0 || m.a[1] > 0);
   // One team's week: { st: "final" | "live" | "pre", p: points, j: projection }
   function week(id, w) {
     const g = (E.games || []).find((x) => x.p === w && (x.h[0] === id || x.a[0] === id));
@@ -33,6 +36,7 @@ export function computeLosers(E, bracket, league) {
       const c = (E.current || []).find((m) => m.h[0] === id || m.a[0] === id);
       if (c) {
         const s = c.h[0] === id ? c.h : c.a;
+        if (!curStarted) return { st: "pre", p: null, j: s[2] || 0 };
         return { st: "live", p: s[1] || 0, j: s[2] || 0 };
       }
     }
