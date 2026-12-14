@@ -204,7 +204,7 @@ if (now.final > (sent.final || 0)) {
   const high = sides.slice().sort((a, b) => b.pts - a.pts)[0];
   let ok = true;
   if (high) {
-    const text = `High score: ${teamName[high.id]}, ${pts(high.pts)}.` + (median != null ? ` Median: ${pts(median)}.` : "") + " See the standings and playoff odds.";
+    const text = `High score: ${teamName[high.id]}, ${pts(high.pts)}.` + (median != null ? ` Median: ${pts(median)}.` : "") + (w >= reg ? " See the playoff bracket." : " See the standings and playoff odds.");
     ok = await attempt("the weekly results", () => send({ heading: `Week ${w} is final`, text, path: "#standings", tag: "final" }));
   }
   for (const s of sides) {

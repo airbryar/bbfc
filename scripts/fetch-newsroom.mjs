@@ -426,11 +426,18 @@ const allTimeCurrent = teams.map((t) => {
 
 // ---------- This week and what's next ----------
 const liveSide = (s) => ({ pts: r2(s.totalPointsLive ?? s.totalPoints), proj: r2(s.totalProjectedPointsLive ?? s.totalProjectedPoints) });
+// Playoff weeks (Dec 2026): which bracket a game belongs to, in words for the writer
+const PLAYOFFS = CUR > REG;
+const bracketOf = (m) =>
+  m.matchupPeriodId <= REG ? null
+  : ({ WINNERS_BRACKET: "Playoffs", WINNERS_CONSOLATION_LADDER: "Third-place game", LOSERS_CONSOLATION_LADDER: "Consolation (Losers Bracket race)" })[m.playoffTierType]
+    || "Consolation (Losers Bracket race)";
 const thisWeek = (live.schedule || [])
   .filter((m) => m.matchupPeriodId === CUR && m.away)
   .map((m) => {
     const hs = liveSide(m.home), as = liveSide(m.away);
     return {
+      ...(PLAYOFFS ? { bracket: bracketOf(m), homeSeed: teamById[m.home.teamId].seed, awaySeed: teamById[m.away.teamId].seed } : {}),
       home: tname(m.home.teamId),
       away: tname(m.away.teamId),
       livePoints: `${hs.pts}-${as.pts}`,
@@ -460,18 +467,17 @@ try {
     const left = (p) => p.g === "pre" || p.g === "in";
     const opponentOf = {};
     for (const g of L.games) { opponentOf[g.h.id] = g.a.id; opponentOf[g.a.id] = g.h.id; }
+    const noMed = PLAYOFFS; // no median games in the playoffs
     liveStatus = {
       asOf: L.fetchedAt,
-      currentMedian: curMed,
-      projectedMedian: projMed,
+      ...(noMed ? {} : { currentMedian: curMed, projectedMedian: projMed }),
       teams: sides
         .map((s) => ({
           team: tname(s.id),
           opponent: tname(opponentOf[s.id]),
           pts: r1(s.pts),
           proj: r1(s.proj),
-          vsCurrentMedian: r1(s.pts - curMed),
-          vsProjectedMedian: r1(s.proj - projMed),
+          ...(noMed ? {} : { vsCurrentMedian: r1(s.pts - curMed), vsProjectedMedian: r1(s.proj - projMed) }),
           startersFinished: s.starters.filter((p) => !left(p)).length,
           startersLeft: s.starters.filter(left).map((p) => ({
             player: p.n,
@@ -493,6 +499,30 @@ const nextWeek = a.schedule
   .filter((m) => m.matchupPeriodId === CUR + 1 && m.away && m.matchupPeriodId <= REG)
   .map((m) => ({ home: tname(m.home.teamId), away: tname(m.away.teamId), allTimeHeadToHead: rivalry(teamById[m.home.teamId].managerId, teamById[m.away.teamId].managerId) }));
 
+// The Losers Bracket race (Dec 2026): the non-playoff teams' total points over the playoff weeks
+let losersBracket = null;
+if (PLAYOFFS && cfg.losersBracket) {
+  const field = teams.filter((t) => !t.seed || t.seed > PLAYOFF_TEAMS);
+  const ptsIn = (id, w) => {
+    const m = (w === CUR ? live.schedule || [] : a.schedule).find((x) => x.matchupPeriodId === w && x.away && (x.home.teamId === id || x.away.teamId === id));
+    if (!m) return null;
+    const side = m.home.teamId === id ? m.home : m.away;
+    return w === CUR ? liveSide(side) : { pts: r2(side.totalPoints), proj: null };
+  };
+  const rows = field.map((t) => {
+    const weeks = [];
+    let total = 0;
+    for (let w = REG + 1; w <= CUR; w++) {
+      const x = ptsIn(t.id, w);
+      if (!x) continue;
+      weeks.push({ week: w, pts: x.pts, ...(w === CUR ? { projected: x.proj, final: false } : { final: true }) });
+      total += x.pts;
+    }
+    return { team: t.name, manager: t.manager, seed: t.seed, totalPoints: r2(total), weeks };
+  }).sort((x, y) => y.totalPoints - x.totalPoints);
+  losersBracket = { punishment: cfg.losersBracket.punishment || null, standings: rows };
+}
+
 const tradeDeadline = (a.settings.tradeSettings || {}).deadlineDate;
 
 const out = {
@@ -505,6 +535,13 @@ const out = {
     "allTimeHeadToHead covers every past season plus this one, playoffs included.",
     "Past-season records come from ESPN season records and include median games in seasons that had them; allTimeHeadToHead counts only head-to-head matchups.",
     "thisWeek.liveStatus (when present) is the week in progress as of 'asOf': each team's points so far and projection, how far it sits from the current and projected median (the midpoint of the 6th and 7th scores), and its starters still to play with their NFL games (times Eastern). Nothing in it is final.",
+    ...(PLAYOFFS
+      ? [
+          `The regular season is over and the playoffs are on (Weeks ${REG + 1}-${REG + 3}, one week per round). There are no median games in the playoffs. 'standings' shows final regular-season records and seeds.`,
+          `Seeds 1-${PLAYOFF_TEAMS} play for the title in a single-elimination bracket; seeds 1 and 2 have a first-round bye in Week ${REG + 1}, and the bracket is reseeded after each round (the top seed left plays the lowest seed left). thisWeek.matchups gives each game's 'bracket': 'Playoffs' games decide the title; 'Consolation (Losers Bracket race)' games are between teams that missed the playoffs and decide nothing by themselves.`,
+          "losersBracket: the teams that missed the playoffs race over the playoff weeks, and the lowest total points (wins and losses don't count) takes the league's punishment. totalPoints counts every playoff week so far, including the week in progress (not final). Write about it lightly and respectfully: never mock the team in last.",
+        ]
+      : []),
   ],
   season: SEASON,
   currentWeek: CUR,
@@ -521,6 +558,7 @@ const out = {
   recentWeeks,
   thisWeek: { week: CUR, matchups: thisWeek, alreadyPlayedStandouts: thisWeekPlayed, liveStatus },
   nextWeek: { week: CUR + 1, matchups: nextWeek },
+  ...(losersBracket ? { losersBracket } : {}),
   trades: tradeList,
   recentPickups,
   biggestFaabBids: biggestBids,
