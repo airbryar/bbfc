@@ -383,6 +383,20 @@ details[open] > .pr-sum .pr-chev::before { transform: rotate(-135deg); margin-to
 .pr-stats { margin: 7px 0 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pr-take { margin: 4px 0 0; font-size: 15px; }
 
+/* Superlatives: one per team once the regular season is over (stands in for the Power Rankings) */
+.su { list-style: none; margin: 0; padding: 2px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.su-item { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 12px; align-items: start; padding-block: 10px 11px; border-top: 1px solid var(--line); }
+.su-item:first-child { border-top: 0; }
+.su-item.mine { background: var(--mine); margin-inline: -14px; padding-inline: 14px; box-shadow: inset 3px 0 0 var(--gilt); }
+.su-item .tb { width: 34px; height: 34px; margin: 2px 0 0; }
+.su-title { font-family: var(--f-display); font-weight: 700; font-size: 20px; line-height: 1.1; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+.su-team { font-weight: 600; font-size: 14px; line-height: 1.3; margin-top: 3px; }
+.su-team span { color: var(--muted); font-weight: 400; }
+.su-why { grid-column: 2 / -1; margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.su-num { text-align: right; white-space: nowrap; }
+.su-stat { font-family: var(--f-num); font-weight: 700; font-size: 26px; line-height: 0.95; color: var(--gilt); font-variant-numeric: tabular-nums; }
+.su-label { margin-top: 4px; font-family: var(--f-label); font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
 /* Newspaper */
 .edition {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 10px 0 14px; padding: 7px 0 6px;
@@ -861,7 +875,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-block: 18p
 <nav class="bnav" aria-label="Sections">
   <div class="wrap">
     <a href="#news" data-for="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6.2A2.2 2.2 0 0 1 4 16.8Z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>News</a>
-    <a href="#standings" data-for="standings rankings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1.5M4 12h1.5M4 18h1.5M9 6h11M9 12h8M9 18h5"/></svg>Standings</a>
+    <a href="#standings" data-for="standings rankings superlatives"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1.5M4 12h1.5M4 18h1.5M9 6h11M9 12h8M9 18h5"/></svg>Standings</a>
     <a href="#median" data-for="median this-week"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 4.5v12M9 20.5h6M12 16.5v4"/><path d="M6.5 8.5h2v4h-2zM15.5 8.5h2v4h-2z"/></svg>Scores</a>
     <a href="#trades" data-for="trades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h15M15 4.5l4 4-4 4"/><path d="M20 15.5H5M9 11.5l-4 4 4 4"/></svg>Moves</a>
     <a href="#podcast" data-for="podcast"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg>Podcast</a>
@@ -923,6 +937,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-block: 18p
     <div id="st-losers" hidden></div>
   </section>
 
+  <!--rankings-->
   <section id="rankings" aria-labelledby="h-rankings">
     <div class="sec-head">
       <h2 id="h-rankings">Power Rankings</h2>
@@ -936,6 +951,17 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-block: 18p
     </details>
     <ol class="pr" id="rankings-list"></ol>
   </section>
+  <!--/rankings-->
+  <!--super-->
+  <section id="superlatives" aria-labelledby="h-super">
+    <div class="sec-head">
+      <h2 id="h-super">Superlatives</h2>
+      <span class="tag" id="super-tag"></span>
+    </div>
+    <p class="lede" id="super-lede"></p>
+    <ul class="su" id="super-list"></ul>
+  </section>
+  <!--/super-->
 
   <section id="median" aria-labelledby="h-median">
     <div class="sec-head">
@@ -1101,6 +1127,9 @@ __ALERTS__
 </script>
 <script type="application/json" id="bracket-data">
 __BRACKET__
+</script>
+<script type="application/json" id="super-data">
+__SUPER__
 </script>
 <script type="application/json" id="losers-data">
 __LOSERS__
@@ -2136,6 +2165,9 @@ __ESPN__
     return { week: weeks[weeks.length - 1], formWeeks: formWeeks, list: list };
   }
   var W = L.weights || { record: 30, scoring: 35, form: 20, schedule: 15, formWeeks: 3 };
+  // The build leaves in only one of these two sections: Power Rankings during the regular
+  // season, Superlatives after it (scripts/build.mjs, data/superlatives.json)
+  if (document.getElementById("rankings")) {
   var howList = document.getElementById("how-list");
   [["Record", W.record, "season record, median games included"],
    ["Scoring", W.scoring, "points per game all season"],
@@ -2210,6 +2242,30 @@ __ESPN__
     li.append(det);
     ol.append(li);
   });
+  }
+
+  // Superlatives: one per team, written into data/superlatives.json for the season
+  (function () {
+    var box = document.getElementById("super-list");
+    if (!box) return;
+    var S = null;
+    try { S = JSON.parse(document.getElementById("super-data").textContent); } catch (e) {}
+    if (!S) return;
+    document.getElementById("super-tag").textContent = S.tag || "";
+    document.getElementById("super-lede").textContent = S.lede || "";
+    (S.list || []).forEach(function (a) {
+      var li = el("li", "su-item" + (mine(a.team) ? " mine" : ""));
+      var who = el("div", "su-team");
+      who.append(teamLink(a.team, nameOf(a.team)));
+      if (a.manager) who.append(el("span", null, " · " + a.manager));
+      var head = el("div");
+      head.append(el("h3", "su-title", a.title), who);
+      var num = el("div", "su-num");
+      num.append(el("div", "su-stat", a.stat), el("div", "su-label", a.label));
+      li.append(badge(a.team, nameOf(a.team)), head, num, el("p", "su-why", a.why));
+      box.append(li);
+    });
+  })();
 
   // Trades: newest first, the latest few shown and the rest behind "Earlier trades"
   var onTradesSeen = function () {}; // clears the Trades tab's "new" dot once the section is viewed

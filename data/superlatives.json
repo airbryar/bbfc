@@ -1,0 +1,19 @@
+{
+  "season": 2026,
+  "tag": "Class of 2026",
+  "lede": "One for every team, from the 14-week regular season.",
+  "list": [
+    { "team": 8, "title": "Most Likely to Succeed", "why": "Both of their losses came in Week 4.", "stat": "26–2", "label": "Record" },
+    { "team": 4, "title": "Most Likely to Steal the Show", "why": "Had the week's top score four times.", "stat": "4", "label": "Weekly highs" },
+    { "team": 10, "title": "Most Unforgettable Week", "why": "The highest score in the BBFC Record Book.", "stat": "206.2", "label": "Week 12" },
+    { "team": 1, "title": "Coolest Under Pressure", "why": "Perfect in games decided by 10 or less.", "stat": "4–0", "label": "Close games" },
+    { "team": 5, "title": "Most Balanced", "why": "Scored 1,479.34 points, allowed 1,479.86.", "stat": "0.52", "label": "Point gap" },
+    { "team": 2, "title": "Best Escape Artist", "why": "Made the playoffs with the 10th-most points.", "stat": "3", "label": "Wins by under 6" },
+    { "team": 6, "title": "Best Comeback", "why": "In last place at 2–10 after Week 6.", "stat": "10–6", "label": "Weeks 7–14" },
+    { "team": 7, "title": "Most Overdue for Some Luck", "why": "Went 5–9 head-to-head. If they'd played every team every week, they'd be 78–76.", "stat": "78–76", "label": "Vs everyone" },
+    { "team": 11, "title": "Hardest Worker", "why": "46 more than anyone else in the league.", "stat": "108", "label": "Pickups" },
+    { "team": 9, "title": "Most Improved", "why": "From 84.9 to 103.2 in the second half.", "stat": "+18.3", "label": "Pts a game" },
+    { "team": 3, "title": "Most Consistent", "why": "Smallest gap between best and worst weeks.", "stat": "49.8", "label": "High to low" },
+    { "team": 12, "title": "Most Likely to Make a Deal", "why": "In on 13 of the league's 19 trades.", "stat": "13", "label": "Trades" }
+  ]
+}

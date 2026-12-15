@@ -27,6 +27,17 @@ const odds = computeOdds(espn);
 const bracket = computeBracket(espn, odds, { preview: !!process.env.BRACKET_PREVIEW });
 // The Losers Bracket race for the non-playoff teams (null until the bracket exists)
 const losers = computeLosers(espn, bracket, league);
+// Superlatives, one per team, take the Power Rankings' place once the regular season is over
+// (data/superlatives.json, for the season it names; a new season goes back to the rankings)
+const sup = fs.existsSync("data/superlatives.json") ? JSON.parse(read("data/superlatives.json")) : null;
+let superlatives = null;
+if (sup && bracket && sup.season === espn.season) {
+  const mgr = (id) => {
+    const key = history && history.current && history.current.season === espn.season && history.current.teams[id];
+    return (key && history.managers[key]) || null;
+  };
+  superlatives = { tag: sup.tag, lede: sup.lede, list: sup.list.filter((a) => espn.teams.some((t) => t.id === a.team)).map((a) => ({ ...a, manager: mgr(a.team) })) };
+}
 // On Tuesdays the pages keep showing the week that just finished (scripts/show-week.mjs)
 const shown = shownWeek(espn);
 if (shown !== espn) console.log(`Showing week ${shown.currentWeek} final scores until Wednesday (ESPN is on week ${espn.currentWeek})`);
@@ -59,6 +70,7 @@ const blocks = {
   __ODDS__: safe(odds),
   __BRACKET__: safe(bracket),
   __LOSERS__: safe(losers),
+  __SUPER__: safe(superlatives),
   __ALERTS__: safe({ appId: league.onesignalAppId || null }),
   __ICONV__: brand.iconVersion || "1",
 };
@@ -77,6 +89,9 @@ if (brand.custom && brand.logo) {
   const img = `<img class="crest-img" src="${brand.logo}" width="${brand.logoWidth}" height="${brand.logoHeight}" alt="BBFC logo">`;
   html = html.slice(0, start) + img + html.slice(end + "<!--/crest-->".length);
 }
+
+// Power Rankings or Superlatives, never both
+html = html.replace(superlatives ? /[ \t]*<!--rankings-->[\s\S]*?<!--\/rankings-->\n?/ : /[ \t]*<!--super-->[\s\S]*?<!--\/super-->\n?/, "");
 
 // The Alerts part of Settings only appears once OneSignal is set up (onesignalAppId in data/league.json).
 if (!league.onesignalAppId) html = html.replace(/<!--alerts-->[\s\S]*?<!--\/alerts-->/g, "");
