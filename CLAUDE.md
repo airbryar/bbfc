@@ -102,7 +102,7 @@ worked, and report once:
    `data/league.json`) into `data/pod.json`.
 4. `scripts/build.mjs` fills the placeholders in `site/template.html` (`__ESPN__`,
    `__PR__`, `__LEAGUE__`, `__POD__`, `__NEWS__`, `__LOGOS__`, `__TRADES__`, `__ODDS__`,
-   `__BRACKET__`, `__LOSERS__`, `__ICONV__`) and writes `_site/`, including `data/stamp.json` and `data/trades.json`.
+   `__BRACKET__`, `__LOSERS__`, `__SUPER__`, `__ICONV__`) and writes `_site/`, including `data/stamp.json` and `data/trades.json`.
    It computes the playoff odds with `scripts/odds.mjs` on every build, and builds
    `_site/team.html` from `site/team.html` (`__ESPN__`, `__ODDS__`, `__TEAMX__` for power
    ranks and top players, `__TRADES__`, `__HISTORY__`, `__LOGOS__`, `__ICONV__`).
@@ -258,6 +258,7 @@ Tooling notes from past sessions:
 | `data/trades.json` | Trades with points since; a fallback copy (the live site's is usually newer) |
 | `data/lineups.json` | Written fresh each update and published; not saved in the repo |
 | `data/history.json` | Past seasons' standings and every game's score, managers as m1, m2... with first names only |
+| `data/superlatives.json` | The season's superlatives, one per team (replaces Power Rankings after Week 14) |
 | `data/news.json` | Newspaper editions, newest first; the site shows the latest 6 |
 | `data/newsroom.json` | The Newspaper writer's data |
 | `data/logos.json`, `data/brand.json` | Team picture paths, league logo info |
@@ -406,6 +407,14 @@ Scoreboard on Nov 22, 2026 (Bryar asked) so tapping Scores brings it straight up
   - Rankings use finished weeks only, so they change when a week goes final (Tuesday),
     labeled "After week N".
   - There's a "How the formula works" explainer and per-team breakdowns.
+- **Superlatives** (Dec 15, 2026, Bryar's idea): once the regular season is over (the bracket
+  exists), a yearbook-style list takes the Power Rankings' place on the main page: one
+  superlative per team, in seed order, each a stat that team led the league in. Written by
+  hand in `data/superlatives.json` (team id, title, one-line reason, stat, stat label) for the
+  `season` it names, so the Power Rankings come back by themselves the next season; write a
+  new file after Week 14 each year. `build.mjs` keeps only one of the two sections
+  (`<!--rankings-->` / `<!--super-->` markers). Good-natured only, and check every number
+  against the league data. Team pages still show the final power rank.
 - **Newspaper:**
   - **Layout:** the latest edition's bar ("Friday Edition | Nov 6, 2026 · Week 9"), a
     lead story with its first paragraph and "Keep reading", two more stories behind "Read
