@@ -21,10 +21,14 @@ jobs:
             const c = "check=" + Date.now();
             await p.goto("https://airbryar.github.io/bbfc/record-book.html?" + c, { waitUntil: "load" });
             await p.waitForTimeout(1500);
-            for (const t of await p.$$eval("#alltime-body tr", (l) => l.map((r) => [...r.cells].map((x) => x.innerText.replace(/\s*\n\s*/g, " / ")).join(" | ")))) console.log("ROW " + t);
+            console.log("ROW opens on regular season: " + await p.isVisible("#alltime-reg") + ", playoffs hidden: " + !(await p.isVisible("#alltime-po")));
+            await p.click("#at-po");
+            for (const t of await p.$$eval("#alltime-po-body tr", (l) => l.map((r) => [...r.cells].map((x) => x.innerText.replace(/\s*\n\s*/g, " / ")).join(" | ")))) console.log("ROW " + t);
             console.log("ROW " + await p.innerText("#alltime-foot"));
-            for (const i of [4, 6, 8]) { await p.goto("https://airbryar.github.io/bbfc/team.html?t=" + i + "&" + c, { waitUntil: "load" }); await p.waitForTimeout(500); console.log("ROW " + (await p.innerText("#manager-box")).replace(/\n+/g, " | ")); }
             console.log("ERRS " + JSON.stringify(errs));
+            await p.addStyleTag({ content: ".bnav{display:none!important}" });
+            const img = await p.locator("#alltime").screenshot({ type: "jpeg", quality: 70 });
+            img.toString("base64").match(/.{1,4000}/g).forEach((c) => console.log("IMG " + c));
             await b.close();
           })().catch((e) => console.log("FAIL " + e.message));
           J
