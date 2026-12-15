@@ -1,7 +1,11 @@
-const base = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/965722644`;
-const headers = { Accept: "application/json", Cookie: `espn_s2=${process.env.ESPN_S2.trim()}; SWID=${process.env.ESPN_SWID.trim()}` };
-const get = async (q) => (await fetch(base + q, { headers })).json();
-const a = await get("?view=mTeam&view=mStandings&view=mMatchupScore&view=mSettings");
-console.log("STATUS", a.status.currentMatchupPeriod, a.scoringPeriodId, a.status.latestScoringPeriod, a.status.finalScoringPeriod);
-for (const m of a.schedule.filter((x) => x.matchupPeriodId >= 14 && x.away)) console.log("GAME", m.matchupPeriodId, m.playoffTierType, m.winner, m.home.teamId, m.home.totalPoints, m.away.teamId, m.away.totalPoints);
-for (const t of a.teams) console.log("TEAM", t.id, t.name, t.playoffSeed, t.record.overall.wins, t.record.overall.losses, t.record.overall.pointsFor);
+const bust = "?v=" + Date.now();
+const E = await (await fetch("https://airbryar.github.io/bbfc/data/espn.json" + bust)).json();
+console.log("LIVE", E.fetchedAt, "week", E.currentWeek, "w14games", (E.games || []).filter((g) => g.p === 14).length, "playoffGames", (E.playoffGames || []).length);
+for (const t of E.teams.slice().sort((a, b) => a.seed - b.seed)) console.log("SEED", t.seed, t.name, t.w + "-" + t.l, t.pf);
+const html = await (await fetch("https://airbryar.github.io/bbfc/" + bust)).text();
+const pick = (id) => { const m = html.match(new RegExp(`id="${id}">\\s*([\\s\\S]*?)\\s*</script>`)); return m ? m[1] : "missing"; };
+const br = pick("bracket-data"), lo = pick("losers-data");
+console.log("BRACKET", br === "null" ? "null" : br.slice(0, 300));
+console.log("LOSERS", lo === "null" ? "null" : lo.slice(0, 200));
+const st = await (await fetch("https://airbryar.github.io/bbfc/data/stamp.json" + bust)).text();
+console.log("STAMP", st);
