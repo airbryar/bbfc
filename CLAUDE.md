@@ -557,6 +557,11 @@ Past seasons (2023 on) come from `data/history.json`; this season so far is adde
   trip counts as soon as the field is set (Dec 15, 2026, Bryar asked; the last regular-season
   week final, top seeds from ESPN), here and in the team pages' career line. Titles wait for
   the finished season.
+  - **Regular season / Playoffs switch** (Dec 15, 2026; Bryar picked it over small playoff
+    records under the trips): the Playoffs side ranks managers by playoff winning percentage
+    with Record, Pct, Trips, Titles. Title-bracket games only (no byes, third-place or
+    Losers Bracket games); this season's count as they go final. Managers without a playoff
+    game go last with dashes. Opens on Regular season.
 - **Records:** single-game (highest, lowest, biggest blowout, closest, most points in a
   loss, fewest in a win; regular season and winners-bracket playoffs, not consolation,
   this season included, told apart by ESPN's bracket `t` on each playoff game) and season (most and fewest points, best and worst record;

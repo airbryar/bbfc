@@ -132,7 +132,12 @@ tbody tr + tr td { border-top: 1px solid var(--line); }
 .mgr small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); margin-top: 1px; }
 .rec { font-family: var(--f-num); font-weight: 700; font-size: 18px; }
 .pct, .cnt { font-family: var(--f-num); font-weight: 600; font-size: 15px; }
-.cnt.zero, .pct.dim { color: var(--muted); }
+.cnt.zero, .pct.dim, .rec.zero { color: var(--muted); }
+/* Regular season / Playoffs switch (same look as the main page's) */
+.seg { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.seg button { font-family: var(--f-label); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: transparent; border: 0; border-radius: 6px; padding: 6px 12px 5px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--band); color: var(--band-ink); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Records */
 .recs { padding: 0 14px; }
@@ -209,7 +214,17 @@ footer { margin-top: 32px; border-top: 1px solid var(--line); padding-block: 16p
   <section id="alltime" aria-labelledby="h-alltime">
     <div class="sec-head"><h2 id="h-alltime">All-Time Standings</h2><span class="tag" id="alltime-tag"></span></div>
     <p class="lede">Every season, including this one so far, ranked by winning percentage.</p>
-    <div class="card table-wrap">
+    <div class="seg" role="group" aria-label="All-time standings view" id="at-seg">
+      <button type="button" id="at-reg" aria-pressed="true">Regular season</button>
+      <button type="button" id="at-po" aria-pressed="false">Playoffs</button>
+    </div>
+    <div class="card table-wrap" id="alltime-po" hidden>
+      <table>
+        <thead><tr><th scope="col">#</th><th scope="col">Manager</th><th scope="col" class="r">Record</th><th scope="col" class="r">Pct</th><th scope="col" class="r">Trips</th><th scope="col" class="r">Titles</th></tr></thead>
+        <tbody id="alltime-po-body"></tbody>
+      </table>
+    </div>
+    <div class="card table-wrap" id="alltime-reg">
       <table>
         <thead><tr><th scope="col">#</th><th scope="col">Manager</th><th scope="col" class="r">Record</th><th scope="col" class="r">Pct</th><th scope="col" class="r">Titles</th><th scope="col" class="r">Playoffs</th></tr></thead>
         <tbody id="alltime-body"></tbody>
@@ -374,7 +389,7 @@ __LOGOS__
   // All-time standings (current managers)
   (function () {
     var rows = {};
-    Object.keys(teamOf).forEach(function (m) { rows[m] = { m: m, w: 0, l: 0, t: 0, seasons: 0, titles: 0, playoffs: 0 }; });
+    Object.keys(teamOf).forEach(function (m) { rows[m] = { m: m, w: 0, l: 0, t: 0, seasons: 0, titles: 0, playoffs: 0, pw: 0, pl: 0 }; });
     all.forEach(function (s) {
       s.teams.forEach(function (t) {
         var r = rows[t.m];
@@ -382,6 +397,13 @@ __LOGOS__
         r.w += t.w; r.l += t.l; r.t += t.t || 0; r.seasons++;
         if (!s.current && t.finish === 1) r.titles++;
         if (t.seed && t.seed <= (s.playoffTeams || 6)) r.playoffs++; // this season too, once the field is set
+      });
+      // Playoff record: title-bracket games only (byes, third-place and consolation games don't count)
+      s.games.forEach(function (g) {
+        if (g[6] !== 1 || g[5] === "T") return;
+        var won = g[5] === "H" ? g[1] : g[3], lost = g[5] === "H" ? g[3] : g[1];
+        if (rows[won]) rows[won].pw++;
+        if (rows[lost]) rows[lost].pl++;
       });
     });
     var list = Object.keys(rows).map(function (k) { return rows[k]; });
@@ -403,8 +425,37 @@ __LOGOS__
       tr.append(el("td", "r cnt" + (r.playoffs ? "" : " zero"), r.playoffs ? String(r.playoffs) : "–"));
       body.append(tr);
     });
+    // Playoffs view: ranked by playoff winning percentage; anyone without a playoff game goes last
+    var poBody = document.getElementById("alltime-po-body");
+    list.forEach(function (r) { r.pg = r.pw + r.pl; r.pp = r.pg ? r.pw / r.pg : -1; });
+    list.slice().sort(function (a, b) { return b.pp - a.pp || b.titles - a.titles || b.pw - a.pw || a.pl - b.pl || b.playoffs - a.playoffs || nameOf(a.m).localeCompare(nameOf(b.m)); }).forEach(function (r, i) {
+      var tr = el("tr");
+      tr.append(el("td", "rk", r.pg ? String(i + 1) : "–"));
+      var td = el("td", "mgr");
+      td.append(who(r.m));
+      var tn = teamName[teamOf[r.m]];
+      if (tn) td.append(el("small", null, tn));
+      tr.append(td);
+      tr.append(el("td", "r rec" + (r.pg ? "" : " zero"), r.pg ? r.pw + "-" + r.pl : "–"));
+      tr.append(el("td", "r pct" + (r.pg ? "" : " dim"), pct(r.pw, r.pl, 0)));
+      tr.append(el("td", "r cnt" + (r.playoffs ? "" : " zero"), r.playoffs ? String(r.playoffs) : "–"));
+      tr.append(el("td", "r cnt" + (r.titles ? "" : " zero"), r.titles ? String(r.titles) : "–"));
+      poBody.append(tr);
+    });
     var medFrom = past.filter(function (s) { return s.teams.some(function (t) { return t.w + t.l + (t.t || 0) > s.regWeeks; }); }).map(function (s) { return s.season; })[0];
-    document.getElementById("alltime-foot").textContent = "Records include median games from " + (medFrom || E.season) + " on, the same way ESPN counts them. " + (fieldSet ? "Playoff trips include " + E.season + ". Titles are from finished seasons." : "Titles and playoff trips are from finished seasons.");
+    var regFoot = "Records include median games from " + (medFrom || E.season) + " on, the same way ESPN counts them. " + (fieldSet ? "Playoff trips include " + E.season + ". Titles are from finished seasons." : "Titles and playoff trips are from finished seasons.");
+    var poFoot = "Title-bracket games only. Byes, third-place games and the Losers Bracket don't count.";
+    var segReg = document.getElementById("at-reg"), segPo = document.getElementById("at-po");
+    function show(po) {
+      segReg.setAttribute("aria-pressed", String(!po));
+      segPo.setAttribute("aria-pressed", String(po));
+      document.getElementById("alltime-reg").hidden = po;
+      document.getElementById("alltime-po").hidden = !po;
+      document.getElementById("alltime-foot").textContent = po ? poFoot : regFoot;
+    }
+    segReg.addEventListener("click", function () { show(false); });
+    segPo.addEventListener("click", function () { show(true); });
+    show(false);
   })();
 
   // Records
