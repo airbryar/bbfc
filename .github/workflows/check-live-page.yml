@@ -18,15 +18,13 @@ jobs:
             const b = await chromium.launch({ channel: "chrome" });
             const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" })).newPage();
             const errs = []; p.on("pageerror", (e) => errs.push(e.message));
-            await p.goto("https://airbryar.github.io/bbfc/?check=" + Date.now(), { waitUntil: "load" });
-            await p.waitForTimeout(2500);
+            const c = "check=" + Date.now();
+            await p.goto("https://airbryar.github.io/bbfc/record-book.html?" + c, { waitUntil: "load" });
+            await p.waitForTimeout(1500);
+            for (const t of await p.$$eval("#alltime-body tr", (l) => l.map((r) => [...r.cells].map((x) => x.innerText.replace(/\s*\n\s*/g, " / ")).join(" | ")))) console.log("ROW " + t);
+            console.log("ROW " + await p.innerText("#alltime-foot"));
+            for (const i of [4, 6, 8]) { await p.goto("https://airbryar.github.io/bbfc/team.html?t=" + i + "&" + c, { waitUntil: "load" }); await p.waitForTimeout(500); console.log("ROW " + (await p.innerText("#manager-box")).replace(/\n+/g, " | ")); }
             console.log("ERRS " + JSON.stringify(errs));
-            console.log("SECS " + JSON.stringify(await p.$$eval("main section h2", (h) => h.map((x) => x.textContent))));
-            for (const t of await p.$$eval(".su-item", (l) => l.map((x) => x.innerText.replace(/\n+/g, " | ")))) console.log("ROW " + t);
-            await p.addStyleTag({ content: ".bnav{display:none!important}" });
-            const r = await p.evaluate(() => { const b = document.getElementById("superlatives").getBoundingClientRect(); return [b.top + scrollY, b.height]; });
-            const img = await p.screenshot({ type: "jpeg", quality: 70, fullPage: true, clip: { x: 0, y: r[0], width: 390, height: r[1] } });
-            img.toString("base64").match(/.{1,4000}/g).forEach((c) => console.log("IMG " + c));
             await b.close();
           })().catch((e) => console.log("FAIL " + e.message));
           J
