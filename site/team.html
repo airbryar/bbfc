@@ -736,8 +736,13 @@ __LOGOS__
         });
       });
       var p1 = el("p"); p1.append(el("b", null, mname || "Manager"), " · " + seasons + (seasons === 1 ? " season" : " seasons") + " · career " + w + "-" + l + (tt ? "-" + tt : ""));
+      // This season counts once the playoff field is set (the last regular-season week is final)
+      var lastReg = E.regSeasonWeeks || 14;
+      var fieldSet = E.currentWeek > lastReg || E.games.filter(function (g) { return g.p === lastReg; }).length >= Math.floor(E.teams.length / 2);
+      if (fieldSet && t.seed && t.seed <= (E.playoffTeams || 6)) playoffs++;
       var past = seasons - 1;
-      var p2 = el("p", null, (titles.length ? (titles.length === 1 ? "Champion in " : titles.length + "-time champion: ") + titles.join(" and ") + " · " : "") + "Playoffs in " + playoffs + " of " + past + (past === 1 ? " past season" : " past seasons"));
+      var span = fieldSet ? seasons + (seasons === 1 ? " season" : " seasons") : past + (past === 1 ? " past season" : " past seasons");
+      var p2 = el("p", null, (titles.length ? (titles.length === 1 ? "Champion in " : titles.length + "-time champion: ") + titles.join(" and ") + " · " : "") + "Playoffs in " + playoffs + " of " + span);
       mbox.append(p1, p2);
     }
 

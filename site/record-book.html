@@ -293,10 +293,15 @@ __LOGOS__
 
   // Every season: past seasons from history, plus this one so far from the live ESPN data
   var reg = E.regSeasonWeeks || 14;
+  // The playoff field is set once every game of the last regular-season week is final
+  var fieldSet = E.currentWeek > reg || E.games.filter(function (g) { return g.p === reg; }).length >= Math.floor(E.teams.length / 2);
   var curSeason = {
-    season: E.season, current: true, regWeeks: reg,
-    teams: E.teams.map(function (t) { return { m: H.current.teams[t.id], w: t.w, l: t.l, t: t.t || 0, pf: t.pf }; }),
-    games: E.games.map(function (g) { return [g.p, H.current.teams[g.h[0]], g.h[1], H.current.teams[g.a[0]], g.a[1], g.w, g.p <= reg ? 0 : 1]; }),
+    season: E.season, current: true, regWeeks: reg, playoffTeams: E.playoffTeams || 6,
+    // Weeks in the playoffs, so this season's games aren't called the championship early
+    finalWeek: reg + Math.ceil(Math.log2(E.playoffTeams || 6)) * (E.playoffLength || 1),
+    teams: E.teams.map(function (t) { return { m: H.current.teams[t.id], w: t.w, l: t.l, t: t.t || 0, pf: t.pf, seed: fieldSet ? t.seed : null }; }),
+    // Kinds as in fetch-history.mjs: 0 regular season, 1 playoffs (winners bracket), 2 consolation
+    games: E.games.map(function (g) { return [g.p, H.current.teams[g.h[0]], g.h[1], H.current.teams[g.a[0]], g.a[1], g.w, g.p <= reg ? 0 : g.t === "W" ? 1 : 2]; }),
   };
   var past = H.seasons.slice().sort(function (a, b) { return a.season - b.season; });
   var all = past.concat([curSeason]);
@@ -375,10 +380,8 @@ __LOGOS__
         var r = rows[t.m];
         if (!r) return;
         r.w += t.w; r.l += t.l; r.t += t.t || 0; r.seasons++;
-        if (!s.current) {
-          if (t.finish === 1) r.titles++;
-          if (t.seed && t.seed <= (s.playoffTeams || 6)) r.playoffs++;
-        }
+        if (!s.current && t.finish === 1) r.titles++;
+        if (t.seed && t.seed <= (s.playoffTeams || 6)) r.playoffs++; // this season too, once the field is set
       });
     });
     var list = Object.keys(rows).map(function (k) { return rows[k]; });
@@ -401,7 +404,7 @@ __LOGOS__
       body.append(tr);
     });
     var medFrom = past.filter(function (s) { return s.teams.some(function (t) { return t.w + t.l + (t.t || 0) > s.regWeeks; }); }).map(function (s) { return s.season; })[0];
-    document.getElementById("alltime-foot").textContent = "Records include median games from " + (medFrom || E.season) + " on, the same way ESPN counts them. Titles and playoff trips are from finished seasons.";
+    document.getElementById("alltime-foot").textContent = "Records include median games from " + (medFrom || E.season) + " on, the same way ESPN counts them. " + (fieldSet ? "Playoff trips include " + E.season + ". Titles are from finished seasons." : "Titles and playoff trips are from finished seasons.");
   })();
 
   // Records
@@ -416,7 +419,7 @@ __LOGOS__
       });
     });
     function best(list, score) { return list.reduce(function (b, x) { return !b || score(x) > score(b) ? x : b; }, null); }
-    function whenText(x) { return x.s + ", " + (x.po ? (x.wk === Math.max.apply(null, sides.filter(function (y) { return y.s === x.s; }).map(function (y) { return y.wk; })) ? "Championship" : "Playoffs") : "Week " + x.wk); }
+    function whenText(x) { return x.s + ", " + (x.po ? (!(x.s === E.season && x.wk < curSeason.finalWeek) && x.wk === Math.max.apply(null, sides.filter(function (y) { return y.s === x.s; }).map(function (y) { return y.wk; })) ? "Championship" : "Playoffs") : "Week " + x.wk); }
     function row(label, value, x, vsText) {
       var r = el("div", "rrow");
       r.append(el("div", "r-label", label));

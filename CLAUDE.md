@@ -553,10 +553,13 @@ Past seasons (2023 on) come from `data/history.json`; this season so far is adde
 - **Champions:** the reigning champion on a navy feature card (final score, seed,
   regular-season record), earlier champions listed, then a titles count.
 - **All-Time Standings:** current managers only, by winning percentage: record (ESPN's,
-  so median games count from 2025 on; footnoted), Pct, Titles, Playoff trips.
+  so median games count from 2025 on; footnoted), Pct, Titles, Playoff trips. This season's
+  trip counts as soon as the field is set (Dec 15, 2026, Bryar asked; the last regular-season
+  week final, top seeds from ESPN), here and in the team pages' career line. Titles wait for
+  the finished season.
 - **Records:** single-game (highest, lowest, biggest blowout, closest, most points in a
   loss, fewest in a win; regular season and winners-bracket playoffs, not consolation,
-  this season included) and season (most and fewest points, best and worst record;
+  this season included, told apart by ESPN's bracket `t` on each playoff game) and season (most and fewest points, best and worst record;
   finished seasons, regular season).
 - **Head-to-Head:** two pickers (current managers) with the series and every meeting,
   playoffs and consolation included. Starts on the two most recent champions.
