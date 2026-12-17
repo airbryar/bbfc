@@ -13,6 +13,7 @@
 // `node scripts/notify.mjs --test` sends one test alert to everyone who has alerts on.
 import fs from "node:fs";
 import { addFaab, faabLabel } from "./trade-faab.mjs";
+import { playoffData, playoffResult } from "./playoff-mode.mjs";
 
 const LEDGER = "data/alerts-sent.json";
 const SITE = "https://airbryar.github.io/bbfc/";
@@ -207,10 +208,14 @@ if (now.final > (sent.final || 0)) {
     const text = `High score: ${teamName[high.id]}, ${pts(high.pts)}.` + (median != null ? ` Median: ${pts(median)}.` : "") + (w >= reg ? " See the playoff bracket." : " See the standings and playoff odds.");
     ok = await attempt("the weekly results", () => send({ heading: `Week ${w} is final`, text, path: "#standings", tag: "final" }));
   }
+  // In the playoff weeks only bracket games are real matchups (scripts/playoff-mode.mjs)
+  const playoffs = w > reg ? playoffData(espn, null, league) : {};
   for (const s of sides) {
+    const po = w > reg ? playoffResult(s.id, w, playoffs) : null;
+    if (po && po.skip) continue;
     const result = s.tie ? `You tied ${teamName[s.opp]} ${pts(s.pts)}–${pts(s.opp_pts)}` : s.won ? `You beat ${teamName[s.opp]} ${pts(s.pts)}–${pts(s.opp_pts)}` : `You lost to ${teamName[s.opp]} ${pts(s.pts)}–${pts(s.opp_pts)}`;
     const med = median == null ? "" : s.pts > median ? " and won your median game" : " and lost your median game";
-    ok = (await attempt(`team ${s.id}'s result`, () => send({ heading: `Week ${w} final: ${teamName[s.id]}`, text: result + med + ".", path: `team.html?t=${s.id}`, tag: "team", value: s.id }))) && ok;
+    ok = (await attempt(`team ${s.id}'s result`, () => send({ heading: `Week ${w} final: ${teamName[s.id]}`, text: po ? po.text : result + med + ".", path: `team.html?t=${s.id}`, tag: "team", value: s.id }))) && ok;
   }
   // Partial failures still count as sent, so a team's result never arrives twice
   sent.final = w;

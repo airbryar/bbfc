@@ -105,7 +105,7 @@ worked, and report once:
    `__BRACKET__`, `__LOSERS__`, `__SUPER__`, `__ICONV__`) and writes `_site/`, including `data/stamp.json` and `data/trades.json`.
    It computes the playoff odds with `scripts/odds.mjs` on every build, and builds
    `_site/team.html` from `site/team.html` (`__ESPN__`, `__ODDS__`, `__TEAMX__` for power
-   ranks and top players, `__TRADES__`, `__HISTORY__`, `__LOGOS__`, `__ICONV__`).
+   ranks and top players, `__TRADES__`, `__PLAYOFFS__`, `__HISTORY__`, `__LOGOS__`, `__ICONV__`).
    It also builds `_site/record-book.html` from `site/record-book.html` (`__HISTORY__`,
    `__ESPN__`, `__LOGOS__`, `__ICONV__`); without `data/history.json` it skips the Record
    Book and removes its links (between `<!--book-->` markers).
@@ -247,13 +247,14 @@ Tooling notes from past sessions:
 | `site/record-book.html` | The Record Book page |
 | `scripts/power.mjs` | Power-rankings formula, the same one the page uses (also gives team pages their rank) |
 | `scripts/odds.mjs` | Playoff odds: 10,000 simulations of the rest of the regular season |
-| `scripts/bracket.mjs` | The playoff bracket for Standings (null until the regular season is over) |
-| `scripts/losers.mjs` | The Losers Bracket race for Standings (null until the bracket exists) |
+| `scripts/playoff-mode.mjs` | The one switch for playoff mode, plus the playoff weeks' alert wording |
+| `scripts/bracket.mjs` | The playoff bracket, for Winners (null until the regular season is over) |
+| `scripts/losers.mjs` | The Losers Bracket race, for Losers (null until the bracket exists) |
 | `site/team.html` | Team pages (one page; `team.html?t=<team id>`) |
 | `scripts/fetch-newsroom.mjs` | Gathers everything the Newspaper writer needs into `data/newsroom.json` |
 | `scripts/add-edition.mjs` | Validates a Newspaper draft and adds it to `data/news.json` |
 | `scripts/make-logos.mjs`, `scripts/make-brand.mjs` | Turn uploaded team pictures and the league logo into site images |
-| `data/league.json` | Power-ranking weights, optional team "takes", league ID and season, podcast feed, `liveEveryMinute`, `losersBracket` (this year's punishment) |
+| `data/league.json` | Power-ranking weights, optional team "takes", league ID and season, podcast feed, `liveEveryMinute`, `playoffMode`, `losersBracket` (this year's punishment) |
 | `data/espn.json`, `data/pod.json` | Latest league data and podcast episodes |
 | `data/trades.json` | Trades with points since; a fallback copy (the live site's is usually newer) |
 | `data/lineups.json` | Written fresh each update and published; not saved in the repo |
@@ -269,9 +270,52 @@ Tooling notes from past sessions:
 | `.github/workflows/newsroom.yml` | Refreshes `data/newsroom.json`; manual or dispatched only. Runs `fetch-lineups.mjs` first so the newsroom data has who's still to play (`thisWeek.liveStatus`) |
 | `.github/workflows/history.yml` | Refreshes `data/history.json`; monthly (3rd) or dispatched |
 
+## Playoff mode
+
+**What it is** (Dec 16, 2026, Bryar: "bookmark these changes as part of the 'playoff mode' for
+the site; eventually we will revert back to how it was in the regular season"). During the
+playoffs the site swaps its regular-season layout for one built around two tabs, **Winners**
+and **Losers** (his idea, picked from screenshots). He first asked because the Scoreboard
+showed the non-playoff teams "playing" each other, when they're really racing on total points.
+
+**The switch** is `scripts/playoff-mode.mjs`; both pages and the alerts go through it, and the
+pages' scripts check `PO`.
+
+- **On by itself** once ESPN's week is past the regular season (Week 15; on the Tuesday after
+  Week 14 the pages still show Week 14's finals in the regular layout, with the bracket
+  already in Standings).
+- **Off by itself** when the site moves to a new season (`season` in `data/league.json`).
+  Until then it stays up through the offseason with the champion and loser cards on top.
+- **Off early:** if Bryar asks to go back sooner, set `"playoffMode": false` in
+  `data/league.json` and push. Standings, Power Rankings, Median Watch and the Scoreboard
+  all come back; set it to `true` again before the next playoffs. Nothing from the
+  regular-season layout was removed (checked: that view is pixel-for-pixel the same).
+- It needs `losersBracket` in `data/league.json` (the Losers tab); without it the older
+  Standings "Bracket" view shows instead.
+- The git tag `playoff-mode` marks the commit where it was finished.
+
+**What changes while it's on:**
+
+| Regular season | Playoff mode |
+| --- | --- |
+| Standings tab (Table / Playoff odds) | **Winners** tab: the bracket with live scores and projections. This week's round is on top (games before byes), then what's next, then finished rounds. Tap a game for lineups. |
+| Scores tab (Median Watch, Scoreboard) | **Losers** tab: the Losers Bracket with live totals, projections, the trick-or-treat line and the gap to last. Tap a team for its lineup (the sheet shows its place in the race, not the median). |
+| Power Rankings | Superlatives, **under News**, right after the Newspaper (Bryar asked where they should go; he agreed on News so Winners and Losers stay about live games) |
+| Team page "This Week" matchup | Bracket teams: the same. Losers Bracket teams: their own score and place in the race, no opponent. Byes and knocked-out teams: a line saying so. |
+| "You beat / You lost to" weekly alert | Bracket teams: the same. Losers Bracket teams: their score and place in the race. Knocked-out teams: no alert. |
+
+- Old `#median` and `#this-week` links open Winners.
+- Games that don't count are never shown: ESPN's pairings of Losers Bracket teams, and its
+  fifth-place games between first-round losers. ESPN gives those the same label as the
+  third-place game (`W3`), so `bracket.mjs` only accepts the two semifinal losers.
+- To test it at other points in the season, build a copy with edited `data/espn.json` (games
+  for Weeks 15-17, `currentWeek`); fake a Tuesday to see the held week.
+
 ## The page
 
-**Section order:** News (Newspaper) → Standings → Power Rankings → Median Watch →
+This section describes the regular-season layout; see Playoff mode above for what changes.
+
+**Section order:** News (Newspaper) → (Superlatives, in playoff mode) → Standings → (Losers, in playoff mode) → Power Rankings → Median Watch →
 Scoreboard → Transactions → Podcast, then the footer. Power Rankings moved up next to
 Standings in Nov 2026 so one bottom-bar button covers both. Median Watch moved above the
 Scoreboard on Nov 22, 2026 (Bryar asked) so tapping Scores brings it straight up.
@@ -408,7 +452,8 @@ Scoreboard on Nov 22, 2026 (Bryar asked) so tapping Scores brings it straight up
     labeled "After week N".
   - There's a "How the formula works" explainer and per-team breakdowns.
 - **Superlatives** (Dec 15, 2026, Bryar's idea): once the regular season is over (the bracket
-  exists), a yearbook-style list takes the Power Rankings' place on the main page: one
+  exists), a yearbook-style list takes the Power Rankings' place on the main page (under News
+  since Dec 16, 2026): one
   superlative per team, in seed order, each a stat that team led the league in. Written by
   hand in `data/superlatives.json` (team id, title, one-line reason, stat, stat label) for the
   `season` it names, so the Power Rankings come back by themselves the next season; write a
@@ -523,7 +568,8 @@ which Bryar added himself; never ask for it in chat). OneSignal's site URL is
   accepted it, not that it showed on a phone; its `received` count stays 0 here. It compares
   the data with `data/alerts-sent.json` (saved by the workflow) and sends: each new trade (ticker wording; one summary if more than 3 at once),
   a new Newspaper edition (label and lead headline), a new Poddy episode, and when a week
-  goes final a league summary (`final`) plus each team's own result (`team=<id>`). The
+  goes final a league summary (`final`) plus each team's own result (`team=<id>`; worded
+  differently in the playoff weeks, see Playoff mode). The
   first run only records what exists. Quiet hours 10 PM–7 AM Eastern: anything new waits.
   A send that reaches nobody still counts as sent.
 - **Test:** the "Send a test alert" workflow (`alerts-test.yml`, dispatch it) sends one

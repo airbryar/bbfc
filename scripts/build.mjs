@@ -5,8 +5,7 @@ import { computeOdds } from "./odds.mjs";
 import { computePower } from "./power.mjs";
 import { shownWeek } from "./show-week.mjs";
 import { addFaab } from "./trade-faab.mjs";
-import { computeBracket } from "./bracket.mjs";
-import { computeLosers } from "./losers.mjs";
+import { playoffData } from "./playoff-mode.mjs";
 
 const read = (p) => fs.readFileSync(p, "utf8");
 const espn = JSON.parse(read("data/espn.json"));
@@ -23,10 +22,9 @@ addFaab(trades, league); // FAAB amounts Bryar gave (tradeFaab in data/league.js
 
 // Playoff odds for the rest of the regular season (null once the playoffs start)
 const odds = computeOdds(espn);
-// The playoff bracket (null in the regular season; BRACKET_PREVIEW=1 shows a projected one)
-const bracket = computeBracket(espn, odds, { preview: !!process.env.BRACKET_PREVIEW });
-// The Losers Bracket race for the non-playoff teams (null until the bracket exists)
-const losers = computeLosers(espn, bracket, league);
+// The playoff bracket and the Losers Bracket race for the other teams. Both are null in the
+// regular season or with playoff mode off (BRACKET_PREVIEW=1 shows a projected bracket).
+const { bracket, losers } = playoffData(espn, odds, league, { preview: !!process.env.BRACKET_PREVIEW });
 // Superlatives, one per team, take the Power Rankings' place once the regular season is over
 // (data/superlatives.json, for the season it names; a new season goes back to the rankings)
 const sup = fs.existsSync("data/superlatives.json") ? JSON.parse(read("data/superlatives.json")) : null;
@@ -146,6 +144,7 @@ if (fs.existsSync("site/team.html")) {
   const teamBlocks = {
     __ESPN__: safe(shown), __ODDS__: safe(odds), __TEAMX__: safe(teamx), __LOGOS__: safe(logos, true), __ICONV__: brand.iconVersion || "1",
     __TRADES__: safe({ trades: trades.trades || [], faab: trades.faab || null, pickups: trades.pickups || [] }), __HISTORY__: safe(history),
+    __PLAYOFFS__: safe({ bracket, losers }),
   };
   for (const [key, value] of Object.entries(teamBlocks)) {
     if (!page.includes(key)) throw new Error(`team.html is missing ${key}`);

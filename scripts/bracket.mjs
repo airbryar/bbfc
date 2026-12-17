@@ -104,9 +104,12 @@ export function computeBracket(E, odds, { preview = false } = {}) {
     }).sort((x, y) => best(x) - best(y)); // the game with the top seed first
     const round = { r, week: w, name, games: list };
     if (r === 1 && byes.length) round.byes = byes.slice().sort((x, y) => seedOf[x] - seedOf[y]);
-    // Third-place game, if ESPN has one in the final round
+    // Third-place game, if ESPN has one in the final round: the two semifinal losers. ESPN
+    // files the fifth-place game (the first-round losers) under the same label, so check who's in it.
     if (left === 0) {
-      const third = pg.find((g) => g[0] === w && g[3] === "W3");
+      const semis = rounds.length ? rounds[rounds.length - 1].games : [];
+      const out = semis.filter((g) => g.win).map((g) => (g.win === g.a ? g.b : g.a));
+      const third = pg.find((g) => g[0] === w && g[3] === "W3" && out.includes(g[1]) && out.includes(g[2]));
       if (third) {
         const [a, b] = seedOf[third[1]] < seedOf[third[2]] ? [third[1], third[2]] : [third[2], third[1]];
         round.third = { a, b, ...result(w, a, b) };
