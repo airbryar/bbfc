@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-15T12:37:56.123Z",
+ "fetchedAt": "2026-12-17T09:46:57.184Z",
  "notes": [
   "Each week a team plays two games: its head-to-head matchup, plus a game against the league median (the top 6 scores of the week win it). 'record' combines both; 'h2h' and 'vsMedian' split them.",
   "The top 6 seeds make the playoffs. The regular season is 14 weeks.",
@@ -222,8 +222,8 @@
    "pa": 1450.98,
    "streak": "L3",
    "trades": 2,
-   "pickups": 62,
-   "faabSpent": 81,
+   "pickups": 64,
+   "faabSpent": 100,
    "h2h": "7-7",
    "vsMedian": "6-8",
    "topPlayers": [
@@ -249,7 +249,7 @@
   },
   {
    "id": 6,
-   "name": "Pteem Shteevenshun",
+   "name": "Pteighm Stephensuhn",
    "manager": "Caleb",
    "seed": 7,
    "record": "12-16",
@@ -260,7 +260,7 @@
    "pa": 1462.94,
    "streak": "W3",
    "trades": 1,
-   "pickups": 46,
+   "pickups": 47,
    "faabSpent": 80,
    "h2h": "6-8",
    "vsMedian": "6-8",
@@ -298,7 +298,7 @@
    "pa": 1509.26,
    "streak": "L3",
    "trades": 2,
-   "pickups": 56,
+   "pickups": 58,
    "faabSpent": 100,
    "h2h": "5-9",
    "vsMedian": "7-7",
@@ -336,7 +336,7 @@
    "pa": 1513.46,
    "streak": "L1",
    "trades": 4,
-   "pickups": 108,
+   "pickups": 111,
    "faabSpent": 100,
    "h2h": "6-8",
    "vsMedian": "6-8",
@@ -412,7 +412,7 @@
    "pa": 1516.8,
    "streak": "L2",
    "trades": 3,
-   "pickups": 27,
+   "pickups": 28,
    "faabSpent": 92,
    "h2h": "5-9",
    "vsMedian": "4-10",
@@ -450,7 +450,7 @@
    "pa": 1395.98,
    "streak": "L13",
    "trades": 13,
-   "pickups": 54,
+   "pickups": 56,
    "faabSpent": 100,
    "h2h": "3-11",
    "vsMedian": "1-13",
@@ -532,7 +532,7 @@
   {
    "rank": 5,
    "lastWeek": 6,
-   "team": "Pteem Shteevenshun",
+   "team": "Pteighm Stephensuhn",
    "score": 56.8,
    "record": 36.4,
    "scoring": 58.6,
@@ -657,7 +657,7 @@
      "awayAboveMedian": true
     },
     {
-     "home": "Pteem Shteevenshun",
+     "home": "Pteighm Stephensuhn",
      "away": "Lisan al Gibbs",
      "score": "88.86-134.5",
      "winner": "Lisan al Gibbs",
@@ -753,7 +753,7 @@
     },
     {
      "home": "Breece's Pieces",
-     "away": "Pteem Shteevenshun",
+     "away": "Pteighm Stephensuhn",
      "score": "100.22-90.58",
      "winner": "Breece's Pieces",
      "margin": 9.64,
@@ -784,7 +784,7 @@
    },
    "games": [
     {
-     "home": "Pteem Shteevenshun",
+     "home": "Pteighm Stephensuhn",
      "away": "Illegal use of hands",
      "score": "135.46-136.92",
      "winner": "Illegal use of hands",
@@ -870,7 +870,7 @@
      "awayAboveMedian": true
     },
     {
-     "home": "Pteem Shteevenshun",
+     "home": "Pteighm Stephensuhn",
      "away": "Every Inch Matters",
      "score": "109.12-122.02",
      "winner": "Every Inch Matters",
@@ -947,10 +947,10 @@
      "awayAboveMedian": true
     },
     {
-     "home": "Pteem Shteevenshun",
+     "home": "Pteighm Stephensuhn",
      "away": "GAYleb williams",
      "score": "107-85.4",
-     "winner": "Pteem Shteevenshun",
+     "winner": "Pteighm Stephensuhn",
      "margin": 21.6,
      "homeAboveMedian": false,
      "awayAboveMedian": false
@@ -1033,7 +1033,7 @@
      "awayAboveMedian": true
     },
     {
-     "home": "Pteem Shteevenshun",
+     "home": "Pteighm Stephensuhn",
      "away": "The Mouse Rats",
      "score": "93.84-97.48",
      "winner": "The Mouse Rats",
@@ -1075,9 +1075,9 @@
     },
     {
      "home": "After Bowers",
-     "away": "Pteem Shteevenshun",
+     "away": "Pteighm Stephensuhn",
      "score": "95.28-99.66",
-     "winner": "Pteem Shteevenshun",
+     "winner": "Pteighm Stephensuhn",
      "margin": 4.38,
      "homeAboveMedian": false,
      "awayAboveMedian": true
@@ -1124,7 +1124,7 @@
    },
    "games": [
     {
-     "home": "Pteem Shteevenshun",
+     "home": "Pteighm Stephensuhn",
      "away": "Real Man of Genius",
      "score": "97.22-97.68",
      "winner": "Real Man of Genius",
@@ -1183,7 +1183,7 @@
    "week": 9,
    "median": 105.05,
    "high": {
-    "team": "Pteem Shteevenshun",
+    "team": "Pteighm Stephensuhn",
     "pts": 138.68
    },
    "low": {
@@ -1238,9 +1238,9 @@
     },
     {
      "home": "The House Cats",
-     "away": "Pteem Shteevenshun",
+     "away": "Pteighm Stephensuhn",
      "score": "90.68-138.68",
-     "winner": "Pteem Shteevenshun",
+     "winner": "Pteighm Stephensuhn",
      "margin": 48,
      "homeAboveMedian": false,
      "awayAboveMedian": true
@@ -1270,9 +1270,9 @@
     },
     {
      "home": "I want my Nickleback",
-     "away": "Pteem Shteevenshun",
+     "away": "Pteighm Stephensuhn",
      "score": "73.76-104.2",
-     "winner": "Pteem Shteevenshun",
+     "winner": "Pteighm Stephensuhn",
      "margin": 30.44,
      "homeAboveMedian": false,
      "awayAboveMedian": false
@@ -1365,7 +1365,7 @@
     },
     {
      "home": "The Silly Geese",
-     "away": "Pteem Shteevenshun",
+     "away": "Pteighm Stephensuhn",
      "score": "79.86-71.48",
      "winner": "The Silly Geese",
      "margin": 8.38,
@@ -1414,10 +1414,10 @@
      "awayAboveMedian": false
     },
     {
-     "home": "Pteem Shteevenshun",
+     "home": "Pteighm Stephensuhn",
      "away": "The Mouse Rats",
      "score": "127.6-73.16",
-     "winner": "Pteem Shteevenshun",
+     "winner": "Pteighm Stephensuhn",
      "margin": 54.44,
      "homeAboveMedian": true,
      "awayAboveMedian": false
@@ -1482,10 +1482,10 @@
      "awayAboveMedian": false
     },
     {
-     "home": "Pteem Shteevenshun",
+     "home": "Pteighm Stephensuhn",
      "away": "Breece's Pieces",
      "score": "117.76-105.74",
-     "winner": "Pteem Shteevenshun",
+     "winner": "Pteighm Stephensuhn",
      "margin": 12.02,
      "homeAboveMedian": true,
      "awayAboveMedian": true
@@ -1559,7 +1559,7 @@
      "awayAboveMedian": false
     },
     {
-     "home": "Pteem Shteevenshun",
+     "home": "Pteighm Stephensuhn",
      "away": "Illegal use of hands",
      "score": "135.28-170.24",
      "winner": "Illegal use of hands",
@@ -1611,7 +1611,7 @@
      "pts": 35.14
     },
     {
-     "team": "Pteem Shteevenshun",
+     "team": "Pteighm Stephensuhn",
      "player": "Jordan Love",
      "pos": "QB",
      "pts": 29.28
@@ -1730,7 +1730,7 @@
      "lowestFlexStarter": "Sam LaPorta (TE) 4.3"
     },
     {
-     "team": "Pteem Shteevenshun",
+     "team": "Pteighm Stephensuhn",
      "starterPts": 135.28,
      "benchPts": 46.46,
      "topStarter": [
@@ -1836,7 +1836,7 @@
      "pts": 25.5
     },
     {
-     "team": "Pteem Shteevenshun",
+     "team": "Pteighm Stephensuhn",
      "player": "Jordan Love",
      "pos": "QB",
      "pts": 23.76
@@ -1949,7 +1949,7 @@
      "lowestFlexStarter": "Nico Collins (WR) 3"
     },
     {
-     "team": "Pteem Shteevenshun",
+     "team": "Pteighm Stephensuhn",
      "starterPts": 117.76,
      "benchPts": 42.36,
      "topStarter": [
@@ -2061,7 +2061,7 @@
      "pts": 31.8
     },
     {
-     "team": "Pteem Shteevenshun",
+     "team": "Pteighm Stephensuhn",
      "player": "Jonathan Taylor",
      "pos": "RB",
      "pts": 31.4
@@ -2168,7 +2168,7 @@
      "lowestFlexStarter": "Ja'Marr Chase (WR) 2"
     },
     {
-     "team": "Pteem Shteevenshun",
+     "team": "Pteighm Stephensuhn",
      "starterPts": 127.6,
      "benchPts": 18.92,
      "topStarter": [
@@ -2257,7 +2257,7 @@
     "home": "The Silly Geese",
     "away": "Breece's Pieces",
     "livePoints": "0-0",
-    "projected": "119.1-130.48",
+    "projected": "121.39-120.75",
     "allTimeHeadToHead": "Michael 6-4 vs Tyler",
     "homeRecord": "18-10",
     "awayRecord": "15-13"
@@ -2269,7 +2269,7 @@
     "home": "GAYleb williams",
     "away": "The Mouse Rats",
     "livePoints": "0-0",
-    "projected": "116.61-102.75",
+    "projected": "117.28-98.43",
     "allTimeHeadToHead": "Landon 3-2 vs Bryar",
     "homeRecord": "18-10",
     "awayRecord": "13-15"
@@ -2278,10 +2278,10 @@
     "bracket": "Consolation (Losers Bracket race)",
     "homeSeed": 7,
     "awaySeed": 8,
-    "home": "Pteem Shteevenshun",
+    "home": "Pteighm Stephensuhn",
     "away": "After Bowers",
     "livePoints": "0-0",
-    "projected": "126.23-98.33",
+    "projected": "127.02-100.56",
     "allTimeHeadToHead": "Caleb 2-3 vs Ezra",
     "homeRecord": "12-16",
     "awayRecord": "12-16"
@@ -2293,7 +2293,7 @@
     "home": "Every Inch Matters",
     "away": "Real Man of Genius",
     "livePoints": "0-0",
-    "projected": "94.98-102.9",
+    "projected": "112.49-104.04",
     "allTimeHeadToHead": "Garrett 7-4 vs Micah",
     "homeRecord": "12-16",
     "awayRecord": "11-17"
@@ -2305,14 +2305,918 @@
     "home": "The House Cats",
     "away": "I want my Nickleback",
     "livePoints": "0-0",
-    "projected": "100.68-95.58",
+    "projected": "103.95-97.27",
     "allTimeHeadToHead": "Luke 3-6 vs Jared",
     "homeRecord": "9-19",
     "awayRecord": "4-24"
    }
   ],
   "alreadyPlayedStandouts": [],
-  "liveStatus": null
+  "liveStatus": {
+   "asOf": "2026-12-17T09:46:51.888Z",
+   "teams": [
+    {
+     "team": "Pteighm Stephensuhn",
+     "opponent": "After Bowers",
+     "pts": 0,
+     "proj": 127,
+     "startersFinished": 0,
+     "startersLeft": [
+      {
+       "player": "Jordan Love",
+       "pos": "QB",
+       "nfl": "GB",
+       "game": "vs MIA, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 20.3
+      },
+      {
+       "player": "Bijan Robinson",
+       "pos": "RB",
+       "nfl": "ATL",
+       "game": "@ WSH, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 17.5
+      },
+      {
+       "player": "Jonathan Taylor",
+       "pos": "RB",
+       "nfl": "IND",
+       "game": "@ TEN, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 18.1
+      },
+      {
+       "player": "Drake London",
+       "pos": "WR",
+       "nfl": "ATL",
+       "game": "@ WSH, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 12.2
+      },
+      {
+       "player": "Luther Burden III",
+       "pos": "WR",
+       "nfl": "CHI",
+       "game": "@ BUF, Sat 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 10.1
+      },
+      {
+       "player": "George Kittle",
+       "pos": "TE",
+       "nfl": "SF",
+       "game": "@ LAC, Thu 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 11.9
+      },
+      {
+       "player": "Jonah Coleman",
+       "pos": "RB",
+       "nfl": "DEN",
+       "game": "@ LV, Sun 4:25 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 17.5
+      },
+      {
+       "player": "Buccaneers D/ST",
+       "pos": "D/ST",
+       "nfl": "TB",
+       "game": "vs NO, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 7.9
+      },
+      {
+       "player": "Spencer Shrader",
+       "pos": "K",
+       "nfl": "IND",
+       "game": "@ TEN, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 11.5
+      }
+     ]
+    },
+    {
+     "team": "The Silly Geese",
+     "opponent": "Breece's Pieces",
+     "pts": 0,
+     "proj": 121.4,
+     "startersFinished": 0,
+     "startersLeft": [
+      {
+       "player": "Josh Allen",
+       "pos": "QB",
+       "nfl": "BUF",
+       "game": "vs CHI, Sat 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 21.5
+      },
+      {
+       "player": "Zach Charbonnet",
+       "pos": "RB",
+       "nfl": "SEA",
+       "game": "@ PHI, Sat 5:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 18.8
+      },
+      {
+       "player": "Sean Tucker",
+       "pos": "RB",
+       "nfl": "TB",
+       "game": "vs NO, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 13.7
+      },
+      {
+       "player": "CeeDee Lamb",
+       "pos": "WR",
+       "nfl": "DAL",
+       "game": "@ LAR, Sun 4:25 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 16.7
+      },
+      {
+       "player": "Justin Jefferson",
+       "pos": "WR",
+       "nfl": "MIN",
+       "game": "vs DET, Sun 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 16.6
+      },
+      {
+       "player": "Tyler Warren",
+       "pos": "TE",
+       "nfl": "IND",
+       "game": "@ TEN, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 8.2
+      },
+      {
+       "player": "KC Concepcion",
+       "pos": "WR",
+       "nfl": "CLE",
+       "game": "@ NYG, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 9.7
+      },
+      {
+       "player": "Packers D/ST",
+       "pos": "D/ST",
+       "nfl": "GB",
+       "game": "vs MIA, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 6.9
+      },
+      {
+       "player": "Andre Szmyt",
+       "pos": "K",
+       "nfl": "CLE",
+       "game": "@ NYG, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 9.5
+      }
+     ]
+    },
+    {
+     "team": "Breece's Pieces",
+     "opponent": "The Silly Geese",
+     "pts": 0,
+     "proj": 120.8,
+     "startersFinished": 0,
+     "startersLeft": [
+      {
+       "player": "Joe Burrow",
+       "pos": "QB",
+       "nfl": "CIN",
+       "game": "@ CAR, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 21.9
+      },
+      {
+       "player": "Breece Hall",
+       "pos": "RB",
+       "nfl": "NYJ",
+       "game": "@ ARI, Sun 4:05 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 12.4
+      },
+      {
+       "player": "Blake Corum",
+       "pos": "RB",
+       "nfl": "LAR",
+       "game": "vs DAL, Sun 4:25 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 18.3
+      },
+      {
+       "player": "Ja'Marr Chase",
+       "pos": "WR",
+       "nfl": "CIN",
+       "game": "@ CAR, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 17.8
+      },
+      {
+       "player": "Nico Collins",
+       "pos": "WR",
+       "nfl": "HOU",
+       "game": "vs JAX, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 9.8
+      },
+      {
+       "player": "Sam LaPorta",
+       "pos": "TE",
+       "nfl": "DET",
+       "game": "@ MIN, Sun 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 7.7
+      },
+      {
+       "player": "Rome Odunze",
+       "pos": "WR",
+       "nfl": "CHI",
+       "game": "@ BUF, Sat 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 10.8
+      },
+      {
+       "player": "49ers D/ST",
+       "pos": "D/ST",
+       "nfl": "SF",
+       "game": "@ LAC, Thu 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 8.9
+      },
+      {
+       "player": "Jason Sanders",
+       "pos": "K",
+       "nfl": "NYJ",
+       "game": "@ ARI, Sun 4:05 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 13.2
+      }
+     ]
+    },
+    {
+     "team": "GAYleb williams",
+     "opponent": "The Mouse Rats",
+     "pts": 0,
+     "proj": 117.3,
+     "startersFinished": 0,
+     "startersLeft": [
+      {
+       "player": "Bryce Young",
+       "pos": "QB",
+       "nfl": "CAR",
+       "game": "vs CIN, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 17
+      },
+      {
+       "player": "Javonte Williams",
+       "pos": "RB",
+       "nfl": "DAL",
+       "game": "@ LAR, Sun 4:25 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 14.1
+      },
+      {
+       "player": "Chuba Hubbard",
+       "pos": "RB",
+       "nfl": "CAR",
+       "game": "vs CIN, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 20.5
+      },
+      {
+       "player": "Amon-Ra St. Brown",
+       "pos": "WR",
+       "nfl": "DET",
+       "game": "@ MIN, Sun 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 14
+      },
+      {
+       "player": "DeVonta Smith",
+       "pos": "WR",
+       "nfl": "PHI",
+       "game": "vs SEA, Sat 5:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 11.3
+      },
+      {
+       "player": "Harold Fannin Jr.",
+       "pos": "TE",
+       "nfl": "CLE",
+       "game": "@ NYG, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 9.3
+      },
+      {
+       "player": "Quinshon Judkins",
+       "pos": "RB",
+       "nfl": "CLE",
+       "game": "@ NYG, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 13.2
+      },
+      {
+       "player": "Seahawks D/ST",
+       "pos": "D/ST",
+       "nfl": "SEA",
+       "game": "@ PHI, Sat 5:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 9.3
+      },
+      {
+       "player": "Jake Bates",
+       "pos": "K",
+       "nfl": "DET",
+       "game": "@ MIN, Sun 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 8.6
+      }
+     ]
+    },
+    {
+     "team": "Every Inch Matters",
+     "opponent": "Real Man of Genius",
+     "pts": 0,
+     "proj": 112.5,
+     "startersFinished": 0,
+     "startersLeft": [
+      {
+       "player": "Brock Purdy",
+       "pos": "QB",
+       "nfl": "SF",
+       "game": "@ LAC, Thu 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 23
+      },
+      {
+       "player": "James Cook III",
+       "pos": "RB",
+       "nfl": "BUF",
+       "game": "vs CHI, Sat 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 17.1
+      },
+      {
+       "player": "Kenneth Walker III",
+       "pos": "RB",
+       "nfl": "KC",
+       "game": "vs NE, Mon 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 21
+      },
+      {
+       "player": "Mike Evans",
+       "pos": "WR",
+       "nfl": "SF",
+       "game": "@ LAC, Thu 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 12.3
+      },
+      {
+       "player": "Adonai Mitchell",
+       "pos": "WR",
+       "nfl": "NYJ",
+       "game": "@ ARI, Sun 4:05 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 8.8
+      },
+      {
+       "player": "Tommy Tremble",
+       "pos": "TE",
+       "nfl": "CAR",
+       "game": "vs CIN, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 5.3
+      },
+      {
+       "player": "Samaje Perine",
+       "pos": "RB",
+       "nfl": "CIN",
+       "game": "@ CAR, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 8.1
+      },
+      {
+       "player": "Jets D/ST",
+       "pos": "D/ST",
+       "nfl": "NYJ",
+       "game": "@ ARI, Sun 4:05 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 7.6
+      },
+      {
+       "player": "Matt Gay",
+       "pos": "K",
+       "nfl": "LV",
+       "game": "vs DEN, Sun 4:25 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 9.4
+      }
+     ]
+    },
+    {
+     "team": "Real Man of Genius",
+     "opponent": "Every Inch Matters",
+     "pts": 0,
+     "proj": 104,
+     "startersFinished": 0,
+     "startersLeft": [
+      {
+       "player": "Shedeur Sanders",
+       "pos": "QB",
+       "nfl": "CLE",
+       "game": "@ NYG, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 16.4
+      },
+      {
+       "player": "Travis Etienne Jr.",
+       "pos": "RB",
+       "nfl": "NO",
+       "game": "@ TB, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 11.5
+      },
+      {
+       "player": "Tyler Allgeier",
+       "pos": "RB",
+       "nfl": "ARI",
+       "game": "vs NYJ, Sun 4:05 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 9.2
+      },
+      {
+       "player": "Chris Olave",
+       "pos": "WR",
+       "nfl": "NO",
+       "game": "@ TB, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 11.9
+      },
+      {
+       "player": "Matthew Golden",
+       "pos": "WR",
+       "nfl": "GB",
+       "game": "vs MIA, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 15.4
+      },
+      {
+       "player": "Travis Kelce",
+       "pos": "TE",
+       "nfl": "KC",
+       "game": "vs NE, Mon 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 9.5
+      },
+      {
+       "player": "Carnell Tate",
+       "pos": "WR",
+       "nfl": "TEN",
+       "game": "vs IND, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 14
+      },
+      {
+       "player": "Broncos D/ST",
+       "pos": "D/ST",
+       "nfl": "DEN",
+       "game": "@ LV, Sun 4:25 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 7.6
+      },
+      {
+       "player": "Chase McLaughlin",
+       "pos": "K",
+       "nfl": "TB",
+       "game": "vs NO, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 8.4
+      }
+     ]
+    },
+    {
+     "team": "The House Cats",
+     "opponent": "I want my Nickleback",
+     "pts": 0,
+     "proj": 104,
+     "startersFinished": 0,
+     "startersLeft": [
+      {
+       "player": "Baker Mayfield",
+       "pos": "QB",
+       "nfl": "TB",
+       "game": "vs NO, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 18
+      },
+      {
+       "player": "Christian McCaffrey",
+       "pos": "RB",
+       "nfl": "SF",
+       "game": "@ LAC, Thu 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 19.3
+      },
+      {
+       "player": "Rhamondre Stevenson",
+       "pos": "RB",
+       "nfl": "NE",
+       "game": "@ KC, Mon 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 11.6
+      },
+      {
+       "player": "Malik Nabers",
+       "pos": "WR",
+       "nfl": "NYG",
+       "game": "vs CLE, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 11.1
+      },
+      {
+       "player": "Emeka Egbuka",
+       "pos": "WR",
+       "nfl": "TB",
+       "game": "vs NO, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 10
+      },
+      {
+       "player": "T.J. Hockenson",
+       "pos": "TE",
+       "nfl": "MIN",
+       "game": "vs DET, Sun 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 9
+      },
+      {
+       "player": "Rashee Rice",
+       "pos": "WR",
+       "nfl": "KC",
+       "game": "vs NE, Mon 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 7.7
+      },
+      {
+       "player": "Jaguars D/ST",
+       "pos": "D/ST",
+       "nfl": "JAX",
+       "game": "@ HOU, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 6.4
+      },
+      {
+       "player": "Drew Stevens",
+       "pos": "K",
+       "nfl": "WSH",
+       "game": "vs ATL, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 10.8
+      }
+     ]
+    },
+    {
+     "team": "After Bowers",
+     "opponent": "Pteighm Stephensuhn",
+     "pts": 0,
+     "proj": 100.6,
+     "startersFinished": 0,
+     "startersLeft": [
+      {
+       "player": "Cam Ward",
+       "pos": "QB",
+       "nfl": "TEN",
+       "game": "vs IND, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 18.1
+      },
+      {
+       "player": "Chase Brown",
+       "pos": "RB",
+       "nfl": "CIN",
+       "game": "@ CAR, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 12.9
+      },
+      {
+       "player": "Saquon Barkley",
+       "pos": "RB",
+       "nfl": "PHI",
+       "game": "vs SEA, Sat 5:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 7.9
+      },
+      {
+       "player": "Garrett Wilson",
+       "pos": "WR",
+       "nfl": "NYJ",
+       "game": "@ ARI, Sun 4:05 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 11
+      },
+      {
+       "player": "DJ Moore",
+       "pos": "WR",
+       "nfl": "BUF",
+       "game": "vs CHI, Sat 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 11
+      },
+      {
+       "player": "Brock Bowers",
+       "pos": "TE",
+       "nfl": "LV",
+       "game": "vs DEN, Sun 4:25 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 11
+      },
+      {
+       "player": "George Pickens",
+       "pos": "WR",
+       "nfl": "DAL",
+       "game": "@ LAR, Sun 4:25 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 11.4
+      },
+      {
+       "player": "Commanders D/ST",
+       "pos": "D/ST",
+       "nfl": "WSH",
+       "game": "vs ATL, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 6.9
+      },
+      {
+       "player": "Ka'imi Fairbairn",
+       "pos": "K",
+       "nfl": "HOU",
+       "game": "vs JAX, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 10.3
+      }
+     ]
+    },
+    {
+     "team": "The Mouse Rats",
+     "opponent": "GAYleb williams",
+     "pts": 0,
+     "proj": 98.4,
+     "startersFinished": 0,
+     "startersLeft": [
+      {
+       "player": "Patrick Mahomes",
+       "pos": "QB",
+       "nfl": "KC",
+       "game": "vs NE, Mon 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 18.2
+      },
+      {
+       "player": "Derrick Henry",
+       "pos": "RB",
+       "nfl": "BAL",
+       "game": "@ PIT, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 12.3
+      },
+      {
+       "player": "Omarion Hampton",
+       "pos": "RB",
+       "nfl": "LAC",
+       "game": "vs SF, Thu 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 10.4
+      },
+      {
+       "player": "Tetairoa McMillan",
+       "pos": "WR",
+       "nfl": "CAR",
+       "game": "vs CIN, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 12.2
+      },
+      {
+       "player": "Parker Washington",
+       "pos": "WR",
+       "nfl": "JAX",
+       "game": "@ HOU, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 12.6
+      },
+      {
+       "player": "Kyle Pitts Sr.",
+       "pos": "TE",
+       "nfl": "ATL",
+       "game": "@ WSH, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 6.2
+      },
+      {
+       "player": "Stefon Diggs",
+       "pos": "WR",
+       "nfl": "WSH",
+       "game": "vs ATL, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 8.9
+      },
+      {
+       "player": "Browns D/ST",
+       "pos": "D/ST",
+       "nfl": "CLE",
+       "game": "@ NYG, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 7.5
+      },
+      {
+       "player": "Will Reichard",
+       "pos": "K",
+       "nfl": "MIN",
+       "game": "vs DET, Sun 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 10.3
+      }
+     ]
+    },
+    {
+     "team": "I want my Nickleback",
+     "opponent": "The House Cats",
+     "pts": 0,
+     "proj": 97.3,
+     "startersFinished": 0,
+     "startersLeft": [
+      {
+       "player": "Jayden Daniels",
+       "pos": "QB",
+       "nfl": "WSH",
+       "game": "vs ATL, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 18.9
+      },
+      {
+       "player": "Jacory Croskey-Merritt",
+       "pos": "RB",
+       "nfl": "WSH",
+       "game": "vs ATL, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 12.9
+      },
+      {
+       "player": "Ashton Jeanty",
+       "pos": "RB",
+       "nfl": "LV",
+       "game": "vs DEN, Sun 4:25 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 13.2
+      },
+      {
+       "player": "Jalen Coker",
+       "pos": "WR",
+       "nfl": "CAR",
+       "game": "vs CIN, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 10.7
+      },
+      {
+       "player": "Josh Downs",
+       "pos": "WR",
+       "nfl": "KC",
+       "game": "vs NE, Mon 8:15 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 8.1
+      },
+      {
+       "player": "Pat Freiermuth",
+       "pos": "TE",
+       "nfl": "PIT",
+       "game": "vs BAL, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 6.2
+      },
+      {
+       "player": "Ollie Gordon II",
+       "pos": "RB",
+       "nfl": "MIA",
+       "game": "@ GB, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 12.6
+      },
+      {
+       "player": "Ravens D/ST",
+       "pos": "D/ST",
+       "nfl": "BAL",
+       "game": "@ PIT, Sun 1:00 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 5.3
+      },
+      {
+       "player": "Tyler Bass",
+       "pos": "K",
+       "nfl": "BUF",
+       "game": "vs CHI, Sat 8:20 PM",
+       "status": "not started",
+       "ptsSoFar": 0,
+       "proj": 9.5
+      }
+     ]
+    }
+   ]
+  }
  },
  "nextWeek": {
   "week": 16,
@@ -2330,13 +3234,13 @@
      {
       "week": 15,
       "pts": 0,
-      "projected": 100.68,
+      "projected": 103.95,
       "final": false
      }
     ]
    },
    {
-    "team": "Pteem Shteevenshun",
+    "team": "Pteighm Stephensuhn",
     "manager": "Caleb",
     "seed": 7,
     "totalPoints": 0,
@@ -2344,7 +3248,7 @@
      {
       "week": 15,
       "pts": 0,
-      "projected": 126.23,
+      "projected": 127.02,
       "final": false
      }
     ]
@@ -2358,7 +3262,7 @@
      {
       "week": 15,
       "pts": 0,
-      "projected": 98.33,
+      "projected": 100.56,
       "final": false
      }
     ]
@@ -2372,7 +3276,7 @@
      {
       "week": 15,
       "pts": 0,
-      "projected": 102.9,
+      "projected": 104.04,
       "final": false
      }
     ]
@@ -2386,7 +3290,7 @@
      {
       "week": 15,
       "pts": 0,
-      "projected": 94.98,
+      "projected": 112.49,
       "final": false
      }
     ]
@@ -2400,7 +3304,7 @@
      {
       "week": 15,
       "pts": 0,
-      "projected": 95.58,
+      "projected": 97.27,
       "final": false
      }
     ]
@@ -2498,12 +3402,12 @@
    "date": "2026-11-26",
    "week": 12,
    "teams": [
-    "Pteem Shteevenshun",
+    "Pteighm Stephensuhn",
     "I want my Nickleback"
    ],
    "received": [
     {
-     "team": "Pteem Shteevenshun",
+     "team": "Pteighm Stephensuhn",
      "manager": "Caleb",
      "players": [
       {
@@ -2521,14 +3425,14 @@
      "players": [
       {
        "player": "Jaylen Waddle (WR)",
-       "from": "Pteem Shteevenshun",
+       "from": "Pteighm Stephensuhn",
        "ptsForNewTeamSince": 0,
        "startsSince": 0,
        "ptsForOldTeamBefore": 24.3
       },
       {
        "player": "Josh Downs (WR)",
-       "from": "Pteem Shteevenshun",
+       "from": "Pteighm Stephensuhn",
        "ptsForNewTeamSince": 4.5,
        "startsSince": 2,
        "ptsForOldTeamBefore": 26.6
@@ -3220,6 +4124,147 @@
  ],
  "recentPickups": [
   {
+   "date": "2026-12-17",
+   "week": 15,
+   "type": "waiver claim",
+   "team": "After Bowers",
+   "bid": 0,
+   "added": [
+    "Kaytron Allen (RB)"
+   ],
+   "dropped": [
+    "Josh Cameron (WR)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "week": 15,
+   "type": "waiver claim",
+   "team": "The Mouse Rats",
+   "bid": 19,
+   "added": [
+    "Josh Williams (RB)"
+   ],
+   "dropped": [
+    "Corey Kiner (RB)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "week": 15,
+   "type": "free agent",
+   "team": "The House Cats",
+   "bid": 0,
+   "added": [
+    "Baker Mayfield (QB)"
+   ],
+   "dropped": [
+    "Joe Milton III (QB)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "week": 15,
+   "type": "free agent",
+   "team": "Every Inch Matters",
+   "bid": 0,
+   "added": [
+    "Xavier Hutchinson (WR)"
+   ],
+   "dropped": [
+    "Xavier Restrepo (WR)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "week": 15,
+   "type": "free agent",
+   "team": "I want my Nickleback",
+   "bid": 0,
+   "added": [
+    "Quentin Johnston (WR)"
+   ],
+   "dropped": [
+    "Jaylen Waddle (WR)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "week": 15,
+   "type": "waiver claim",
+   "team": "The Mouse Rats",
+   "bid": 0,
+   "added": [
+    "Tyler Higbee (TE)"
+   ],
+   "dropped": [
+    "Sione Vaki (RB)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "week": 15,
+   "type": "free agent",
+   "team": "Every Inch Matters",
+   "bid": 0,
+   "added": [
+    "Gunnar Helm (TE)"
+   ],
+   "dropped": [
+    "Bears D/ST (D/ST)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "week": 15,
+   "type": "waiver claim",
+   "team": "I want my Nickleback",
+   "bid": 0,
+   "added": [
+    "Pat Freiermuth (TE)"
+   ],
+   "dropped": [
+    "Brenton Strange (TE)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "week": 15,
+   "type": "free agent",
+   "team": "After Bowers",
+   "bid": 0,
+   "added": [
+    "Commanders D/ST (D/ST)"
+   ],
+   "dropped": []
+  },
+  {
+   "date": "2026-12-16",
+   "week": 15,
+   "type": "free agent",
+   "team": "Pteighm Stephensuhn",
+   "bid": 0,
+   "added": [
+    "Emanuel Wilson (RB)"
+   ],
+   "dropped": [
+    "Panthers D/ST (D/ST)"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "week": 15,
+   "type": "waiver claim",
+   "team": "Every Inch Matters",
+   "bid": 0,
+   "added": [
+    "Tommy Tremble (TE)"
+   ],
+   "dropped": [
+    "Tucker Kraft (TE)"
+   ]
+  },
+  {
    "date": "2026-12-13",
    "week": 14,
    "type": "free agent",
@@ -3301,7 +4346,7 @@
    "date": "2026-12-12",
    "week": 14,
    "type": "free agent",
-   "team": "Pteem Shteevenshun",
+   "team": "Pteighm Stephensuhn",
    "bid": 0,
    "added": [
     "Panthers D/ST (D/ST)"
@@ -3340,7 +4385,7 @@
    "date": "2026-12-10",
    "week": 14,
    "type": "free agent",
-   "team": "Pteem Shteevenshun",
+   "team": "Pteighm Stephensuhn",
    "bid": 0,
    "added": [
     "Tre Tucker (WR)"
@@ -3431,7 +4476,7 @@
    "date": "2026-12-09",
    "week": 14,
    "type": "waiver claim",
-   "team": "Pteem Shteevenshun",
+   "team": "Pteighm Stephensuhn",
    "bid": 1,
    "added": [
     "Keaton Mitchell (RB)"
@@ -3455,102 +4500,13 @@
    "date": "2026-12-09",
    "week": 14,
    "type": "waiver claim",
-   "team": "Pteem Shteevenshun",
+   "team": "Pteighm Stephensuhn",
    "bid": 0,
    "added": [
     "Bo Nix (QB)"
    ],
    "dropped": [
     "Baker Mayfield (QB)"
-   ]
-  },
-  {
-   "date": "2026-12-09",
-   "week": 14,
-   "type": "waiver claim",
-   "team": "I want my Nickleback",
-   "bid": 0,
-   "added": [
-    "Ravens D/ST (D/ST)"
-   ],
-   "dropped": [
-    "Commanders D/ST (D/ST)"
-   ]
-  },
-  {
-   "date": "2026-12-09",
-   "week": 14,
-   "type": "free agent",
-   "team": "I want my Nickleback",
-   "bid": 0,
-   "added": [
-    "Isiah Pacheco (RB)"
-   ],
-   "dropped": [
-    "Mike Washington Jr. (RB)"
-   ]
-  },
-  {
-   "date": "2026-12-09",
-   "week": 14,
-   "type": "free agent",
-   "team": "I want my Nickleback",
-   "bid": 0,
-   "added": [
-    "Mike Washington Jr. (RB)"
-   ],
-   "dropped": [
-    "Nate Boerkircher (TE)"
-   ]
-  },
-  {
-   "date": "2026-12-09",
-   "week": 14,
-   "type": "free agent",
-   "team": "Every Inch Matters",
-   "bid": 0,
-   "added": [
-    "J.K. Dobbins (RB)"
-   ],
-   "dropped": [
-    "Marvin Harrison Jr. (WR)"
-   ]
-  },
-  {
-   "date": "2026-12-09",
-   "week": 14,
-   "type": "free agent",
-   "team": "I want my Nickleback",
-   "bid": 0,
-   "added": [
-    "Marvin Harrison Jr. (WR)"
-   ],
-   "dropped": [
-    "David Montgomery (RB)"
-   ]
-  },
-  {
-   "date": "2026-12-09",
-   "week": 14,
-   "type": "waiver claim",
-   "team": "Every Inch Matters",
-   "bid": 0,
-   "added": [
-    "Marvin Harrison Jr. (WR)"
-   ],
-   "dropped": []
-  },
-  {
-   "date": "2026-12-09",
-   "week": 14,
-   "type": "free agent",
-   "team": "Pteem Shteevenshun",
-   "bid": 0,
-   "added": [
-    "Jaylen Wright (RB)"
-   ],
-   "dropped": [
-    "Joey Slye (K)"
    ]
   }
  ],
@@ -3622,7 +4578,7 @@
    "date": "2026-10-14",
    "week": 6,
    "type": "waiver claim",
-   "team": "Pteem Shteevenshun",
+   "team": "Pteighm Stephensuhn",
    "bid": 23,
    "added": [
     "Jordan Love (QB)"
@@ -3659,7 +4615,7 @@
  "pickupsThatPaidOff": [
   {
    "player": "Jordan Love (QB)",
-   "team": "Pteem Shteevenshun",
+   "team": "Pteighm Stephensuhn",
    "date": "2026-09-23",
    "bid": 0,
    "ptsSinceAsStarter": 147.9,
@@ -3667,7 +4623,7 @@
   },
   {
    "player": "Jordan Love (QB)",
-   "team": "Pteem Shteevenshun",
+   "team": "Pteighm Stephensuhn",
    "date": "2026-10-14",
    "bid": 23,
    "ptsSinceAsStarter": 147.9,
@@ -3683,7 +4639,7 @@
   },
   {
    "player": "Spencer Shrader (K)",
-   "team": "Pteem Shteevenshun",
+   "team": "Pteighm Stephensuhn",
    "date": "2026-09-23",
    "bid": 0,
    "ptsSinceAsStarter": 113,
@@ -4051,7 +5007,7 @@
    },
    {
     "manager": "Caleb",
-    "team": "Pteem Shteevenshun",
+    "team": "Pteighm Stephensuhn",
     "pastSeasons": 3,
     "titles": 0,
     "runnerUps": 0,
