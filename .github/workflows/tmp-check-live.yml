@@ -1,0 +1,26 @@
+name: Check the live page (temporary)
+on:
+  push:
+    branches: [tmp-check-live]
+permissions: {}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set +e
+          U=https://airbryar.github.io/bbfc
+          for p in "index.html#losers" "team.html?t=7" "team.html?t=8" "team.html?t=5"; do
+            google-chrome --headless=new --no-sandbox --disable-gpu --window-size=390,844 --virtual-time-budget=8000 --dump-dom "$U/$p" 2>/dev/null > d.html
+            echo "PAGE $p $(wc -c < d.html)"
+            python3 - <<'PY'
+          import re
+          s=open('d.html').read()
+          t=lambda x: re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip()
+          n=re.search(r'<nav class="bnav".*?</nav>',s,re.S); print('NAV:',t(n.group(0)) if n else None)
+          for i in ('superlatives','standings','losers','median','this-week'):
+              m=re.search(r'<section id="%s"([^>]*)>(.*?)</section>'%i,s,re.S)
+              if m: print('SEC',i,'HIDDEN' if 'hidden' in m.group(1) else 'SHOWN', t(re.sub(r'<table.*?</table>|<svg.*?</svg>','',m.group(2),flags=re.S))[:420])
+          PY
+          done
+          true
