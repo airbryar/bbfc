@@ -292,7 +292,7 @@ pages' scripts check `PO`.
   regular-season layout was removed (checked: that view is pixel-for-pixel the same).
 - It needs `losersBracket` in `data/league.json` (the Losers tab); without it the older
   Standings "Bracket" view shows instead.
-- The git tag `playoff-mode` marks the commit where it was finished.
+- Finished in commit `d6b597e`; `850e50e` is the last version before it.
 
 **What changes while it's on:**
 
