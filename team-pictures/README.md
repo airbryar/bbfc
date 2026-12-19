@@ -15,12 +15,12 @@ badge, delete the team's picture from this folder.
 | After Bowers | `after-bowers.jpg` | Yes |
 | Breece's Pieces | `breeces-pieces.jpg` | Yes |
 | Every Inch Matters | `every-inch-matters.jpg` | Yes |
-| GAYleb williams | `gayleb-williams.jpg` | Yes |
 | I want my Nickleback | `i-want-my-nickleback.jpg` | Yes |
 | Illegal use of hands | `illegal-use-of-hands.jpg` | Yes |
 | Lisan al Gibbs | `lisan-al-gibbs.jpg` | Yes |
-| Pteem Shteevenshun | `pteem-shteevenshun.jpg` | Yes |
+| Pteighm Stephensuhn | `pteighm-stephensuhn.jpg` | Yes |
 | Real Man of Genius | `real-man-of-genius.jpg` | Yes |
+| The Chuban Missile Crisis | `the-chuban-missile-crisis.jpg` | Yes |
 | The House Cats | `the-house-cats.jpg` | Yes |
 | The Mouse Rats | `the-mouse-rats.jpg` | Yes |
 | The Silly Geese | `the-silly-geese.jpg` | Yes |
