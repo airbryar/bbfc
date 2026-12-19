@@ -30,6 +30,15 @@ jobs:
       - name: Get the image tool
         run: npm install --no-save --no-package-lock --no-audit --no-fund sharp@0.33.5
 
+      # Fresh team names, so a picture named after a team's new name matches
+      # (the saved data/espn.json is only committed on Tuesdays).
+      - name: Get the current team names from ESPN
+        continue-on-error: true
+        run: node scripts/fetch-espn.mjs
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+
       - name: Make the site-size team pictures
         run: node scripts/make-logos.mjs
 
@@ -40,6 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -- data/espn.json
           git add -A site data team-pictures/README.md
           if git diff --cached --quiet; then
             echo "Pictures already up to date"
