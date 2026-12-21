@@ -1,6 +1,51 @@
 {
   "editions": [
     {
+      "id": "2026-12-21",
+      "date": "2026-12-21",
+      "label": "Monday Edition",
+      "week": 15,
+      "publishedAt": "2026-12-21T09:48:43.906Z",
+      "stories": [
+        {
+          "kicker": "Monday Night",
+          "headline": "The Chuban Missile Crisis Lead by 25.6, and Only Patrick Mahomes Is Left",
+          "dek": "Landon's team have every starter finished. Bryar's quarterback plays the last game of Week 15 with a semifinal spot on the line.",
+          "body": [
+            "One playoff game is still open going into Monday night, and it comes down to one player. The Chuban Missile Crisis lead The Mouse Rats 120.6 to 95.0 with all nine of their starters finished. Bryar's team have Patrick Mahomes left, and he needs more than 25.6 points when New England visit Kansas City at 8:15 p.m. to change the order.",
+            "The projections favor Landon's team. Mahomes is projected for 18.2, which would leave The Mouse Rats at 113.2, 7.4 points short. He has scored 127.6 points in eight starts since arriving from The Silly Geese in an October trade, an average of 16.0 a game. A night of 25.7 or more would be well above that pace. The Chuban Missile Crisis can only watch.",
+            "They arrived in the playoffs with the league's best form, 136.9 points a game over the last three weeks of the regular season, and their 120.6 is the highest score of Week 15 so far. Landon leads the all-time series with Bryar 3-2, and his team won this season's meeting 111.4 to 83.5 in Week 9. Chuba Hubbard leads them with 260.8 points in 12 starts this season.",
+            "The other first-round game has nothing left to play. The Silly Geese lead Breece's Pieces 109.6 to 96.4, a 13.3-point gap, and neither team has a starter remaining. It was the third meeting of the season between Michael and Tyler, who split the first two, and Michael leads their all-time series 6-4.",
+            "Monday also sets the semifinals, because the bracket is reseeded after each round. If the current leaders hold, top-seeded Lisan al Gibbs meet The Silly Geese, and Illegal use of hands meet The Chuban Missile Crisis. If Mahomes carries The Mouse Rats through, the sixth seed goes to Lisan al Gibbs, and Illegal use of hands get The Silly Geese instead."
+          ]
+        },
+        {
+          "kicker": "Trick-or-Treat Race",
+          "headline": "After Bowers Finish Week 15 on Top of the Race to Stay Out of Last",
+          "dek": "Ezra's team scored 119.5 with every starter done. Four of the six teams still have players in Kansas City on Monday night.",
+          "body": [
+            "The first of three weeks in the Losers Bracket race is nearly in, and After Bowers have set the pace. Ezra's team scored 119.5 points with all nine starters finished, 17.2 more than anyone else has so far. In this race only the three-week total counts, and the lowest one takes this year's punishment: trick-or-treating at 10 houses.",
+            "Pteighm Stephensuhn, After Bowers' opponent in the weekly pairing, are also finished, at 97.6. Caleb's team averaged 126.9 points over the last three regular-season weeks, the third-best mark in the league, so there is room to climb in Weeks 16 and 17. The other four teams still have work to do on Monday night, when New England visit Kansas City at 8:15 p.m. Five of their starters are in that game.",
+            "Every Inch Matters have the most riding on it. Garrett's team sit at 102.3, and Kenneth Walker III is projected for 21.0, the highest projection of anyone left in the race. If he reaches it, Every Inch Matters would finish the week at 123.3 and move 3.8 points past After Bowers for the lead.",
+            "The tightest spot is in the middle of the pack. The House Cats and I want my Nickelback, who meet in this week's pairing, are separated by 0.3 points, 77.6 to 77.3 in Jared's favor. The House Cats have two starters left, Rhamondre Stevenson (11.7) and Rashee Rice (7.7), and are projected to finish at 96.7. I want my Nickelback have Josh Downs (8.1) and a projection of 85.6.",
+            "Real Man of Genius are at 60.2, with Travis Kelce projected for 9.5. That would put Micah's team at 69.8, 15.9 behind the next team. There are two weeks left to close the gap, and Real Man of Genius came into the playoffs in form. Their final two regular-season scores were 132.5 and 119.3, and they averaged 117.0 over the last three weeks, tied for the fourth-best mark in the league over that stretch."
+          ]
+        },
+        {
+          "kicker": "Semifinal Watch",
+          "headline": "Lisan al Gibbs and Illegal use of hands Learn Their Opponents Tonight",
+          "dek": "The two teams with byes have already met every possible semifinal opponent this season, with mixed results.",
+          "body": [
+            "Lisan al Gibbs and Illegal use of hands spent Week 15 resting, and by the end of Monday night they will know who stands between them and the championship game. Both have already played every possible opponent once this season. The top seed beat both of theirs. The second seed split their two.",
+            "Josh's team finished the regular season 26-2, with a league-best 1,753.4 points and 10 straight wins. Their semifinal opponent will be the lowest seed left: The Silly Geese or The Mouse Rats. Lisan al Gibbs beat both. They topped The Silly Geese 133.9 to 115.0 in Week 10 and The Mouse Rats 162.6 to 89.9 in Week 5. The only team to beat Josh's team head-to-head all season, The Chuban Missile Crisis, would land in the other semifinal.",
+            "Jahmyr Gibbs remains the centerpiece. He has 325.4 points in 12 starts, the most of any player in the league, and D'Andre Swift and Christian Watson have added 181.9 and 174.5. Lisan al Gibbs averaged 128.1 points over the last three regular-season weeks.",
+            "Illegal use of hands face The Chuban Missile Crisis if the current leaders hold, or The Silly Geese if The Mouse Rats come back. Jeremy's team beat The Chuban Missile Crisis 148.9 to 93.9 in Week 6, their widest winning margin of the season at 55.0 points. The Silly Geese are the other story. They opened the year by beating Illegal use of hands 144.4 to 119.8 in Week 1.",
+            "Jeremy's team come in hot. They closed the regular season with 170.2 points in Week 14, the third-highest total by any team this year, led by 38.6 from Jaxon Smith-Njigba, who has 289.8 points in 13 starts. Neither manager has won a BBFC title. Jeremy lost the championship game a year ago, and Josh has never reached one."
+          ]
+        }
+      ]
+    },
+    {
       "id": "2026-12-19",
       "date": "2026-12-19",
       "label": "Saturday Edition",
