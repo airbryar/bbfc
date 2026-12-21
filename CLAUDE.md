@@ -407,9 +407,11 @@ Scoreboard on Nov 22, 2026 (Bryar asked) so tapping Scores brings it straight up
     gave every non-playoff team a game each playoff week in 2023-2025); null until the
     bracket exists. The second Standings button, "Losers" (Bracket / Losers), kept across
     refreshes. Highest total first; each row has the weekly points (live week in ink with a
-    red dot), the total, and green cushion over last place or red gap to the next team. A red
-    dashed "Trick-or-treat line" ("Punishment line" if the punishment isn't trick-or-treating)
-    sits above last place, tagged "On the hook", then "Loser". During a live week a line
+    red dot), the total, and green cushion over last place or red gap to the next team. The
+    "Trick-or-treat line" above last place is a row of candy (candy corn, orange and purple
+    wrapped candies) on both sides of the red label (Bryar, Dec 20, 2026; whole candies only,
+    the ones that don't fit wrap out of sight). If the punishment isn't trick-or-treating it's
+    a red dashed "Punishment line" instead. Last place is tagged "On the hook", then "Loser". During a live week a line
     names who's projected to finish last (ESPN's live projections). Once Week 17 is final a
     red-bordered card at the top names the loser and the punishment.
 - **Team names** in Standings, the Scoreboard and the odds view link to that team's page.

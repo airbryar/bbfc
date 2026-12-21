@@ -245,6 +245,15 @@ a.tlink:hover { text-decoration: underline; }
 .lb-row.mine:not(.hook) { box-shadow: inset 3px 0 0 var(--gilt); }
 .lb-cut { height: 0; border-top: 2px dashed var(--down); margin-block: 9px; text-align: center; font-size: 11px; line-height: 1.4; }
 .lb-cut span { position: relative; top: calc(-0.7em - 1px); padding: 0 8px; background: var(--surface); font-family: var(--f-label); font-weight: 700; font-size: 11px; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: var(--down); }
+/* The trick-or-treat line is a line of candy (Bryar, Dec 20, 2026); other punishments keep the red dashes */
+.lb-cut.candy { display: flex; align-items: center; gap: 8px; height: 16px; border-top: 0; margin-block: 9px; }
+.lb-cut.candy span { position: static; padding: 0; background: none; }
+.lb-candies { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: space-between; column-gap: 2px; height: 16px; overflow: hidden; }
+.lb-candies.l { flex-direction: row-reverse; } /* whole candies only: ones that don't fit wrap out of sight */
+.lb-candies i { flex: none; width: 15px; height: 16px; background: center / contain no-repeat; }
+.lb-candies i.co { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 16'%3E%3Cg fill='%23F5892A' stroke='%23F5892A' stroke-width='.8' stroke-linejoin='round'%3E%3Cpath d='M4.4 8 1 4.4Q.4 8 1 11.6ZM10.6 8 14 4.4Q14.6 8 14 11.6Z'/%3E%3Ccircle cx='7.5' cy='8' r='3.9' stroke='none'/%3E%3C/g%3E%3Cpath d='M5.6 6.4Q6.4 5 8 4.9' fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.lb-candies i.cp { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 16'%3E%3Cg fill='%238E5BD9' stroke='%238E5BD9' stroke-width='.8' stroke-linejoin='round'%3E%3Cpath d='M4.4 8 1 4.4Q.4 8 1 11.6ZM10.6 8 14 4.4Q14.6 8 14 11.6Z'/%3E%3Ccircle cx='7.5' cy='8' r='3.9' stroke='none'/%3E%3C/g%3E%3Cpath d='M5.6 6.4Q6.4 5 8 4.9' fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.lb-candies i.cc { width: 11px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='17.2 0 10.6 16'%3E%3CclipPath id='c'%3E%3Cpath d='M22.5 1.6C24.2 4.4 27.5 10.4 27.3 12.5 27.1 14.3 17.9 14.3 17.7 12.5 17.5 10.4 20.8 4.4 22.5 1.6Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%23FFF6E2' d='M16 0h13v5.9H16z'/%3E%3Cpath fill='%23F5892A' d='M16 5.9h13v3.9H16z'/%3E%3Cpath fill='%23FFCB2F' d='M16 9.8h13V16H16z'/%3E%3C/g%3E%3Cpath d='M22.5 1.6C24.2 4.4 27.5 10.4 27.3 12.5 27.1 14.3 17.9 14.3 17.7 12.5 17.5 10.4 20.8 4.4 22.5 1.6Z' fill='none' stroke='%23A8641B' stroke-opacity='.4' stroke-width='.6'/%3E%3C/svg%3E"); }
 .lb-proj { margin: 0 0 8px; font-size: 14px; line-height: 1.4; }
 .lb-proj b { font-weight: 600; }
 .lb-loser { background: var(--surface); border: 2px solid var(--down); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
@@ -1704,8 +1713,18 @@ __ESPN__
       var T = LOS.teams[id];
       var isLast = LOS.started && i === n - 1;
       if (isLast) {
-        var cut = el("div", "lb-cut");
-        cut.append(el("span", null, !LOS.punishment ? "Last place" : /trick/i.test(LOS.punishment) ? "Trick-or-treat line" : "Punishment line"));
+        var trick = /trick/i.test(LOS.punishment || "");
+        var cut = el("div", "lb-cut" + (trick ? " candy" : ""));
+        var lab = el("span", null, !LOS.punishment ? "Last place" : trick ? "Trick-or-treat line" : "Punishment line");
+        if (trick) { // a line of candy on both sides of the label, starting next to it
+          var candies = function (side) {
+            var s = el("span", "lb-candies " + side);
+            s.setAttribute("aria-hidden", "true");
+            for (var c = 0; c < 28; c++) s.append(el("i", c % 2 ? "cc" : c % 4 ? "cp" : "co"));
+            return s;
+          };
+          cut.append(candies("l"), lab, candies("r"));
+        } else cut.append(lab);
         list.append(cut);
       }
       var rw = el("div", "lb-row" + (isLast ? " hook" : "") + (mine(id) ? " mine" : ""));
