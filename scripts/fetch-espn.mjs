@@ -2,6 +2,7 @@
 // The league is private, so it signs in with the ESPN_S2 and ESPN_SWID secrets.
 // If ESPN can't be reached, the last good data is kept so the site never breaks.
 import fs from "node:fs";
+import { weekOnly, earlierPoints, winnerOf } from "./week-only.mjs";
 
 const league = JSON.parse(fs.readFileSync("data/league.json", "utf8")).league;
 const base = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/${league.season}/segments/0/leagues/${league.id}`;
@@ -27,6 +28,10 @@ async function fromEspn() {
   const cur = a.status.currentMatchupPeriod;
   const ss = (a.settings && a.settings.scheduleSettings) || {};
   const reg = ss.matchupPeriodCount || 99;
+  // Consolation games' totals carry the earlier playoff weeks along; keep this week's points only
+  const thisWeek = b.schedule.filter((m) => m.matchupPeriodId === cur && m.away);
+  const carried = weekOnly(a.schedule, reg) + weekOnly(thisWeek, reg, earlierPoints(a.schedule, reg, cur));
+  if (carried) console.log(`ESPN: took earlier playoff weeks out of ${carried} scores`);
   // Playoff games carry their bracket: W = winners bracket, W3 = third-place game,
   // L = consolation ladder, N = other (for the Bracket view, scripts/bracket.mjs)
   const tier = (m) => ({ WINNERS_BRACKET: "W", WINNERS_CONSOLATION_LADDER: "W3", LOSERS_CONSOLATION_LADDER: "L" })[m.playoffTierType] || "N";
@@ -35,14 +40,13 @@ async function fromEspn() {
     .filter((m) => m.winner !== "UNDECIDED" && m.away)
     .map((m) => ({
       p: m.matchupPeriodId,
-      w: m.winner === "HOME" ? "H" : m.winner === "AWAY" ? "A" : "T",
+      w: winnerOf(m),
       h: [m.home.teamId, r2(m.home.totalPoints)],
       a: [m.away.teamId, r2(m.away.totalPoints)],
       ...tierOf(m),
     }));
   const side = (s) => [s.teamId, r2(s.totalPointsLive ?? s.totalPoints), r2(s.totalProjectedPointsLive ?? s.totalProjectedPoints)];
-  const current = b.schedule
-    .filter((m) => m.matchupPeriodId === cur && m.away)
+  const current = thisWeek
     .map((m) => ({ h: side(m.home), a: side(m.away), ...tierOf(m) }));
   const upcoming = a.schedule
     .filter((m) => m.winner === "UNDECIDED" && m.away && m.matchupPeriodId >= cur && m.matchupPeriodId <= reg)

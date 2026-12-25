@@ -7,6 +7,7 @@
 // IDs are never written out: they are tied to people's ESPN sign-ins, and this repository
 // is public. Managers who have left the league have no name ("a former manager").
 import fs from "node:fs";
+import { weekOnly, winnerOf } from "./week-only.mjs";
 
 const OUT = "data/history.json";
 const cfg = JSON.parse(fs.readFileSync("data/league.json", "utf8"));
@@ -64,6 +65,7 @@ for (const year of prev) {
   const h = await get(`${leagueUrl(year)}?view=mTeam&view=mMatchupScore&view=mSettings`);
   const ss = h.settings.scheduleSettings || {};
   const reg = ss.matchupPeriodCount || 14;
+  weekOnly(h.schedule, reg); // each playoff week's own points (scripts/week-only.mjs)
   const owner = Object.fromEntries(h.teams.map((t) => [t.id, key(t.primaryOwner)]));
   const teams = h.teams
     .map((t) => {
@@ -78,7 +80,7 @@ for (const year of prev) {
     .map((m) => {
       const tier = m.playoffTierType || "NONE";
       const kind = m.matchupPeriodId <= reg ? 0 : tier === "WINNERS_BRACKET" ? 1 : 2;
-      return [m.matchupPeriodId, owner[m.home.teamId], r2(m.home.totalPoints), owner[m.away.teamId], r2(m.away.totalPoints), m.winner === "HOME" ? "H" : m.winner === "AWAY" ? "A" : "T", kind];
+      return [m.matchupPeriodId, owner[m.home.teamId], r2(m.home.totalPoints), owner[m.away.teamId], r2(m.away.totalPoints), winnerOf(m), kind];
     })
     .sort((x, y) => x[0] - y[0]);
   seasons.push({ season: year, regWeeks: reg, playoffTeams: ss.playoffTeamCount || 6, teams, games });

@@ -9,6 +9,7 @@
 // good copy is kept.
 import fs from "node:fs";
 import { holdingLastWeek } from "./show-week.mjs";
+import { weekOnly } from "./week-only.mjs";
 
 const OUT = "data/lineups.json";
 const cfg = JSON.parse(fs.readFileSync("data/league.json", "utf8"));
@@ -61,6 +62,19 @@ async function build() {
 
   // Lineups for this matchup period
   const box = await get(`${LEAGUE}?view=mMatchupScore&view=mBoxscore&view=mScoreboard&scoringPeriodId=${sp}`, { schedule: { filterMatchupPeriodIds: { value: [week] } } });
+
+  // In the playoffs, keep this week's points only (scripts/week-only.mjs). The weeks before come
+  // from data/espn.json, which fetch-espn.mjs has just written.
+  try {
+    const E = JSON.parse(fs.readFileSync("data/espn.json", "utf8"));
+    const earlier = {};
+    (E.games || []).filter((g) => g.p > E.regSeasonWeeks && g.p < week).sort((x, y) => y.p - x.p)
+      .forEach((g) => [g.h, g.a].forEach(([id, p]) => (earlier[id] = earlier[id] || []).push(p)));
+    const carried = weekOnly((box.schedule || []).filter((m) => m.matchupPeriodId === week), E.regSeasonWeeks, earlier);
+    if (carried) console.log(`Lineups: took earlier playoff weeks out of ${carried} scores`);
+  } catch (err) {
+    console.log(`::warning::Lineups: couldn't check for earlier weeks' points (${err.message})`);
+  }
 
   // NFL games this week: opponent, kickoff and live state for each pro team. ESPN's public
   // NFL scoreboard is small and live, so it's read every time (its team ids match the fantasy

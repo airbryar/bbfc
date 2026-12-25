@@ -4,6 +4,7 @@
 // history from past seasons. Run by the Newsroom workflow before each edition.
 import fs from "node:fs";
 import { computePower } from "./power.mjs";
+import { weekOnly, earlierPoints, winnerOf } from "./week-only.mjs";
 
 const cfg = JSON.parse(fs.readFileSync("data/league.json", "utf8"));
 const { id: LEAGUE_ID, season: SEASON } = cfg.league;
@@ -58,6 +59,9 @@ const ss = a.settings.scheduleSettings || {};
 const REG = ss.matchupPeriodCount || 14;
 const PLAYOFF_TEAMS = ss.playoffTeamCount || 6;
 const CUR = a.status.currentMatchupPeriod;
+// Consolation games' totals carry the earlier playoff weeks along; keep each week's own points
+weekOnly(a.schedule, REG);
+weekOnly((live.schedule || []).filter((m) => m.matchupPeriodId === CUR), REG, earlierPoints(a.schedule, REG, CUR));
 
 const teamById = {};
 const teams = a.teams.map((t) => {
@@ -366,7 +370,7 @@ function seasonGames(schedule, ownerOf) {
   for (const m of schedule || []) {
     if (!m.away || m.winner === "UNDECIDED") continue;
     const ma = ownerOf[m.home.teamId], mb = ownerOf[m.away.teamId];
-    const winner = m.winner === "HOME" ? ma : m.winner === "AWAY" ? mb : null;
+    const won = winnerOf(m), winner = won === "H" ? ma : won === "A" ? mb : null;
     addH2h(ma, mb, winner);
   }
 }
@@ -428,10 +432,21 @@ const allTimeCurrent = teams.map((t) => {
 const liveSide = (s) => ({ pts: r2(s.totalPointsLive ?? s.totalPoints), proj: r2(s.totalProjectedPointsLive ?? s.totalProjectedPoints) });
 // Playoff weeks (Dec 2026): which bracket a game belongs to, in words for the writer
 const PLAYOFFS = CUR > REG;
+// ESPN gives the third-place game, the fifth-place game and the fifth-place pair's Week 17
+// rematch the same label, so they're told apart by who lost which round (Dec 24, 2026)
+const lostIn = (w) => new Set((a.schedule || []).filter((m) => m.matchupPeriodId === w && m.away && m.playoffTierType === "WINNERS_BRACKET" && /^(HOME|AWAY)$/.test(m.winner))
+  .map((m) => (m.winner === "HOME" ? m.away.teamId : m.home.teamId)));
+function placeGame(m) {
+  const both = (set) => set.has(m.home.teamId) && set.has(m.away.teamId);
+  if (both(lostIn(REG + 1))) return m.matchupPeriodId === REG + 2 ? "Fifth-place game" : "Extra game (doesn't count; fifth place was decided the week before)";
+  if (both(lostIn(REG + 2))) return "Third-place game";
+  return "Extra game (doesn't count)";
+}
 const bracketOf = (m) =>
   m.matchupPeriodId <= REG ? null
-  : ({ WINNERS_BRACKET: "Playoffs", WINNERS_CONSOLATION_LADDER: "Third-place game", LOSERS_CONSOLATION_LADDER: "Consolation (Losers Bracket race)" })[m.playoffTierType]
-    || "Consolation (Losers Bracket race)";
+  : m.playoffTierType === "WINNERS_BRACKET" ? "Playoffs"
+  : m.playoffTierType === "WINNERS_CONSOLATION_LADDER" ? placeGame(m)
+  : "Consolation (Losers Bracket race)";
 const thisWeek = (live.schedule || [])
   .filter((m) => m.matchupPeriodId === CUR && m.away)
   .map((m) => {
@@ -538,7 +553,7 @@ const out = {
     ...(PLAYOFFS
       ? [
           `The regular season is over and the playoffs are on (Weeks ${REG + 1}-${REG + 3}, one week per round). There are no median games in the playoffs. 'standings' shows final regular-season records and seeds.`,
-          `Seeds 1-${PLAYOFF_TEAMS} play for the title in a single-elimination bracket; seeds 1 and 2 have a first-round bye in Week ${REG + 1}, and the bracket is reseeded after each round (the top seed left plays the lowest seed left). thisWeek.matchups gives each game's 'bracket': 'Playoffs' games decide the title; 'Consolation (Losers Bracket race)' games are between teams that missed the playoffs and decide nothing by themselves.`,
+          `Seeds 1-${PLAYOFF_TEAMS} play for the title in a single-elimination bracket; seeds 1 and 2 have a first-round bye in Week ${REG + 1}, and the bracket is reseeded after each round (the top seed left plays the lowest seed left). thisWeek.matchups gives each game's 'bracket': 'Playoffs' games decide the title; the 'Fifth-place game' (Week ${REG + 2}) is between the two first-round losers and the 'Third-place game' (Week ${REG + 3}) between the two semifinal losers; 'Consolation (Losers Bracket race)' games are between teams that missed the playoffs and decide nothing by themselves.`,
           "losersBracket: the teams that missed the playoffs race over the playoff weeks, and the lowest total points (wins and losses don't count) takes the league's punishment. totalPoints counts every playoff week so far, including the week in progress (not final). Write about it lightly and respectfully: never mock the team in last.",
         ]
       : []),
