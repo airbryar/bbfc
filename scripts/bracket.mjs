@@ -1,7 +1,7 @@
 // The playoff bracket, for the Standings "Bracket" view (Dec 2026; during the playoffs the
 // "Playoff odds" toggle turns into "Bracket"). Built from ESPN's real data on every build:
-// seeds, each round's games with scores, byes, who advanced, the third-place game and the
-// champion. Returns null during the regular season (unless preview is set, which seeds the
+// seeds, each round's games with scores, byes, who advanced, the third- and fifth-place games
+// and the champion. Returns null during the regular season (unless preview is set, which seeds the
 // field from the playoff odds instead, for showing Bryar what it will look like).
 //
 // This league (ESPN settings, checked Dec 1, 2026): 6 playoff teams, one-week rounds in
@@ -72,6 +72,22 @@ export function computeBracket(E, odds, { preview = false } = {}) {
     return { st: w < E.currentWeek ? "final" : "pre" };
   }
 
+  // A game between the losers of the two games in `before`. ESPN gives third-place and
+  // fifth-place games the same label (W3) and pairs the fifth-place teams up again in the
+  // last week, so what counts is who's in it. Once ESPN has set that week's games, one it
+  // didn't set isn't being played.
+  function placeGame(w, before) {
+    const slots = before.map((g) => {
+      if (g.win) return g.win === g.a ? g.b : g.a;
+      return typeof g.a === "number" && typeof g.b === "number" ? { loserOf: [g.a, g.b] } : "loser";
+    });
+    if (slots.some((x) => typeof x !== "number")) return { a: slots[0], b: slots[1], st: "pre" };
+    const [a, b] = slots.sort((x, y) => seedOf[x] - seedOf[y]);
+    const set = pg.filter((g) => g[0] === w);
+    if (set.length && !set.some((g) => g[3] === "W3" && g.includes(a, 1) && g.includes(b, 1))) return null;
+    return { a, b, ...result(w, a, b) };
+  }
+
   // Round 1 from the bracket order; byes are seeds past the field
   const size = nextPow2(n);
   const order = bracketOrder(size);
@@ -104,16 +120,14 @@ export function computeBracket(E, odds, { preview = false } = {}) {
     }).sort((x, y) => best(x) - best(y)); // the game with the top seed first
     const round = { r, week: w, name, games: list };
     if (r === 1 && byes.length) round.byes = byes.slice().sort((x, y) => seedOf[x] - seedOf[y]);
-    // Third-place game, if ESPN has one in the final round: the two semifinal losers. ESPN
-    // files the fifth-place game (the first-round losers) under the same label, so check who's in it.
-    if (left === 0) {
-      const semis = rounds.length ? rounds[rounds.length - 1].games : [];
-      const out = semis.filter((g) => g.win).map((g) => (g.win === g.a ? g.b : g.a));
-      const third = pg.find((g) => g[0] === w && g[3] === "W3" && out.includes(g[1]) && out.includes(g[2]));
-      if (third) {
-        const [a, b] = seedOf[third[1]] < seedOf[third[2]] ? [third[1], third[2]] : [third[2], third[1]];
-        round.third = { a, b, ...result(w, a, b) };
-      }
+    // The round before's two losers play for a place: the semifinal losers for third (alongside
+    // the final), and with six teams the first-round losers for fifth (alongside the
+    // semifinals). Shown from the start, with "Loser of 1 vs 4" until a team is known.
+    const before = rounds.length ? rounds[rounds.length - 1].games : [];
+    if (before.length === 2) {
+      const game = placeGame(w, before);
+      if (game && left === 0) round.third = game;
+      else if (game && left === 1) round.fifth = game;
     }
     rounds.push(round);
     if (left === 0) break;

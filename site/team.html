@@ -437,6 +437,7 @@ __LOGOS__
     var inIt = function (g) { return g.a === id || g.b === id; };
     if (r && r.games.some(inIt)) return { tag: r.name, game: true };
     if (r && r.third && inIt(r.third)) return { tag: "Third place", game: true };
+    if (r && r.fifth && inIt(r.fifth)) return { tag: "Fifth place", game: true };
     if (r && (r.byes || []).indexOf(id) >= 0) return { tag: r.name, say: "First-round bye. Straight to the " + (BR.rounds[1] ? BR.rounds[1].name.toLowerCase() : "next round") + "." };
     if (BR.champion === id) return { tag: "Champion", say: E.season + " BBFC champions." };
     var out = BR.rounds.filter(function (x) { return x.games.some(function (g) { return inIt(g) && g.win && g.win !== id; }); })[0];

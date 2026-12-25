@@ -20,7 +20,7 @@ const ord = (n) => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n +
 
 // One team's "week is final" alert for a playoff week. ESPN pairs up every team every week,
 // but only bracket games are real matchups: a Losers Bracket team hears where it stands in
-// the race, and a team already knocked out hears nothing.
+// the race, and a team with no game left hears nothing.
 //   { text }        what to send
 //   { skip: true }  nothing that counts this week
 //   null            a real matchup: use the regular "You beat / You lost to" wording
@@ -41,6 +41,6 @@ export function playoffResult(id, w, { bracket, losers } = {}) {
   }
   const round = bracket && !bracket.projected && bracket.rounds.find((r) => r.week === w);
   if (!round) return null;
-  const real = round.games.concat(round.third ? [round.third] : []).some((g) => g.a === id || g.b === id);
+  const real = round.games.concat(round.third || [], round.fifth || []).some((g) => g.a === id || g.b === id);
   return real ? null : { skip: true };
 }

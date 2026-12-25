@@ -250,6 +250,7 @@ Tooling notes from past sessions:
 | `scripts/playoff-mode.mjs` | The one switch for playoff mode, plus the playoff weeks' alert wording |
 | `scripts/bracket.mjs` | The playoff bracket, for Winners (null until the regular season is over) |
 | `scripts/losers.mjs` | The Losers Bracket race, for Losers (null until the bracket exists) |
+| `scripts/week-only.mjs` | Keeps each playoff week's own points (ESPN's consolation totals carry earlier weeks) |
 | `site/team.html` | Team pages (one page; `team.html?t=<team id>`) |
 | `scripts/fetch-newsroom.mjs` | Gathers everything the Newspaper writer needs into `data/newsroom.json` |
 | `scripts/add-edition.mjs` | Validates a Newspaper draft and adds it to `data/news.json` |
@@ -302,12 +303,23 @@ pages' scripts check `PO`.
 | Scores tab (Median Watch, Scoreboard) | **Losers** tab: the Losers Bracket with live totals, projections, the trick-or-treat line and the gap to last. Tap a team for its lineup (the sheet shows its place in the race, not the median). |
 | Power Rankings | Superlatives, **under News**, right after the Newspaper (Bryar asked where they should go; he agreed on News so Winners and Losers stay about live games) |
 | Team page "This Week" matchup | Bracket teams: the same. Losers Bracket teams: their own score and place in the race, no opponent. Byes and knocked-out teams: a line saying so. |
-| "You beat / You lost to" weekly alert | Bracket teams: the same. Losers Bracket teams: their score and place in the race. Knocked-out teams: no alert. |
+| "You beat / You lost to" weekly alert | Bracket teams: the same. Losers Bracket teams: their score and place in the race. Fifth- and third-place teams: "You beat / You lost to" as well. Knocked-out teams with no game: no alert. |
 
 - Old `#median` and `#this-week` links open Winners.
-- Games that don't count are never shown: ESPN's pairings of Losers Bracket teams, and its
-  fifth-place games between first-round losers. ESPN gives those the same label as the
-  third-place game (`W3`), so `bracket.mjs` only accepts the two semifinal losers.
+- **Fifth- and third-place games** (Dec 24, 2026, Bryar asked): the first-round losers play for
+  fifth in Week 16 (under the semifinals) and the semifinal losers for third in Week 17 (under
+  the championship), as normal cards with live scores, lineups, team pages and result alerts.
+  Both show from the start of the playoffs ("Loser of 1 vs 4") and fill in as teams lose.
+  ESPN labels both `W3`, so `placeGame` in `bracket.mjs` goes by who's in the game.
+- Games that don't count are never shown: ESPN's pairings of Losers Bracket teams, and the
+  rematch it sets in Week 17 between the two fifth-place teams (it did in 2023-2025, and its
+  final 5th/6th matched the Week 17 winner each time). The site counts the Week 16 game.
+- **Each playoff week's own points** (`scripts/week-only.mjs`, Dec 24, 2026): from Week 16 on,
+  ESPN's totals for consolation games include the earlier playoff weeks (After Bowers read
+  119.56 when their starters had 0.1), so the Losers Bracket counted Week 15 twice. Every
+  script that reads scores passes ESPN's schedule through `weekOnly` first; it only removes an
+  amount that matches the team's earlier playoff points. The update log says "took earlier
+  playoff weeks out of N scores".
 - To test it at other points in the season, build a copy with edited `data/espn.json` (games
   for Weeks 15-17, `currentWeek`); fake a Tuesday to see the held week.
 
@@ -390,8 +402,8 @@ Scoreboard on Nov 22, 2026 (Bryar asked) so tapping Scores brings it straight up
     reader's pick (Bracket or Losers) carries over refreshes. It shows ESPN's seeds, the first round with the
     top-2 byes ("Straight to the semifinals"), each round's games with projections, live
     scores and an "Advances" tag, dashed cards with "Winner of 3 vs 6" / "Lowest seed
-    left" / "Semifinal winner" until an opponent is set, a third-place game if ESPN has
-    one, and a navy champion card once the final is done. This week's games open the
+    left" / "Semifinal winner" until an opponent is set, the fifth- and third-place games
+    (see Playoff mode), and a navy champion card once the final is done. This week's games open the
     lineups sheet like the Scoreboard. League settings (checked Dec 1, 2026): 6 teams,
     one-week rounds in Weeks 15-17, top 2 seeds get byes, reseeded after each round,
     ties broken by points scored. `fetch-espn.mjs` saves `playoffGames`, `playoffLength`,

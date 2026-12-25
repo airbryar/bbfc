@@ -1586,6 +1586,8 @@ __ESPN__
     var lastRound = BR.rounds[BR.rounds.length - 1];
     function slotText(x, r) {
       if (x && x.winnerOf) return "Winner of " + seedOf[x.winnerOf[0]] + " vs " + seedOf[x.winnerOf[1]];
+      if (x && x.loserOf) return "Loser of " + seedOf[x.loserOf[0]] + " vs " + seedOf[x.loserOf[1]];
+      if (x === "loser") return r === lastRound ? "Semifinal loser" : BR.rounds[0].name + " loser";
       if (x === "lowest") return "Lowest seed left";
       if (x === "highest") return "Highest seed left";
       if (x === "advancer" && r === lastRound) return "Semifinal winner";
@@ -1604,7 +1606,7 @@ __ESPN__
       if (known) nm.append(badge(x, nameOf(x)), teamLink(x, nameOf(x)));
       else nm.append(el("span", "br-tbd", slotText(x, r)));
       info.append(nm);
-      if (known && g.st === "final" && g.win === x) info.append(el("div", "br-adv", r === lastRound && g !== r.third ? "Champion" : g === r.third ? "Third place" : "Advances"));
+      if (known && g.st === "final" && g.win === x) info.append(el("div", "br-adv", g === r.third ? "Third place" : g === r.fifth ? "Fifth place" : r === lastRound ? "Champion" : "Advances"));
       else if (known && (g.st === "live" || g.st === "pre") && j != null) info.append(el("div", "br-proj", "Proj " + pts(j)));
       rw.append(info);
       rw.append(el("div", "br-score", known && (g.st === "live" || g.st === "final") && p != null ? pts(p) : ""));
@@ -1646,8 +1648,9 @@ __ESPN__
     order.forEach(function (r) {
       var sec = el("div", "br-round");
       var head = el("div", "br-head");
-      var st = r.games.length && r.games.every(function (g) { return g.st === "final"; }) ? "Final"
-        : r.games.some(function (g) { return g.st === "live"; }) ? "Live"
+      var all = r.games.concat(r.third || [], r.fifth || []);
+      var st = all.length && all.every(function (g) { return g.st === "final"; }) ? "Final"
+        : all.some(function (g) { return g.st === "live"; }) ? "Live"
         : r.week === E.currentWeek ? "This week" : "";
       head.append(el("h3", "br-name", r.name), el("span", "br-tag", "Week " + r.week + (st ? " · " + st : "")));
       sec.append(head);
@@ -1668,6 +1671,10 @@ __ESPN__
       if (r.third) {
         sec.append(el("div", "br-sub", "Third place"));
         sec.append(gameCard(r.third, r));
+      }
+      if (r.fifth) {
+        sec.append(el("div", "br-sub", "Fifth place"));
+        sec.append(gameCard(r.fifth, r));
       }
       box.append(sec);
     });
